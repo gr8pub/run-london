@@ -4,7 +4,7 @@ window.SITE = {
   tz: 'Europe/London',   // time zone for calendar entries
   homeCity: 'London',    // city not repeated on each card
   operator: '',   // who runs the site, shown on the About page
-  contact: 'clubs@gr8.pub',    // email for claims, fixes and removals; the button appears once this is set
+  contact: 'clubs@forefoot.org',    // email for claims, fixes and removals; the button appears once this is set
   key: 'dxr-run',
   siteUrl: 'https://run.forefoot.org/',  // used in calendar entries to link back
   name: 'Run London',
