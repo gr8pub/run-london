@@ -1,4 +1,4 @@
-/* CORE v0.7 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.8 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -44,21 +44,22 @@ function occurrences(ev, from, to) {
 }
 
 function filtered() {
-  const from = today(), to = new Date(from.getTime() + Number($('when').value) * DAYMS);
+  const w = Number($('when').value), t0 = today();
+  const from = w < 0 ? new Date(t0.getTime() + w * DAYMS) : t0;
+  const to = w < 0 ? t0 : new Date(t0.getTime() + w * DAYMS);
   const city = $('city').value, savedOnly = $('savedOnly').checked;
   const rows = [];
   for (const ev of EVENTS) {
     if (picked.size && !ev.styles.some(s => picked.has(s))) continue;
-    if (city && ev.city !== city) continue;
     if (savedOnly && !saved.has(ev.id)) continue;
     for (const d of occurrences(ev, from, to)) {
       const ch = (ev.changes || []).find(c => c.date === ymd(d));
-      if (!ch) { rows.push({ev, d}); continue; }
-      const merged = Object.assign({}, ev, ch, {id: ev.id, base: ev, change: ch});
-      rows.push({ev: merged, d, cancelled: !!ch.cancelled});
+      const row = ch ? {ev: Object.assign({}, ev, ch, {id: ev.id, base: ev, change: ch}), d, cancelled: !!ch.cancelled} : {ev, d};
+      if (city && row.ev.city !== city) continue;   /* a touring series can be in a different city each date */
+      rows.push(row);
     }
   }
-  rows.sort((a, b) => a.d - b.d || (a.ev.start || '99').localeCompare(b.ev.start || '99'));
+  rows.sort((a, b) => (w < 0 ? b.d - a.d : a.d - b.d) || (a.ev.start || '99').localeCompare(b.ev.start || '99'));
   return rows;
 }
 
@@ -75,6 +76,28 @@ function ownerLine(e) {
   }
   return `<p class="own unc">${esc(tr('unclaimed'))}</p>`;
 }
+
+/* "I went" and a quick rating, kept on this device only (a personal log, like a training diary). */
+let went = store.get(SITE.key + '-went', {});
+const wentKey = (id, d) => id + '|' + ymd(d);
+function wentBlock(e, r) {
+  if (r.cancelled || r.d > today()) return '';
+  const k = wentKey(e.id, r.d), v = went[k];
+  if (!v) return `<button type="button" data-went="${esc(k)}">${esc(tr('iWent'))}</button>`;
+  const opt = (val, label) => `<button type="button" data-rate="${esc(k)}" data-val="${val}" aria-pressed="${v === val}" class="${v === val ? 'saved' : ''}">${esc(tr(label))}</button>`;
+  return `<span class="rate"><span class="small">${esc(tr('howWas'))}</span>${opt('good', 'rGood')}${opt('ok', 'rOk')}${opt('no', 'rNo')}<button type="button" data-unwent="${esc(k)}" class="link">${esc(tr('undo'))}</button></span>`;
+}
+function streakLine() {
+  const keys = Object.keys(went);
+  if (!keys.length) return '';
+  const weekOf = s => { const d = parseDay(s.split('|')[1]); const m = new Date(d); m.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return ymd(m); };
+  const weeks = new Set(keys.map(weekOf));
+  let streak = 0; const cur = new Date(today()); cur.setDate(cur.getDate() - ((cur.getDay() + 6) % 7));
+  if (!weeks.has(ymd(cur))) cur.setDate(cur.getDate() - 7);   /* this week not logged yet: count from last week */
+  while (weeks.has(ymd(cur))) { streak++; cur.setDate(cur.getDate() - 7); }
+  return tr('streak', {n: keys.length, w: streak});
+}
+
 function card(r) {
   const e = r.ev;
   const o = e.owner && e.owner.verified ? e.owner : null;
@@ -98,6 +121,7 @@ function card(r) {
     ${ownerLine(e)}
     <p class="meta">${esc(e.organiser)} · ${time} · ${rec}</p>
     ${collab}
+    ${e.host ? `<p class="meta">${esc(tr('hostedBy', {x: e.host}))}</p>` : ''}
     <p class="meta">${SITE.placeLabel ? esc(SITE.placeLabel) + ': ' : ''}${where}${e.city && e.city !== (SITE.homeCity || 'London') ? ' · ' + esc(e.city) : ''}</p>
     ${e.price ? `<p class="meta">${esc(e.price)}</p>` : ''}
     ${(SITE.extra || []).filter(([k]) => e[k]).map(([k, label]) => `<p class="meta">${esc(label)}: ${esc(e[k])}</p>`).join('')}
@@ -110,6 +134,7 @@ function card(r) {
       ${e.strava && /^https:\/\/(www\.)?strava\.com\//.test(e.strava) ? `<a href="${esc(e.strava)}" rel="noopener noreferrer" target="_blank">${esc(tr('onStrava'))}</a>` : ''}
       ${r.cancelled ? '' : calMenu(e, r.d)}
       ${mail}
+      ${wentBlock(e, r)}
       <button type="button" data-save="${esc(e.id)}" class="${saved.has(e.id) ? 'saved' : ''}" aria-pressed="${saved.has(e.id)}">${esc(saved.has(e.id) ? tr('saved') : tr('save'))}</button>
     </div>
   </article>`;
@@ -117,6 +142,7 @@ function card(r) {
 
 function renderList(rows) {
   const seen = new Set(); rows.forEach(r => { r.first = !seen.has(r.ev.id); seen.add(r.ev.id); });
+  const st = $('streak'); if (st) st.textContent = streakLine();
   $('count').textContent = rows.length ? (rows.length === 1 ? tr('foundOne') : tr('found', {n: rows.length})) : tr('nothing');
   let html = '', last = '';
   for (const r of rows) {
@@ -227,14 +253,15 @@ async function renderMap(rows) {
     layer = L.layerGroup().addTo(map);
   }
   layer.clearLayers();
-  const byEvent = new Map(); rows.filter(r => !r.cancelled).forEach(r => { const k = r.ev.id + '|' + (r.ev.postcode || ''); if (!byEvent.has(k)) byEvent.set(k, r); });
+  const byEvent = new Map(); rows.filter(r => !r.cancelled).forEach(r => { const k = r.ev.id + '|' + (r.ev.postcode || '') + '|' + (r.ev.lat || '') + '|' + (r.ev.city || ''); if (!byEvent.has(k)) byEvent.set(k, r); });
   const evs = [...byEvent.values()].map(r => r.ev);
-  const pcs = [...new Set(evs.map(e => e.postcode).filter(Boolean))];
+  const UKPC = /^[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}$/i;
+  const pcs = [...new Set(evs.filter(e => !(e.lat && e.lng)).map(e => e.postcode).filter(p => p && UKPC.test(p)))];
   const geo = await geocode(pcs);
   let shown = 0;
   const pts = [];
   for (const e of evs) {
-    const ll = e.postcode && geo[e.postcode];
+    const ll = (e.lat && e.lng) ? [Number(e.lat), Number(e.lng)] : (e.postcode && geo[e.postcode]);
     if (!ll) continue;
     shown++; pts.push(ll);
     L.circleMarker(ll, {radius: 9, weight: 2, color: '#1d1720', fillColor: SITE.pin || '#d9482b', fillOpacity: .9})
@@ -324,7 +351,7 @@ async function start() {
   const ui = store.get(SITE.key + '-ui', {});
   const used = [...new Set(EVENTS.flatMap(e => e.styles))].filter(s => STYLES[s]);
   $('styleChips').innerHTML = used.map(s => `<button type="button" data-style="${esc(s)}" aria-pressed="false">${esc(STYLES[s])}</button>`).join('');
-  const cities = [...new Set(EVENTS.map(e => e.city).filter(Boolean))].sort();
+  const cities = [...new Set(EVENTS.flatMap(e => [e.city, ...(e.changes || []).map(c => c.city)]).filter(Boolean))].sort();
   $('city').innerHTML = '<option value="">Everywhere</option>' + cities.map(c => `<option>${esc(c)}</option>`).join('');
   if (ui.when) $('when').value = ui.when;
   if (ui.city && cities.includes(ui.city)) $('city').value = ui.city;
@@ -348,6 +375,12 @@ document.addEventListener('click', e => {
     saved.has(id) ? saved.delete(id) : saved.add(id);
     store.set(SITE.key + '-saved', [...saved]);
     render();
+  } else if (b.dataset.went) {
+    went[b.dataset.went] = 'went'; store.set(SITE.key + '-went', went); render();
+  } else if (b.dataset.rate) {
+    went[b.dataset.rate] = b.dataset.val; store.set(SITE.key + '-went', went); render();
+  } else if (b.dataset.unwent) {
+    delete went[b.dataset.unwent]; store.set(SITE.key + '-went', went); render();
   } else if (b.dataset.ics) {
     const ev = EVENTS.find(x => x.id === b.dataset.ics);
     if (ev) download(`${ev.id}-${b.dataset.day}${b.dataset.weekly ? '-weekly' : ''}.ics`, icsFor(ev, b.dataset.day, !!b.dataset.weekly));

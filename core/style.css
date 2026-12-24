@@ -1,4 +1,4 @@
-/* CORE v0.7 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. */
+/* CORE v0.8 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. */
 :root{color-scheme:light dark;--bg:#fff7ef;--card:#ffffff;--ink:#1d1720;--mut:#5d5560;--line:#eadfd5;--acc:#d9482b;--acc2:#1f6f78;--warn:#8a4b00;--warnbg:#fff1d6}
 @media (prefers-color-scheme:dark){:root{--bg:#17121a;--card:#221b26;--ink:#f6efe9;--mut:#b9adb8;--line:#3a3040;--acc:#ff7a59;--acc2:#5fc3cc;--warn:#ffd28a;--warnbg:#3a2a12}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -78,3 +78,7 @@ body.run .top{color:#fff;background:#1f6f78}
 .tag.kind{background:var(--acc);color:#fff;border-color:var(--acc)}
 .demo{background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:10px;font-size:14px}
 .ev.hl{outline:3px solid var(--acc2);outline-offset:2px}
+.rate{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%}
+.acts button.link{background:none;border:0;text-decoration:underline;color:var(--mut)}
+#streak{margin:0 0 8px;font-weight:600;color:var(--acc2)}
+#streak:empty{display:none}

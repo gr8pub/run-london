@@ -29,6 +29,12 @@ Anything not on the organiser's own material goes in `checks`, never guessed.
 - `strava` (run site): the club's public Strava page, shown as a "Club on Strava" button. Only strava.com links are shown.
 - `demo-events.json` holds clearly labelled made-up listings. Open the site with `#demo` at the end of the address to see every feature in use.
 
+## Touring series, hosts and the visit log
+- A date in `changes` can also set `city`, so one series can tour London, Manchester and beyond; the city filter follows each date.
+- `host`: where a session is hosted when that differs from the organiser (for example a running shop that hosts a brand's crew).
+- `lat` and `lng`: exact map position for places outside the UK, or where there is no postcode. UK postcodes are looked up automatically.
+- "Last 7 days" lists recent dates with an "I went" button and a quick rating (Good, OK, Not for me). This log stays on the visitor's device; shared ratings need sign-in so they cannot be faked.
+
 ## Owners and colours
 An event gets an owner once its organiser has claimed it and been checked: add `"owner": {"name": "...", "verified": true, "colour": "c3"}` to its record. Claimed events show "Run by ... · Verified organiser" and a coloured edge. Colours come from a fixed, readable palette (c1 to c8 in core/style.css); anything else falls back to c1, so no one can break a card's look. Unclaimed events say so and offer "Is this yours? Claim, fix or remove" once a contact email is set in config.js.
 

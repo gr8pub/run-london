@@ -27,6 +27,7 @@
     <div class="row">
       <label>When
         <select id="when">
+          <option value="-7">Last 7 days (log where you went)</option>
           <option value="7">Next 7 days</option>
           <option value="30" selected>Next 30 days</option>
           <option value="90">Next 3 months</option>
@@ -47,6 +48,7 @@
 
 <main class="wrap main">
   <section id="listPane" class="pane" aria-label="Events">
+    <p id="streak"></p>
     <p id="count" class="count"></p>
     <div id="list"></div>
   </section>

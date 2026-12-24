@@ -15,6 +15,6 @@ window.SITE = {
   keywords: {parkrun: 'parkrun', 'run club': 'club', 'social run': 'social', race: 'race', track: 'track', trail: 'trail', intervals: 'track'},
   defaultHours: 1,
   placeLabel: 'Meets at',
-  kinds: {club: 'Run club', parkrun: 'parkrun', race: 'Race or event'},
+  kinds: {club: 'Run club', crew: 'Run crew (shop or brand)', series: 'Event series', parkrun: 'parkrun', race: 'Race or event'},
   extra: [['distance', 'Distance'], ['pace', 'Pace groups']]
 };

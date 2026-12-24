@@ -78,5 +78,90 @@
    "End time not given"
   ],
   "source": "Sample data"
+ },
+ {
+  "id": "sample-night-series",
+  "title": "Sample Night Run Series",
+  "organiser": "Sample Night Runs",
+  "kind": "series",
+  "styles": [
+   "race",
+   "social"
+  ],
+  "rule": {
+   "weekly": 5,
+   "from": "2027-01-08",
+   "until": "2027-02-05"
+  },
+  "start": "19:00",
+  "end": "21:00",
+  "detail": "A different city each Friday: 5k under lights, then music.",
+  "venue": "Sample docks",
+  "address": "Canary Wharf",
+  "postcode": "",
+  "city": "London",
+  "price": "£20",
+  "discounts": [
+   {
+    "text": "Early bird £15",
+    "until": "2027-01-01"
+   }
+  ],
+  "link": "",
+  "distance": "5k",
+  "pace": "All paces",
+  "changes": [
+   {
+    "date": "2027-01-15",
+    "venue": "Sample canal side",
+    "address": "Ancoats",
+    "city": "Manchester"
+   },
+   {
+    "date": "2027-01-22",
+    "venue": "Sample harbourside",
+    "address": "Harbourside",
+    "city": "Bristol"
+   },
+   {
+    "date": "2027-01-29",
+    "venue": "Sample river walk",
+    "address": "Quayside",
+    "city": "Newcastle",
+    "collab": [
+     "Sample North Runners"
+    ]
+   }
+  ],
+  "checks": [],
+  "source": "Sample data"
+ },
+ {
+  "id": "sample-store-crew",
+  "title": "Sample Store Run Crew",
+  "organiser": "Sample Run Crew",
+  "kind": "crew",
+  "host": "Sample running shop, Covent Garden",
+  "styles": [
+   "social",
+   "club"
+  ],
+  "rule": {
+   "weekly": 3
+  },
+  "start": "18:45",
+  "end": "20:00",
+  "detail": "Bags kept in the shop; 5k social pace, then a drink.",
+  "venue": "Sample running shop",
+  "address": "Covent Garden",
+  "postcode": "",
+  "city": "London",
+  "price": "Free",
+  "discounts": [],
+  "link": "",
+  "distance": "5k",
+  "pace": "Social pace",
+  "checks": [],
+  "source": "Sample data"
  }
 ]
