@@ -1,0 +1,54 @@
+[
+ {
+  "id": "mile-end-parkrun",
+  "title": "Mile End parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:00",
+  "end": "",
+  "detail": "Weekly free 5k community event. Register before your first visit.",
+  "venue": "Mile End park",
+  "address": "Mile End",
+  "postcode": "",
+  "city": "London",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.org.uk/mileend/",
+  "distance": "5k",
+  "pace": "",
+  "checks": [
+   "Start point and postcode not on the page read; see the course page"
+  ],
+  "source": "parkrun website"
+ },
+ {
+  "id": "run-the-wharf",
+  "title": "Run the Wharf 2027 (Friday Night Lights)",
+  "organiser": "On and Friday Night Lights",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-09-02",
+  "start": "",
+  "end": "",
+  "detail": "Early bird tickets sold out; next release coming.",
+  "venue": "",
+  "address": "Canary Wharf",
+  "postcode": "",
+  "city": "London",
+  "price": "",
+  "discounts": [],
+  "link": "",
+  "checks": [
+   "Named Friday Night Lights but 2 Sep 2027 is a Thursday"
+  ],
+  "source": "WhatsApp poster",
+  "distance": "",
+  "pace": ""
+ }
+]

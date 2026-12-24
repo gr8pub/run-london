@@ -1,0 +1,258 @@
+/* CORE v0.3 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+{
+const SITE = window.SITE || {};
+const STYLES = SITE.styles || {};
+const DAYMS = 864e5;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+let EVENTS = [];
+let saved = new Set(store.get(SITE.key + '-saved', []));
+let picked = new Set();
+let map = null, layer = null, geoFailed = false;
+
+/* Dates: work in local calendar days, never toISOString. */
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parseDay = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const fmtDay = d => d.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+
+function occurrences(ev, from, to) {
+  const out = [];
+  if (ev.rule && ev.rule.weekly != null) {
+    let d = new Date(from);
+    const start = ev.rule.from ? parseDay(ev.rule.from) : null;
+    while (d <= to) {
+      if (d.getDay() === ev.rule.weekly && (!start || d >= start)) out.push(new Date(d));
+      d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+    }
+  } else if (ev.date) {
+    const d0 = parseDay(ev.date), d1 = ev.until ? parseDay(ev.until) : d0;
+    if (d1 >= from && d0 <= to) out.push(d0 < from ? new Date(from) : d0);
+  }
+  return out;
+}
+
+function filtered() {
+  const from = today(), to = new Date(from.getTime() + Number($('when').value) * DAYMS);
+  const city = $('city').value, savedOnly = $('savedOnly').checked;
+  const rows = [];
+  for (const ev of EVENTS) {
+    if (picked.size && !ev.styles.some(s => picked.has(s))) continue;
+    if (city && ev.city !== city) continue;
+    if (savedOnly && !saved.has(ev.id)) continue;
+    for (const d of occurrences(ev, from, to)) rows.push({ev, d});
+  }
+  rows.sort((a, b) => a.d - b.d || (a.ev.start || '99').localeCompare(b.ev.start || '99'));
+  return rows;
+}
+
+function discountLine(x) {
+  const ends = x.until ? parseDay(x.until) : null;
+  if (ends && ends < today()) return '';
+  return `<p class="disc">${esc(x.text)}${ends ? ` (until ${esc(ends.toLocaleDateString('en-GB',{day:'numeric',month:'short'}))})` : ''}</p>`;
+}
+
+function card(r) {
+  const e = r.ev;
+  const time = e.start ? `${esc(e.start)}${e.end ? ' to ' + esc(e.end) : ''}` : (e.end ? `until ${esc(e.end)}` : 'Time not given');
+  const where = [e.venue, e.address, e.postcode].filter(Boolean).map(esc).join(', ') || 'Venue not given';
+  const rec = e.rule ? 'Weekly' : (e.until ? `Until ${esc(parseDay(e.until).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))}` : 'One date');
+  return `<article class="ev">
+    <h3>${esc(e.title)}</h3>
+    <p class="meta">${esc(e.organiser)} · ${time} · ${rec}</p>
+    <p class="meta">${where}${e.city && e.city !== 'London' ? ' · ' + esc(e.city) : ''}</p>
+    ${e.price ? `<p class="meta">${esc(e.price)}</p>` : ''}
+    ${(SITE.extra || []).filter(([k]) => e[k]).map(([k, label]) => `<p class="meta">${esc(label)}: ${esc(e[k])}</p>`).join('')}
+    ${e.detail ? `<p class="meta">${esc(e.detail)}</p>` : ''}
+    <div class="tags">${e.styles.map(s => `<span class="tag">${esc(STYLES[s] || s)}</span>`).join('')}</div>
+    ${(e.discounts || []).map(discountLine).join('')}
+    ${(() => { const c = [...(e.checks || [])]; const m = r.d.getMonth(), dd = r.d.getDate(); if (e.rule && ((m === 11 && dd >= 24) || (m === 0 && dd <= 1))) c.unshift('holiday period, weekly sessions may be off'); return c.length ? `<p class="chk">Check with the organiser: ${c.map(esc).join('; ')}.</p>` : ''; })()}
+    <div class="acts">
+      ${e.link ? `<a href="${esc(e.link)}" rel="noopener noreferrer" target="_blank">Organiser's page</a>` : ''}
+      <button type="button" data-ics="${esc(e.id)}" data-day="${ymd(r.d)}">Add to calendar</button>
+      ${SITE.contact ? `<a href="mailto:${esc(SITE.contact)}?subject=${encodeURIComponent('Listing: ' + e.title)}">Claim, fix or remove</a>` : ''}
+      <button type="button" data-save="${esc(e.id)}" class="${saved.has(e.id) ? 'saved' : ''}" aria-pressed="${saved.has(e.id)}">${saved.has(e.id) ? 'Saved' : 'Save'}</button>
+    </div>
+  </article>`;
+}
+
+function renderList(rows) {
+  $('count').textContent = rows.length ? `${rows.length} date${rows.length > 1 ? 's' : ''} found` : 'Nothing in this range. Try a longer period or fewer styles.';
+  let html = '', last = '';
+  for (const r of rows) {
+    const k = ymd(r.d);
+    if (k !== last) { html += `<h2 class="day">${esc(fmtDay(r.d))}</h2>`; last = k; }
+    html += card(r);
+  }
+  $('list').innerHTML = html;
+}
+
+/* Calendar file for one date of one event. */
+function icsFor(ev, day) {
+  const d = day.replace(/-/g, '');
+  const t = s => s ? s.replace(':', '') + '00' : '';
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0',`PRODID:-//${SITE.name || 'Dance x Run'}//v0.2//EN`,'BEGIN:VEVENT',
+    `UID:${ev.id}-${d}@dance-x-run`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`];
+  if (ev.start) {
+    lines.push(`DTSTART;TZID=Europe/London:${d}T${t(ev.start)}`);
+    if (ev.end && ev.end > ev.start) lines.push(`DTEND;TZID=Europe/London:${d}T${t(ev.end)}`);
+  } else {
+    lines.push(`DTSTART;VALUE=DATE:${d}`);
+  }
+  const clean = s => String(s || '').replace(/[\\,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  lines.push(`SUMMARY:${clean(ev.title)}`);
+  lines.push(`LOCATION:${clean([ev.venue, ev.address, ev.postcode, ev.city].filter(Boolean).join(', '))}`);
+  lines.push(`DESCRIPTION:${clean([ev.detail, ev.price, ev.link, 'Check with the organiser before you travel.'].filter(Boolean).join(' '))}`);
+  if (ev.link) lines.push(`URL:${ev.link}`);
+  lines.push('END:VEVENT', 'END:VCALENDAR');
+  return lines.join('\r\n');
+}
+
+function download(name, text) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type: 'text/calendar'}));
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* Map: postcode lookups are cached in this browser. Events without a postcode stay in the list only. */
+async function geocode(pcs) {
+  const cache = store.get('dxr-geo', {});
+  const need = pcs.filter(p => !(p in cache));
+  if (need.length) {
+    try {
+      const r = await fetch('https://api.postcodes.io/postcodes', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({postcodes: need})});
+      const j = await r.json();
+      for (const x of (j.result || [])) cache[x.query] = x.result ? [x.result.latitude, x.result.longitude] : null;
+      store.set('dxr-geo', cache);
+    } catch (e) { geoFailed = true; /* offline or blocked: list still works */ }
+  }
+  return cache;
+}
+
+async function renderMap(rows) {
+  if (!window.L) { $('mapNote').textContent = 'The map could not load. The list still works.'; return; }
+  if (!map) {
+    map = L.map('map', {scrollWheelZoom: false}).setView([51.509, -0.118], 11);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
+    layer = L.layerGroup().addTo(map);
+  }
+  layer.clearLayers();
+  const byEvent = new Map(); rows.forEach(r => { if (!byEvent.has(r.ev.id)) byEvent.set(r.ev.id, r); });
+  const evs = [...byEvent.values()].map(r => r.ev);
+  const pcs = [...new Set(evs.map(e => e.postcode).filter(Boolean))];
+  const geo = await geocode(pcs);
+  let shown = 0;
+  const pts = [];
+  for (const e of evs) {
+    const ll = e.postcode && geo[e.postcode];
+    if (!ll) continue;
+    shown++; pts.push(ll);
+    L.circleMarker(ll, {radius: 9, weight: 2, color: '#1d1720', fillColor: SITE.pin || '#d9482b', fillOpacity: .9})
+      .bindPopup(`<strong>${esc(e.title)}</strong><br>${esc(e.venue || '')} ${esc(e.postcode)}<br>${esc(e.start || '')}${e.link ? `<br><a href="${esc(e.link)}" rel="noopener noreferrer" target="_blank">Organiser's page</a>` : ''}`)
+      .addTo(layer);
+  }
+  if (pts.length > 1) map.fitBounds(pts, {padding: [30, 30], maxZoom: 13});
+  const missing = evs.length - shown;
+  if (geoFailed && !shown) { $('mapNote').textContent = 'Venue locations could not be looked up here (no connection to the postcode service). The list still works.'; return; }
+  $('mapNote').textContent = `${shown} venue${shown === 1 ? '' : 's'} on the map.` + (missing ? ` ${missing} event${missing === 1 ? ' has' : 's have'} no postcode yet and ${missing === 1 ? 'is' : 'are'} in the list only.` : '');
+}
+
+function render() {
+  const rows = filtered();
+  renderList(rows);
+  if (!$('mapPane').classList.contains('hide') || matchMedia('(min-width:861px)').matches) renderMap(rows).then(() => map && map.invalidateSize());
+  store.set(SITE.key + '-ui', {when: $('when').value, city: $('city').value, picked: [...picked]});
+}
+
+/* Paste reader: simple rules, a draft only. */
+const MONTHS = 'jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec';
+function readMessage(t) {
+  const out = {};
+  const grab = (re, f = m => m[0]) => [...new Set([...t.matchAll(re)].map(f))];
+  out.Dates = grab(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(${MONTHS})[a-z]*\\b(?:\\s+\\d{4})?`, 'gi'));
+  out.Weekly = grab(/\b(?:every\s+)?(monday|tuesday|wednesday|thursday|friday|saturday|sunday)s?\b/gi);
+  out.Times = grab(/\b\d{1,2}(?::\d{2})?\s?(?:am|pm)\b|\b\d{1,2}:\d{2}\b/gi);
+  out.Postcodes = grab(/\b[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}\b/gi, m => m[0].toUpperCase());
+  out.Prices = grab(/£\s?\d+(?:\.\d{2})?/g);
+  out.Codes = grab(/\b(?:code|promo(?:code)?)\s*[:\-]?\s*([A-Z0-9]{4,})\b/gi, m => m[1].toUpperCase());
+  out.Links = grab(/\b(?:https?:\/\/|www\.)[^\s<>"']+/gi);
+  const low = t.toLowerCase();
+  out[SITE.styleWord || 'Styles'] = Object.entries(SITE.keywords || {}).filter(([k]) => low.includes(k)).map(([, v]) => v);
+  if (SITE.distances) out.Distances = grab(/\b\d+(?:\.\d+)?\s?(?:k|km|miles?|mi)\b|\bhalf marathon\b|\bmarathon\b/gi);
+  return out;
+}
+function renderPaste() {
+  const t = $('pasteIn').value.trim();
+  if (!t) { $('pasteOut').innerHTML = ''; $('copyDraft').hidden = true; return; }
+  const r = readMessage(t);
+  const rows = Object.entries(r).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v.length ? v.map(esc).join(', ') : '<span class="small">none found</span>'}</dd>`).join('');
+  $('pasteOut').innerHTML = `<dl>${rows}</dl><p class="small">Draft only. Posters as images are not read yet: type or paste their text.</p>`;
+  $('copyDraft').hidden = false;
+  $('copyDraft').onclick = async () => {
+    const text = Object.entries(r).map(([k, v]) => `${k}: ${v.join(', ') || '-'}`).join('\n');
+    try { await navigator.clipboard.writeText(text); $('copyDraft').textContent = 'Copied'; } catch (e) { $('copyDraft').textContent = 'Copy failed: select the text instead'; }
+    setTimeout(() => { $('copyDraft').textContent = 'Copy draft'; }, 2000);
+  };
+}
+
+function setTab(which) {
+  const list = which === 'list';
+  $('listPane').classList.toggle('hide', !list);
+  $('mapPane').classList.toggle('hide', list);
+  $('tabList').classList.toggle('on', list); $('tabList').setAttribute('aria-pressed', list);
+  $('tabMap').classList.toggle('on', !list); $('tabMap').setAttribute('aria-pressed', !list);
+  render();
+}
+
+async function start() {
+  try {
+    const r = await fetch('events.json', {cache: 'no-cache'});
+    EVENTS = await r.json();
+  } catch (e) {
+    $('count').textContent = 'Events could not be loaded. Please reload.';
+    return;
+  }
+  const ui = store.get(SITE.key + '-ui', {});
+  const used = [...new Set(EVENTS.flatMap(e => e.styles))].filter(s => STYLES[s]);
+  $('styleChips').innerHTML = used.map(s => `<button type="button" data-style="${esc(s)}" aria-pressed="false">${esc(STYLES[s])}</button>`).join('');
+  const cities = [...new Set(EVENTS.map(e => e.city).filter(Boolean))].sort();
+  $('city').innerHTML = '<option value="">Everywhere</option>' + cities.map(c => `<option>${esc(c)}</option>`).join('');
+  if (ui.when) $('when').value = ui.when;
+  if (ui.city && cities.includes(ui.city)) $('city').value = ui.city;
+  (ui.picked || []).filter(s => used.includes(s)).forEach(s => picked.add(s));
+  document.querySelectorAll('[data-style]').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.style)));
+  if (matchMedia('(max-width:860px)').matches) $('mapPane').classList.add('hide');
+  render();
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.style) {
+    const s = b.dataset.style;
+    picked.has(s) ? picked.delete(s) : picked.add(s);
+    b.setAttribute('aria-pressed', picked.has(s));
+    render();
+  } else if (b.dataset.save) {
+    const id = b.dataset.save;
+    saved.has(id) ? saved.delete(id) : saved.add(id);
+    store.set(SITE.key + '-saved', [...saved]);
+    render();
+  } else if (b.dataset.ics) {
+    const ev = EVENTS.find(x => x.id === b.dataset.ics);
+    if (ev) download(`${ev.id}-${b.dataset.day}.ics`, icsFor(ev, b.dataset.day));
+  } else if (b.id === 'tabList') setTab('list');
+  else if (b.id === 'tabMap') setTab('map');
+});
+['when', 'city', 'savedOnly'].forEach(id => $(id).addEventListener('change', render));
+$('pasteIn').addEventListener('input', renderPaste);
+
+start();
+}

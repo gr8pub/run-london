@@ -1,0 +1,32 @@
+# Run London (working name), version 0.3
+
+A free calendar and map of London runs: parkruns, club runs, social runs and races, built from organisers' own public posters, posts and websites.
+
+No account, no cookies, no analytics, no advertising trackers. Saved events stay in the visitor's browser. Booking always happens on the organiser's own page.
+
+## This repo and its twin
+This site has a twin, `dance-london`, with the same design and interface. The two are kept separate now and are built to merge later.
+
+- `core/` is the shared part: `engine.js` (list, filters, map, calendar files, saving, paste reader), `style.css` and `vendor/` (Leaflet map library). It must stay identical in both repos. Every change to `core/` is made in both, and the first line of each core file carries the core version.
+- Everything that differs lives outside `core/`: `index.html` (wording), `config.js` (name, categories, paste-reader keywords, extra fields, colours) and `events.json` (listings).
+
+## Merging the two later
+1. Create one repository with a `core/` folder (copy it from either repo; they are identical).
+2. Put each site's `index.html`, `config.js` and `events.json` in its own folder, `dance/` and `run/`.
+3. In each site's `index.html`, change `core/` to `../core/`.
+4. Add a start page linking `dance/` and `run/`.
+Saved events don't clash: each site stores them under its own name.
+
+## Event records (events.json)
+id, title, organiser, styles (keys from config.js), `rule.weekly` (0 Sunday to 6 Saturday, optional `rule.from`) or `date` (optional `until`), start, end, detail, venue, address, postcode, city, price, discounts (text, until), link, checks (things to confirm), source. Run records may add distance and pace.
+Anything not on the organiser's own material goes in `checks`, never guessed.
+
+## Hosting on GitHub Pages at run.forefoot.org
+1. Verify forefoot.org in your GitHub account settings (Pages, verified domains) first, to stop anyone else claiming your subdomains.
+2. Create the repository, upload everything in this folder (including the CNAME file, which says run.forefoot.org), then Settings, Pages, deploy from the main branch, and check the custom domain shows run.forefoot.org.
+3. Only then, at your DNS provider, add a CNAME record: name `run`, value `<your-github-username>.github.io` (no repository name).
+4. Once GitHub has checked the domain, tick Enforce HTTPS. Both steps can take up to a day.
+Planned later: club.forefoot.org as the joint start page once the two sites merge.
+
+## Credits
+Map data © OpenStreetMap contributors. Postcode locations from postcodes.io (Ordnance Survey and ONS data). Leaflet 1.9.4 © Volodymyr Agafonkin and contributors (BSD 2-Clause, licence in core/vendor/).

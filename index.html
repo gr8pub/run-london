@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://api.postcodes.io; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Run London: runs, clubs and races in one place</title>
+<meta name="claude:search" content="A free calendar and map of London runs: parkruns, club runs, social runs and races. Filter by run type, date and city, save runs, add them to your phone calendar and paste a group message to pull out its date, time, distance, postcode and price. Teal header, cream cards, a list beside a map. Also known as a running events listing.">
+<meta name="description" content="Free calendar and map of London runs, clubs and races. No account, no tracking.">
+<link rel="stylesheet" href="core/vendor/leaflet.css">
+<link rel="stylesheet" href="core/style.css">
+</head>
+<body class="run">
+<header class="top">
+  <div class="wrap">
+    <h1>Run London</h1>
+    <p class="lede">parkruns, club runs, social runs and races, in one calendar and one map. Free, no account, nothing about you is tracked.</p>
+    <p class="note">Working name. Version 0.3, 24 December 2026. Always check with the organiser before you travel.</p>
+  </div>
+</header>
+
+<section class="bar" aria-label="Filters">
+  <div class="wrap filters">
+    <div class="chips" id="styleChips" role="group" aria-label="Run type"></div>
+    <div class="row">
+      <label>When
+        <select id="when">
+          <option value="7">Next 7 days</option>
+          <option value="30" selected>Next 30 days</option>
+          <option value="90">Next 3 months</option>
+          <option value="365">Next 12 months</option>
+        </select>
+      </label>
+      <label>Where
+        <select id="city"><option value="">Everywhere</option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="savedOnly"> Saved only</label>
+      <div class="tabs" role="group" aria-label="View">
+        <button type="button" id="tabList" class="on" aria-pressed="true">List</button>
+        <button type="button" id="tabMap" aria-pressed="false">Map</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap main">
+  <section id="listPane" class="pane" aria-label="Events">
+    <p id="count" class="count"></p>
+    <div id="list"></div>
+  </section>
+  <section id="mapPane" class="pane" aria-label="Map">
+    <div id="map" role="region" aria-label="Map of venues"></div>
+    <p id="mapNote" class="small"></p>
+  </section>
+</main>
+
+<section class="paste wrap" aria-labelledby="pasteH">
+  <h2 id="pasteH">Got a run from a WhatsApp group?</h2>
+  <p>Paste the message text below. The page picks out dates, times, distances, postcodes, prices, run types, codes and links, here in your browser. Nothing is sent anywhere. It is a draft: check it against the message.</p>
+  <textarea id="pasteIn" rows="6" placeholder="Paste a message here, for example: Social 5k every Wednesday 6:30pm from the cafe, free, E14 5AB"></textarea>
+  <div id="pasteOut" class="pasteOut" aria-live="polite"></div>
+  <button type="button" id="copyDraft" class="btn" hidden>Copy draft</button>
+</section>
+
+<footer class="foot wrap">
+  <p><a href="about.html">About, privacy and terms</a></p>
+  <p>Listings come from organisers' own public posters, videos and websites. Prices, times and venues can change: check with the organiser. Booking always happens on the organiser's own page. Map data © OpenStreetMap contributors; postcode locations from postcodes.io (Ordnance Survey and ONS data). No cookies, no analytics, no advertising trackers. Your saved events stay in this browser.</p>
+</footer>
+<script src="core/vendor/leaflet.js"></script>
+<script src="config.js"></script>
+<script src="core/engine.js"></script>
+</body>
+</html>
