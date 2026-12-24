@@ -1,4 +1,4 @@
-/* CORE v0.8 (24 Dec 2026). Interface text for every language. Identical in both repos.
+/* CORE v0.9 (24 Dec 2026). Interface text for every language. Identical in both repos.
    To add a language: copy the "en" block, translate the values (keep the {placeholders}),
    then set lang and locale in config.js. Missing keys fall back to English. */
 window.I18N = {
@@ -23,6 +23,7 @@ window.I18N = {
     gone: 'That listing is no longer on the calendar. Here is everything else.', noDates: 'That listing has no dates in the next 12 months.',
     hostedBy: 'Hosted at {x}', iWent: 'I went', howWas: 'How was it?', rGood: 'Good', rOk: 'OK', rNo: 'Not for me', undo: 'Undo',
     streak: 'Your log on this device: sessions {n}, weeks in a row {w}.',
+    showPost: 'Show the {x} post', embedNote: 'Loads from {x} only when you tap; {x} then sees your visit.', seePost: 'See the post',
     endNotGiven: 'End time not given; check with the organiser.', checkTravel: 'Check with the organiser before you travel.'
   }
 };

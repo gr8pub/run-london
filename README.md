@@ -35,6 +35,9 @@ Anything not on the organiser's own material goes in `checks`, never guessed.
 - `lat` and `lng`: exact map position for places outside the UK, or where there is no postcode. UK postcodes are looked up automatically.
 - "Last 7 days" lists recent dates with an "I went" button and a quick rating (Good, OK, Not for me). This log stays on the visitor's device; shared ratings need sign-in so they cannot be faked.
 
+## Organiser posts and videos
+`media`: a list of links to the organiser's own public posts, for example `["https://www.instagram.com/p/...", "https://youtu.be/...", {"url": "https://www.tiktok.com/@name/video/...", "caption": "Last week"}]`. Instagram, TikTok and YouTube posts show as a "Show the post" button and load only when tapped (YouTube in privacy-enhanced mode); other https links show as plain links. Anything that isn't an https link is ignored.
+
 ## Owners and colours
 An event gets an owner once its organiser has claimed it and been checked: add `"owner": {"name": "...", "verified": true, "colour": "c3"}` to its record. Claimed events show "Run by ... · Verified organiser" and a coloured edge. Colours come from a fixed, readable palette (c1 to c8 in core/style.css); anything else falls back to c1, so no one can break a card's look. Unclaimed events say so and offer "Is this yours? Claim, fix or remove" once a contact email is set in config.js.
 

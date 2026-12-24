@@ -1,4 +1,4 @@
-/* CORE v0.8 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.9 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -98,6 +98,26 @@ function streakLine() {
   return tr('streak', {n: keys.length, w: streak});
 }
 
+/* Organiser posts and videos: shown as a button first; the outside service only loads when the visitor taps. */
+function mediaInfo(url) {
+  let m;
+  if ((m = /^https:\/\/(?:www\.)?(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([\w-]{6,20})/.exec(url))) return {kind: 'YouTube', src: `https://www.youtube-nocookie.com/embed/${m[1]}`};
+  if ((m = /^https:\/\/(?:www\.)?instagram\.com\/(?:p|reel)\/([\w-]{5,40})/.exec(url))) return {kind: 'Instagram', src: `https://www.instagram.com/p/${m[1]}/embed`};
+  if ((m = /^https:\/\/(?:www\.)?tiktok\.com\/@[\w.-]+\/video\/(\d{8,25})/.exec(url))) return {kind: 'TikTok', src: `https://www.tiktok.com/embed/v2/${m[1]}`};
+  if (/^https:\/\//.test(url)) return {kind: 'link'};
+  return null;
+}
+function mediaBlock(e) {
+  const items = (e.media || []).map(x => typeof x === 'string' ? {url: x} : x).filter(x => x && mediaInfo(x.url));
+  if (!items.length) return '';
+  return `<div class="media">${items.map(x => {
+    const i = mediaInfo(x.url);
+    if (i.kind === 'link') return `<a class="mlink" href="${esc(x.url)}" rel="noopener noreferrer" target="_blank">${esc(x.caption || tr('seePost'))}</a>`;
+    return `<div class="embed"><button type="button" data-embed="${esc(i.src)}" data-kind="${esc(i.kind)}">${esc(tr('showPost', {x: i.kind}))}</button>
+      <span class="small">${esc(tr('embedNote', {x: i.kind}))}</span>${x.caption ? `<span class="small">${esc(x.caption)}</span>` : ''}</div>`;
+  }).join('')}</div>`;
+}
+
 function card(r) {
   const e = r.ev;
   const o = e.owner && e.owner.verified ? e.owner : null;
@@ -127,6 +147,7 @@ function card(r) {
     ${(SITE.extra || []).filter(([k]) => e[k]).map(([k, label]) => `<p class="meta">${esc(label)}: ${esc(e[k])}</p>`).join('')}
     ${e.detail ? `<p class="meta">${esc(e.detail)}</p>` : ''}
     <div class="tags">${kind}${e.styles.map(s => `<span class="tag">${esc(STYLES[s] || s)}</span>`).join('')}</div>
+    ${mediaBlock(e)}
     ${(e.discounts || []).map(discountLine).join('')}
     ${checks.length ? `<p class="chk">${esc(tr('check', {x: checks.join('; ')}))}</p>` : ''}
     <div class="acts">
@@ -375,6 +396,13 @@ document.addEventListener('click', e => {
     saved.has(id) ? saved.delete(id) : saved.add(id);
     store.set(SITE.key + '-saved', [...saved]);
     render();
+  } else if (b.dataset.embed) {
+    const f = document.createElement('iframe');
+    f.src = b.dataset.embed; f.title = b.dataset.kind; f.loading = 'lazy';
+    f.setAttribute('allow', 'encrypted-media; picture-in-picture; fullscreen');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    f.className = 'emb ' + b.dataset.kind.toLowerCase();
+    b.parentElement.replaceWith(f);
   } else if (b.dataset.went) {
     went[b.dataset.went] = 'went'; store.set(SITE.key + '-went', went); render();
   } else if (b.dataset.rate) {

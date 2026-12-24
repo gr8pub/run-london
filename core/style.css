@@ -1,4 +1,4 @@
-/* CORE v0.8 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. */
+/* CORE v0.9 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. */
 :root{color-scheme:light dark;--bg:#fff7ef;--card:#ffffff;--ink:#1d1720;--mut:#5d5560;--line:#eadfd5;--acc:#d9482b;--acc2:#1f6f78;--warn:#8a4b00;--warnbg:#fff1d6}
 @media (prefers-color-scheme:dark){:root{--bg:#17121a;--card:#221b26;--ink:#f6efe9;--mut:#b9adb8;--line:#3a3040;--acc:#ff7a59;--acc2:#5fc3cc;--warn:#ffd28a;--warnbg:#3a2a12}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -82,3 +82,10 @@ body.run .top{color:#fff;background:#1f6f78}
 .acts button.link{background:none;border:0;text-decoration:underline;color:var(--mut)}
 #streak{margin:0 0 8px;font-weight:600;color:var(--acc2)}
 #streak:empty{display:none}
+.media{display:grid;gap:8px;margin:8px 0}
+.embed{display:grid;gap:4px;padding:10px;border:1px dashed var(--line);border-radius:10px}
+.embed button{justify-self:start;font:inherit;font-size:14px;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.emb{width:100%;border:0;border-radius:10px;background:var(--line)}
+.emb.youtube{aspect-ratio:16/9}
+.emb.instagram,.emb.tiktok{height:620px;max-width:420px}
+.mlink{font-size:14px}
