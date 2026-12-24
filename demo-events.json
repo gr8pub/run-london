@@ -1,0 +1,82 @@
+[
+ {
+  "id": "sample-riverside",
+  "title": "Sample Riverside Runners",
+  "organiser": "Sample Riverside Runners",
+  "kind": "club",
+  "styles": [
+   "club",
+   "social"
+  ],
+  "rule": {
+   "weekly": [
+    2,
+    4
+   ]
+  },
+  "start": "18:30",
+  "end": "19:30",
+  "detail": "Two loops, regroup at each corner, everyone welcome.",
+  "venue": "Sample cafe",
+  "address": "Canary Wharf",
+  "postcode": "",
+  "city": "London",
+  "price": "Free",
+  "discounts": [],
+  "link": "",
+  "strava": "https://www.strava.com/clubs",
+  "distance": "5k and 8k loops",
+  "pace": "6:00 to 7:30 per km",
+  "owner": {
+   "name": "Sample Riverside Runners",
+   "verified": true,
+   "colour": "c2"
+  },
+  "changes": [
+   {
+    "date": "2027-01-07",
+    "venue": "Sample dance studio",
+    "address": "Shoreditch",
+    "collab": [
+     "Sample Dance Crew"
+    ],
+    "note": "Run, then a salsa taster."
+   },
+   {
+    "date": "2027-01-12",
+    "cancelled": true,
+    "note": "Path closed for works"
+   }
+  ],
+  "checks": [],
+  "source": "Sample data"
+ },
+ {
+  "id": "sample-long-run",
+  "title": "Sample Saturday Long Run",
+  "organiser": "Sample Harriers",
+  "kind": "club",
+  "styles": [
+   "club"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "08:00",
+  "end": "",
+  "detail": "10 to 16k along the river.",
+  "venue": "Sample park gate",
+  "address": "Greenwich",
+  "postcode": "",
+  "city": "London",
+  "price": "Free",
+  "discounts": [],
+  "link": "",
+  "distance": "10 to 16k",
+  "pace": "Three pace groups",
+  "checks": [
+   "End time not given"
+  ],
+  "source": "Sample data"
+ }
+]

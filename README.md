@@ -21,6 +21,14 @@ Saved events don't clash: each site stores them under its own name.
 id, title, organiser, styles (keys from config.js), `rule.weekly` (0 Sunday to 6 Saturday, optional `rule.from`) or `date` (optional `until`), start, end, detail, venue, address, postcode, city, price, discounts (text, until), link, checks (things to confirm), source. Run records may add distance and pace.
 Anything not on the organiser's own material goes in `checks`, never guessed.
 
+## Regular, changing and joint events
+- `kind`: what sort of listing it is (run site: club, parkrun, race; dance site: series, oneoff, festival, course).
+- `rule.weekly` can be one day (0 Sunday to 6 Saturday) or a list, such as `[2, 4]` for a club meeting Tuesdays and Thursdays. Optional `rule.from` and `rule.until`.
+- `changes`: one entry per date that differs from the usual, for example `{"date": "2027-01-07", "venue": "...", "address": "...", "postcode": "...", "collab": ["Other crew"], "note": "..."}` or `{"date": "2027-01-12", "cancelled": true, "note": "..."}`. Run clubs mostly keep one meeting point; dance nights can move week to week; both use the same field.
+- `collab`: names of partner organisers, on the event or on one date.
+- `strava` (run site): the club's public Strava page, shown as a "Club on Strava" button. Only strava.com links are shown.
+- `demo-events.json` holds clearly labelled made-up listings. Open the site with `#demo` at the end of the address to see every feature in use.
+
 ## Owners and colours
 An event gets an owner once its organiser has claimed it and been checked: add `"owner": {"name": "...", "verified": true, "colour": "c3"}` to its record. Claimed events show "Run by ... · Verified organiser" and a coloured edge. Colours come from a fixed, readable palette (c1 to c8 in core/style.css); anything else falls back to c1, so no one can break a card's look. Unclaimed events say so and offer "Is this yours? Claim, fix or remove" once a contact email is set in config.js.
 

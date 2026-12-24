@@ -1,4 +1,4 @@
-/* CORE v0.5 (24 Dec 2026). Interface text for every language. Identical in both repos.
+/* CORE v0.6 (24 Dec 2026). Interface text for every language. Identical in both repos.
    To add a language: copy the "en" block, translate the values (keep the {placeholders}),
    then set lang and locale in config.js. Missing keys fall back to English. */
 window.I18N = {
@@ -18,6 +18,7 @@ window.I18N = {
     mapMissing: ' {n} events have no postcode yet and are in the list only.', mapMissingOne: ' 1 event has no postcode yet and is in the list only.',
     noneFound: 'none found', draft: 'Draft only. Posters as images are not read yet: type or paste their text.',
     copy: 'Copy draft', copied: 'Copied', copyFail: 'Copy failed: select the text instead',
+    weeklyOn: 'Weekly on {x}', changed: 'Change this date:', movedTo: 'moved to {x}.', changedShort: 'changed this date', cancelled: 'Cancelled this date', withX: 'With {x}', onStrava: 'Club on Strava', demoBanner: 'Sample data to show how the features look. These listings are made up.',
     endNotGiven: 'End time not given; check with the organiser.', checkTravel: 'Check with the organiser before you travel.'
   }
 };

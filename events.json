@@ -24,7 +24,8 @@
   "checks": [
    "Start point and postcode not on the page read; see the course page"
   ],
-  "source": "parkrun website"
+  "source": "parkrun website",
+  "kind": "parkrun"
  },
  {
   "id": "run-the-wharf",
@@ -49,6 +50,7 @@
   ],
   "source": "WhatsApp poster",
   "distance": "",
-  "pace": ""
+  "pace": "",
+  "kind": "race"
  }
 ]

@@ -1,4 +1,4 @@
-/* CORE v0.5 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.6 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -17,7 +17,7 @@ const store = {
 let EVENTS = [];
 let saved = new Set(store.get(SITE.key + '-saved', []));
 let picked = new Set();
-let map = null, layer = null, geoFailed = false;
+let map = null, layer = null, geoFailed = false, DEMO = false;
 
 /* Dates: work in local calendar days, never toISOString. */
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -31,7 +31,9 @@ function occurrences(ev, from, to) {
     let d = new Date(from);
     const start = ev.rule.from ? parseDay(ev.rule.from) : null;
     while (d <= to) {
-      if (d.getDay() === ev.rule.weekly && (!start || d >= start)) out.push(new Date(d));
+      const days = [].concat(ev.rule.weekly);
+      const stop = ev.rule.until ? parseDay(ev.rule.until) : null;
+      if (days.includes(d.getDay()) && (!start || d >= start) && (!stop || d <= stop)) out.push(new Date(d));
       d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
     }
   } else if (ev.date) {
@@ -49,7 +51,12 @@ function filtered() {
     if (picked.size && !ev.styles.some(s => picked.has(s))) continue;
     if (city && ev.city !== city) continue;
     if (savedOnly && !saved.has(ev.id)) continue;
-    for (const d of occurrences(ev, from, to)) rows.push({ev, d});
+    for (const d of occurrences(ev, from, to)) {
+      const ch = (ev.changes || []).find(c => c.date === ymd(d));
+      if (!ch) { rows.push({ev, d}); continue; }
+      const merged = Object.assign({}, ev, ch, {id: ev.id, base: ev, change: ch});
+      rows.push({ev: merged, d, cancelled: !!ch.cancelled});
+    }
   }
   rows.sort((a, b) => a.d - b.d || (a.ev.start || '99').localeCompare(b.ev.start || '99'));
   return rows;
@@ -74,24 +81,33 @@ function card(r) {
   const colour = o && PALETTE.includes(o.colour) ? o.colour : 'c1';
   const time = e.start ? `${esc(e.start)}${e.end ? ' ' + esc(tr('to')) + ' ' + esc(e.end) : ''}` : (e.end ? esc(tr('until', {x: e.end})) : esc(tr('timeNotGiven')));
   const where = [e.venue, e.address, e.postcode].filter(Boolean).map(esc).join(', ') || esc(tr('venueNotGiven'));
-  const rec = e.rule ? esc(tr('weekly')) : (e.until ? esc(tr('untilDate', {x: parseDay(e.until).toLocaleDateString(LOCALE, {day:'numeric', month:'short'})})) : esc(tr('oneDate')));
+  const dayNames = d => new Date(2024, 0, 7 + d).toLocaleDateString(LOCALE, {weekday: 'short'});
+  const rec = e.rule ? esc([].concat(e.rule.weekly).length > 1 ? tr('weeklyOn', {x: [].concat(e.rule.weekly).map(dayNames).join(', ')}) : tr('weekly')) : (e.until ? esc(tr('untilDate', {x: parseDay(e.until).toLocaleDateString(LOCALE, {day:'numeric', month:'short'})})) : esc(tr('oneDate')));
   const checks = [...(e.checks || [])]; const m = r.d.getMonth(), dd = r.d.getDate();
   if (e.rule && ((m === 11 && dd >= 24) || (m === 0 && dd <= 1))) checks.unshift(tr('holiday'));
   const mail = SITE.contact ? `<a href="mailto:${esc(SITE.contact)}?subject=${encodeURIComponent((o ? 'Change: ' : 'Claim: ') + e.title)}">${esc(o ? tr('fixRemove') : tr('claim'))}</a>` : '';
-  return `<article class="ev${o ? ' claimed own-' + colour : ''}">
+  const ch = e.change;
+  const changeLine = r.cancelled ? `<p class="chg cancel">${esc(tr('cancelled'))}${ch.note ? ': ' + esc(ch.note) : ''}</p>`
+    : ch ? `<p class="chg">${esc(tr('changed'))}${ch.venue ? ' ' + esc(tr('movedTo', {x: ch.venue})) : ''}${ch.note ? ' ' + esc(ch.note) : ''}</p>` : '';
+  const collab = (e.collab && e.collab.length) ? `<p class="meta collab">${esc(tr('withX', {x: [].concat(e.collab).join(', ')}))}</p>` : '';
+  const kind = e.kind && (SITE.kinds || {})[e.kind] ? `<span class="tag kind">${esc(SITE.kinds[e.kind])}</span>` : '';
+  return `<article class="ev${o ? ' claimed own-' + colour : ''}${r.cancelled ? ' cancelled' : ''}">
     <h3>${esc(e.title)}</h3>
+    ${changeLine}
     ${ownerLine(e)}
     <p class="meta">${esc(e.organiser)} · ${time} · ${rec}</p>
-    <p class="meta">${where}${e.city && e.city !== (SITE.homeCity || 'London') ? ' · ' + esc(e.city) : ''}</p>
+    ${collab}
+    <p class="meta">${SITE.placeLabel ? esc(SITE.placeLabel) + ': ' : ''}${where}${e.city && e.city !== (SITE.homeCity || 'London') ? ' · ' + esc(e.city) : ''}</p>
     ${e.price ? `<p class="meta">${esc(e.price)}</p>` : ''}
     ${(SITE.extra || []).filter(([k]) => e[k]).map(([k, label]) => `<p class="meta">${esc(label)}: ${esc(e[k])}</p>`).join('')}
     ${e.detail ? `<p class="meta">${esc(e.detail)}</p>` : ''}
-    <div class="tags">${e.styles.map(s => `<span class="tag">${esc(STYLES[s] || s)}</span>`).join('')}</div>
+    <div class="tags">${kind}${e.styles.map(s => `<span class="tag">${esc(STYLES[s] || s)}</span>`).join('')}</div>
     ${(e.discounts || []).map(discountLine).join('')}
     ${checks.length ? `<p class="chk">${esc(tr('check', {x: checks.join('; ')}))}</p>` : ''}
     <div class="acts">
       ${e.link ? `<a href="${esc(e.link)}" rel="noopener noreferrer" target="_blank">${esc(tr('organiserPage'))}</a>` : ''}
-      ${calMenu(e, r.d)}
+      ${e.strava && /^https:\/\/(www\.)?strava\.com\//.test(e.strava) ? `<a href="${esc(e.strava)}" rel="noopener noreferrer" target="_blank">${esc(tr('onStrava'))}</a>` : ''}
+      ${r.cancelled ? '' : calMenu(e, r.d)}
       ${mail}
       <button type="button" data-save="${esc(e.id)}" class="${saved.has(e.id) ? 'saved' : ''}" aria-pressed="${saved.has(e.id)}">${esc(saved.has(e.id) ? tr('saved') : tr('save'))}</button>
     </div>
@@ -201,7 +217,7 @@ async function renderMap(rows) {
     layer = L.layerGroup().addTo(map);
   }
   layer.clearLayers();
-  const byEvent = new Map(); rows.forEach(r => { if (!byEvent.has(r.ev.id)) byEvent.set(r.ev.id, r); });
+  const byEvent = new Map(); rows.filter(r => !r.cancelled).forEach(r => { const k = r.ev.id + '|' + (r.ev.postcode || ''); if (!byEvent.has(k)) byEvent.set(k, r); });
   const evs = [...byEvent.values()].map(r => r.ev);
   const pcs = [...new Set(evs.map(e => e.postcode).filter(Boolean))];
   const geo = await geocode(pcs);
@@ -212,7 +228,7 @@ async function renderMap(rows) {
     if (!ll) continue;
     shown++; pts.push(ll);
     L.circleMarker(ll, {radius: 9, weight: 2, color: '#1d1720', fillColor: SITE.pin || '#d9482b', fillOpacity: .9})
-      .bindPopup(`<strong>${esc(e.title)}</strong><br>${esc(e.venue || '')} ${esc(e.postcode)}<br>${esc(e.start || '')}${e.link ? `<br><a href="${esc(e.link)}" rel="noopener noreferrer" target="_blank">Organiser's page</a>` : ''}`)
+      .bindPopup(`<strong>${esc(e.title)}</strong><br>${esc(e.venue || '')} ${esc(e.postcode)}<br>${esc(e.start || '')}${e.change ? ' · ' + esc(tr('changedShort')) : ''}${e.link ? `<br><a href="${esc(e.link)}" rel="noopener noreferrer" target="_blank">Organiser's page</a>` : ''}`)
       .addTo(layer);
   }
   if (pts.length > 1) map.fitBounds(pts, {padding: [30, 30], maxZoom: 13});
@@ -270,12 +286,15 @@ function setTab(which) {
 
 async function start() {
   try {
-    const r = await fetch('events.json', {cache: 'no-cache'});
+    DEMO = location.hash === '#demo';
+    const r = await fetch(DEMO ? 'demo-events.json' : 'events.json', {cache: 'no-cache'});
     EVENTS = await r.json();
   } catch (e) {
     $('count').textContent = tr('loadFail');
     return;
   }
+  if (DEMO) { const b = document.createElement('p'); b.className = 'demo'; b.textContent = tr('demoBanner'); $('listPane').prepend(b); }
+  addEventListener('hashchange', () => { if ((location.hash === '#demo') !== DEMO) location.reload(); });
   const ui = store.get(SITE.key + '-ui', {});
   const used = [...new Set(EVENTS.flatMap(e => e.styles))].filter(s => STYLES[s]);
   $('styleChips').innerHTML = used.map(s => `<button type="button" data-style="${esc(s)}" aria-pressed="false">${esc(STYLES[s])}</button>`).join('');

@@ -1,4 +1,4 @@
-/* CORE v0.5 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. */
+/* CORE v0.6 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. */
 :root{color-scheme:light dark;--bg:#fff7ef;--card:#ffffff;--ink:#1d1720;--mut:#5d5560;--line:#eadfd5;--acc:#d9482b;--acc2:#1f6f78;--warn:#8a4b00;--warnbg:#fff1d6}
 @media (prefers-color-scheme:dark){:root{--bg:#17121a;--card:#221b26;--ink:#f6efe9;--mut:#b9adb8;--line:#3a3040;--acc:#ff7a59;--acc2:#5fc3cc;--warn:#ffd28a;--warnbg:#3a2a12}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -71,3 +71,9 @@ body.run .top{color:#fff;background:#1f6f78}
 .ev.claimed{border-left:6px solid var(--own,var(--acc))}
 .own-c1{--own:#d9482b}.own-c2{--own:#1f6f78}.own-c3{--own:#7a3fb0}.own-c4{--own:#2e7d32}
 .own-c5{--own:#b8860b}.own-c6{--own:#c2185b}.own-c7{--own:#1565c0}.own-c8{--own:#5d4037}
+.chg{font-size:14px;font-weight:600;margin:4px 0;padding:4px 8px;border-radius:8px;background:var(--warnbg);color:var(--warn)}
+.chg.cancel{background:var(--line);color:var(--ink)}
+.ev.cancelled h3{text-decoration:line-through;opacity:.7}
+.collab{font-weight:600}
+.tag.kind{background:var(--acc);color:#fff;border-color:var(--acc)}
+.demo{background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:10px;font-size:14px}
