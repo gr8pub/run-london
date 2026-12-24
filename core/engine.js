@@ -1,7 +1,11 @@
-/* CORE v0.4 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.5 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
+const LANG = SITE.lang || 'en', LOCALE = SITE.locale || 'en-GB';
+const tr = (k, v = {}) => { const d = (window.I18N || {}); const str = (d[LANG] && d[LANG][k]) || (d.en && d.en[k]) || k; return str.replace(/\{(\w+)\}/g, (_, x) => v[x] ?? ''); };
+/* Owner colours come from a fixed, readable palette, never free text. */
+const PALETTE = ['c1','c2','c3','c4','c5','c6','c7','c8'];
 const DAYMS = 864e5;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -19,7 +23,7 @@ let map = null, layer = null, geoFailed = false;
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const parseDay = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
 const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
-const fmtDay = d => d.toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+const fmtDay = d => d.toLocaleDateString(LOCALE, {weekday:'long', day:'numeric', month:'long', year:'numeric'});
 
 function occurrences(ev, from, to) {
   const out = [];
@@ -54,35 +58,48 @@ function filtered() {
 function discountLine(x) {
   const ends = x.until ? parseDay(x.until) : null;
   if (ends && ends < today()) return '';
-  return `<p class="disc">${esc(x.text)}${ends ? ` (until ${esc(ends.toLocaleDateString('en-GB',{day:'numeric',month:'short'}))})` : ''}</p>`;
+  return `<p class="disc">${esc(x.text)}${ends ? ` (${tr('until', {x: ''})}${esc(ends.toLocaleDateString(LOCALE,{day:'numeric',month:'short'}))})` : ''}</p>`;
 }
 
+function ownerLine(e) {
+  const o = e.owner;
+  if (o && o.verified && o.name) {
+    return `<p class="own"><span class="dot"></span>${esc(tr('runBy', {x: o.name}))} · <strong>${esc(tr('verified'))}</strong></p>`;
+  }
+  return `<p class="own unc">${esc(tr('unclaimed'))}</p>`;
+}
 function card(r) {
   const e = r.ev;
-  const time = e.start ? `${esc(e.start)}${e.end ? ' to ' + esc(e.end) : ''}` : (e.end ? `until ${esc(e.end)}` : 'Time not given');
-  const where = [e.venue, e.address, e.postcode].filter(Boolean).map(esc).join(', ') || 'Venue not given';
-  const rec = e.rule ? 'Weekly' : (e.until ? `Until ${esc(parseDay(e.until).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))}` : 'One date');
-  return `<article class="ev">
+  const o = e.owner && e.owner.verified ? e.owner : null;
+  const colour = o && PALETTE.includes(o.colour) ? o.colour : 'c1';
+  const time = e.start ? `${esc(e.start)}${e.end ? ' ' + esc(tr('to')) + ' ' + esc(e.end) : ''}` : (e.end ? esc(tr('until', {x: e.end})) : esc(tr('timeNotGiven')));
+  const where = [e.venue, e.address, e.postcode].filter(Boolean).map(esc).join(', ') || esc(tr('venueNotGiven'));
+  const rec = e.rule ? esc(tr('weekly')) : (e.until ? esc(tr('untilDate', {x: parseDay(e.until).toLocaleDateString(LOCALE, {day:'numeric', month:'short'})})) : esc(tr('oneDate')));
+  const checks = [...(e.checks || [])]; const m = r.d.getMonth(), dd = r.d.getDate();
+  if (e.rule && ((m === 11 && dd >= 24) || (m === 0 && dd <= 1))) checks.unshift(tr('holiday'));
+  const mail = SITE.contact ? `<a href="mailto:${esc(SITE.contact)}?subject=${encodeURIComponent((o ? 'Change: ' : 'Claim: ') + e.title)}">${esc(o ? tr('fixRemove') : tr('claim'))}</a>` : '';
+  return `<article class="ev${o ? ' claimed own-' + colour : ''}">
     <h3>${esc(e.title)}</h3>
+    ${ownerLine(e)}
     <p class="meta">${esc(e.organiser)} · ${time} · ${rec}</p>
-    <p class="meta">${where}${e.city && e.city !== 'London' ? ' · ' + esc(e.city) : ''}</p>
+    <p class="meta">${where}${e.city && e.city !== (SITE.homeCity || 'London') ? ' · ' + esc(e.city) : ''}</p>
     ${e.price ? `<p class="meta">${esc(e.price)}</p>` : ''}
     ${(SITE.extra || []).filter(([k]) => e[k]).map(([k, label]) => `<p class="meta">${esc(label)}: ${esc(e[k])}</p>`).join('')}
     ${e.detail ? `<p class="meta">${esc(e.detail)}</p>` : ''}
     <div class="tags">${e.styles.map(s => `<span class="tag">${esc(STYLES[s] || s)}</span>`).join('')}</div>
     ${(e.discounts || []).map(discountLine).join('')}
-    ${(() => { const c = [...(e.checks || [])]; const m = r.d.getMonth(), dd = r.d.getDate(); if (e.rule && ((m === 11 && dd >= 24) || (m === 0 && dd <= 1))) c.unshift('holiday period, weekly sessions may be off'); return c.length ? `<p class="chk">Check with the organiser: ${c.map(esc).join('; ')}.</p>` : ''; })()}
+    ${checks.length ? `<p class="chk">${esc(tr('check', {x: checks.join('; ')}))}</p>` : ''}
     <div class="acts">
-      ${e.link ? `<a href="${esc(e.link)}" rel="noopener noreferrer" target="_blank">Organiser's page</a>` : ''}
+      ${e.link ? `<a href="${esc(e.link)}" rel="noopener noreferrer" target="_blank">${esc(tr('organiserPage'))}</a>` : ''}
       ${calMenu(e, r.d)}
-      ${SITE.contact ? `<a href="mailto:${esc(SITE.contact)}?subject=${encodeURIComponent('Listing: ' + e.title)}">Claim, fix or remove</a>` : ''}
-      <button type="button" data-save="${esc(e.id)}" class="${saved.has(e.id) ? 'saved' : ''}" aria-pressed="${saved.has(e.id)}">${saved.has(e.id) ? 'Saved' : 'Save'}</button>
+      ${mail}
+      <button type="button" data-save="${esc(e.id)}" class="${saved.has(e.id) ? 'saved' : ''}" aria-pressed="${saved.has(e.id)}">${esc(saved.has(e.id) ? tr('saved') : tr('save'))}</button>
     </div>
   </article>`;
 }
 
 function renderList(rows) {
-  $('count').textContent = rows.length ? `${rows.length} date${rows.length > 1 ? 's' : ''} found` : 'Nothing in this range. Try a longer period or fewer styles.';
+  $('count').textContent = rows.length ? (rows.length === 1 ? tr('foundOne') : tr('found', {n: rows.length})) : tr('nothing');
   let html = '', last = '';
   for (const r of rows) {
     const k = ymd(r.d);
@@ -107,12 +124,12 @@ function times(ev, day) {
 const stamp = (d, allDay) => allDay ? `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}` : `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
 const isoLocal = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00`;
 function calText(ev, t) {
-  return [ev.detail, ev.price, t.guessedEnd ? 'End time not given; check with the organiser.' : '', ev.link, 'Check with the organiser before you travel.'].filter(Boolean).join(' ');
+  return [ev.detail, ev.price, t.guessedEnd ? tr('endNotGiven') : '', ev.link, tr('checkTravel')].filter(Boolean).join(' ');
 }
 const where = ev => [ev.venue, ev.address, ev.postcode, ev.city].filter(Boolean).join(', ');
 function googleUrl(ev, day, weekly) {
   const t = times(ev, day);
-  const q = new URLSearchParams({action: 'TEMPLATE', text: ev.title, dates: `${stamp(t.s, t.allDay)}/${stamp(t.e, t.allDay)}`, details: calText(ev, t), location: where(ev), ctz: 'Europe/London'});
+  const q = new URLSearchParams({action: 'TEMPLATE', text: ev.title, dates: `${stamp(t.s, t.allDay)}/${stamp(t.e, t.allDay)}`, details: calText(ev, t), location: where(ev), ctz: SITE.tz || 'Europe/London'});
   if (weekly) q.set('recur', 'RRULE:FREQ=WEEKLY');
   return 'https://calendar.google.com/calendar/render?' + q.toString();
 }
@@ -127,8 +144,8 @@ function calMenu(ev, d) {
   const row = (label, weekly) => `<span class="calrow">${label ? `<span class="small">${label}</span>` : ''}
       <a href="${esc(googleUrl(ev, day, weekly))}" rel="noopener noreferrer" target="_blank">Google</a>
       ${weekly ? '' : `<a href="${esc(outlookUrl(ev, day))}" rel="noopener noreferrer" target="_blank">Outlook</a>`}
-      <button type="button" data-ics="${id}" data-day="${day}" data-weekly="${weekly ? 1 : ''}">Apple and others (.ics)</button></span>`;
-  return `<details class="cal"><summary>Add to calendar</summary>${ev.rule ? row('This date:', false) + row('Every week:', true) : row('', false)}</details>`;
+      <button type="button" data-ics="${id}" data-day="${day}" data-weekly="${weekly ? 1 : ''}">${esc(tr('icsLabel'))}</button></span>`;
+  return `<details class="cal"><summary>${esc(tr('addCal'))}</summary>${ev.rule ? row(tr('thisDate'), false) + row(tr('everyWeek'), true) : row('', false)}</details>`;
 }
 
 /* Calendar file for one date of one event. */
@@ -138,8 +155,8 @@ function icsFor(ev, day, weekly) {
   const lines = ['BEGIN:VCALENDAR','VERSION:2.0',`PRODID:-//${SITE.name || 'Dance x Run'}//v0.2//EN`,'BEGIN:VEVENT',
     `UID:${ev.id}-${d}@dance-x-run`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`];
   if (ev.start) {
-    lines.push(`DTSTART;TZID=Europe/London:${d}T${t(ev.start)}`);
-    if (ev.end && ev.end > ev.start) lines.push(`DTEND;TZID=Europe/London:${d}T${t(ev.end)}`);
+    lines.push(`DTSTART;TZID=${SITE.tz || 'Europe/London'}:${d}T${t(ev.start)}`);
+    if (ev.end && ev.end > ev.start) lines.push(`DTEND;TZID=${SITE.tz || 'Europe/London'}:${d}T${t(ev.end)}`);
   } else {
     lines.push(`DTSTART;VALUE=DATE:${d}`);
   }
@@ -177,7 +194,7 @@ async function geocode(pcs) {
 }
 
 async function renderMap(rows) {
-  if (!window.L) { $('mapNote').textContent = 'The map could not load. The list still works.'; return; }
+  if (!window.L) { $('mapNote').textContent = tr('mapFail'); return; }
   if (!map) {
     map = L.map('map', {scrollWheelZoom: false}).setView([51.509, -0.118], 11);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
@@ -200,8 +217,8 @@ async function renderMap(rows) {
   }
   if (pts.length > 1) map.fitBounds(pts, {padding: [30, 30], maxZoom: 13});
   const missing = evs.length - shown;
-  if (geoFailed && !shown) { $('mapNote').textContent = 'Venue locations could not be looked up here (no connection to the postcode service). The list still works.'; return; }
-  $('mapNote').textContent = `${shown} venue${shown === 1 ? '' : 's'} on the map.` + (missing ? ` ${missing} event${missing === 1 ? ' has' : 's have'} no postcode yet and ${missing === 1 ? 'is' : 'are'} in the list only.` : '');
+  if (geoFailed && !shown) { $('mapNote').textContent = tr('geoFail'); return; }
+  $('mapNote').textContent = (shown === 1 ? tr('mapCountOne') : tr('mapCount', {n: shown})) + (missing ? (missing === 1 ? tr('mapMissingOne') : tr('mapMissing', {n: missing})) : '');
 }
 
 function render() {
@@ -232,13 +249,13 @@ function renderPaste() {
   const t = $('pasteIn').value.trim();
   if (!t) { $('pasteOut').innerHTML = ''; $('copyDraft').hidden = true; return; }
   const r = readMessage(t);
-  const rows = Object.entries(r).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v.length ? v.map(esc).join(', ') : '<span class="small">none found</span>'}</dd>`).join('');
-  $('pasteOut').innerHTML = `<dl>${rows}</dl><p class="small">Draft only. Posters as images are not read yet: type or paste their text.</p>`;
+  const rows = Object.entries(r).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v.length ? v.map(esc).join(', ') : `<span class="small">${esc(tr('noneFound'))}</span>`}</dd>`).join('');
+  $('pasteOut').innerHTML = `<dl>${rows}</dl><p class="small">${esc(tr('draft'))}</p>`;
   $('copyDraft').hidden = false;
   $('copyDraft').onclick = async () => {
     const text = Object.entries(r).map(([k, v]) => `${k}: ${v.join(', ') || '-'}`).join('\n');
-    try { await navigator.clipboard.writeText(text); $('copyDraft').textContent = 'Copied'; } catch (e) { $('copyDraft').textContent = 'Copy failed: select the text instead'; }
-    setTimeout(() => { $('copyDraft').textContent = 'Copy draft'; }, 2000);
+    try { await navigator.clipboard.writeText(text); $('copyDraft').textContent = tr('copied'); } catch (e) { $('copyDraft').textContent = tr('copyFail'); }
+    setTimeout(() => { $('copyDraft').textContent = tr('copy'); }, 2000);
   };
 }
 
@@ -256,7 +273,7 @@ async function start() {
     const r = await fetch('events.json', {cache: 'no-cache'});
     EVENTS = await r.json();
   } catch (e) {
-    $('count').textContent = 'Events could not be loaded. Please reload.';
+    $('count').textContent = tr('loadFail');
     return;
   }
   const ui = store.get(SITE.key + '-ui', {});

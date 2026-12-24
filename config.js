@@ -1,4 +1,8 @@
 window.SITE = {
+  lang: 'en',            // interface language, a key in core/i18n.js
+  locale: 'en-GB',       // date format
+  tz: 'Europe/London',   // time zone for calendar entries
+  homeCity: 'London',    // city not repeated on each card
   operator: '',   // who runs the site, shown on the About page
   contact: '',    // email for claims, fixes and removals; the button appears once this is set
   key: 'dxr-run',

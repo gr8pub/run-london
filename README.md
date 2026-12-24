@@ -21,6 +21,12 @@ Saved events don't clash: each site stores them under its own name.
 id, title, organiser, styles (keys from config.js), `rule.weekly` (0 Sunday to 6 Saturday, optional `rule.from`) or `date` (optional `until`), start, end, detail, venue, address, postcode, city, price, discounts (text, until), link, checks (things to confirm), source. Run records may add distance and pace.
 Anything not on the organiser's own material goes in `checks`, never guessed.
 
+## Owners and colours
+An event gets an owner once its organiser has claimed it and been checked: add `"owner": {"name": "...", "verified": true, "colour": "c3"}` to its record. Claimed events show "Run by ... · Verified organiser" and a coloured edge. Colours come from a fixed, readable palette (c1 to c8 in core/style.css); anything else falls back to c1, so no one can break a card's look. Unclaimed events say so and offer "Is this yours? Claim, fix or remove" once a contact email is set in config.js.
+
+## Languages and other cities
+All interface text lives in core/i18n.js. To add a language, copy the "en" block, translate the values, and set `lang`, `locale` (date format) and `tz` (time zone) in config.js. A city outside London sets `homeCity` and its own events.json.
+
 ## Hosting on GitHub Pages at run.forefoot.org
 1. Verify forefoot.org in your GitHub account settings (Pages, verified domains) first, to stop anyone else claiming your subdomains.
 2. Create the repository, upload everything in this folder (including the CNAME file, which says run.forefoot.org), then Settings, Pages, deploy from the main branch, and check the custom domain shows run.forefoot.org.

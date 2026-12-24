@@ -1,4 +1,4 @@
-/* CORE v0.4 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. */
+/* CORE v0.5 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. */
 :root{color-scheme:light dark;--bg:#fff7ef;--card:#ffffff;--ink:#1d1720;--mut:#5d5560;--line:#eadfd5;--acc:#d9482b;--acc2:#1f6f78;--warn:#8a4b00;--warnbg:#fff1d6}
 @media (prefers-color-scheme:dark){:root{--bg:#17121a;--card:#221b26;--ink:#f6efe9;--mut:#b9adb8;--line:#3a3040;--acc:#ff7a59;--acc2:#5fc3cc;--warn:#ffd28a;--warnbg:#3a2a12}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -64,3 +64,10 @@ body.run .top{color:#fff;background:#1f6f78}
 .cal summary{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
 .calrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
 .calrow .small{min-width:6.5em}
+/* Owner colours: a fixed palette so every card stays readable */
+.own{font-size:13px;margin:4px 0 6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.own.unc{color:var(--mut)}
+.own .dot{width:10px;height:10px;border-radius:50%;background:var(--own,var(--acc));flex:none}
+.ev.claimed{border-left:6px solid var(--own,var(--acc))}
+.own-c1{--own:#d9482b}.own-c2{--own:#1f6f78}.own-c3{--own:#7a3fb0}.own-c4{--own:#2e7d32}
+.own-c5{--own:#b8860b}.own-c6{--own:#c2185b}.own-c7{--own:#1565c0}.own-c8{--own:#5d4037}
