@@ -1,4 +1,4 @@
-/* CORE v0.6 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.7 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -91,7 +91,8 @@ function card(r) {
     : ch ? `<p class="chg">${esc(tr('changed'))}${ch.venue ? ' ' + esc(tr('movedTo', {x: ch.venue})) : ''}${ch.note ? ' ' + esc(ch.note) : ''}</p>` : '';
   const collab = (e.collab && e.collab.length) ? `<p class="meta collab">${esc(tr('withX', {x: [].concat(e.collab).join(', ')}))}</p>` : '';
   const kind = e.kind && (SITE.kinds || {})[e.kind] ? `<span class="tag kind">${esc(SITE.kinds[e.kind])}</span>` : '';
-  return `<article class="ev${o ? ' claimed own-' + colour : ''}${r.cancelled ? ' cancelled' : ''}">
+  const anchor = r.first ? ` id="ev-${esc(e.id)}"` : '';
+  return `<article${anchor} class="ev${o ? ' claimed own-' + colour : ''}${r.cancelled ? ' cancelled' : ''}">
     <h3>${esc(e.title)}</h3>
     ${changeLine}
     ${ownerLine(e)}
@@ -115,6 +116,7 @@ function card(r) {
 }
 
 function renderList(rows) {
+  const seen = new Set(); rows.forEach(r => { r.first = !seen.has(r.ev.id); seen.add(r.ev.id); });
   $('count').textContent = rows.length ? (rows.length === 1 ? tr('foundOne') : tr('found', {n: rows.length})) : tr('nothing');
   let html = '', last = '';
   for (const r of rows) {
@@ -139,9 +141,17 @@ function times(ev, day) {
 }
 const stamp = (d, allDay) => allDay ? `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}` : `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
 const isoLocal = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00`;
-function calText(ev, t) {
-  return [ev.detail, ev.price, t.guessedEnd ? tr('endNotGiven') : '', ev.link, tr('checkTravel')].filter(Boolean).join(' ');
+/* Address of this site, and of one listing on it, so calendar entries lead back here. */
+const siteUrl = () => SITE.siteUrl || (location.origin + location.pathname);
+const listingUrl = ev => siteUrl() + '#ev-' + ev.id;
+function calLines(ev, t) {
+  return [ev.detail, ev.price, t && t.guessedEnd ? tr('endNotGiven') : '',
+    ev.link ? tr('calOrganiser', {x: ev.link}) : '',
+    tr('calListing', {x: listingUrl(ev)}),
+    tr('calAll', {x: siteUrl()}),
+    tr('checkTravel')].filter(Boolean);
 }
+function calText(ev, t) { return calLines(ev, t).join('\n'); }
 const where = ev => [ev.venue, ev.address, ev.postcode, ev.city].filter(Boolean).join(', ');
 function googleUrl(ev, day, weekly) {
   const t = times(ev, day);
@@ -168,7 +178,7 @@ function calMenu(ev, d) {
 function icsFor(ev, day, weekly) {
   const d = day.replace(/-/g, '');
   const t = s => s ? s.replace(':', '') + '00' : '';
-  const lines = ['BEGIN:VCALENDAR','VERSION:2.0',`PRODID:-//${SITE.name || 'Dance x Run'}//v0.2//EN`,'BEGIN:VEVENT',
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0',`PRODID:-//${SITE.name || 'Dance x Run'}//v0.7//EN`,'BEGIN:VEVENT',
     `UID:${ev.id}-${d}@dance-x-run`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`];
   if (ev.start) {
     lines.push(`DTSTART;TZID=${SITE.tz || 'Europe/London'}:${d}T${t(ev.start)}`);
@@ -179,9 +189,9 @@ function icsFor(ev, day, weekly) {
   const clean = s => String(s || '').replace(/[\\,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
   lines.push(`SUMMARY:${clean(ev.title)}`);
   lines.push(`LOCATION:${clean([ev.venue, ev.address, ev.postcode, ev.city].filter(Boolean).join(', '))}`);
-  lines.push(`DESCRIPTION:${clean([ev.detail, ev.price, ev.link, 'Check with the organiser before you travel.'].filter(Boolean).join(' '))}`);
+  lines.push(`DESCRIPTION:${clean(calLines(ev, times(ev, day)).join('\n'))}`);
   if (weekly) lines.push('RRULE:FREQ=WEEKLY');
-  if (ev.link) lines.push(`URL:${ev.link}`);
+  lines.push(`URL:${listingUrl(ev)}`);
   lines.push('END:VEVENT', 'END:VCALENDAR');
   return lines.join('\r\n');
 }
@@ -284,6 +294,22 @@ function setTab(which) {
   render();
 }
 
+
+/* Opening the site at #ev-<id> (from a calendar entry) shows that listing. */
+function focusHash() {
+  const m = /^#ev-([\w-]+)$/.exec(location.hash);
+  if (!m) return;
+  const ev = EVENTS.find(x => x.id === m[1]);
+  if (!ev) { $('count').textContent = tr('gone'); return; }
+  picked.clear(); document.querySelectorAll('[data-style]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  $('city').value = ''; $('savedOnly').checked = false; $('when').value = '365';
+  if (!$('listPane').classList.contains('hide') || true) { $('listPane').classList.remove('hide'); }
+  render();
+  const el = document.getElementById('ev-' + m[1]);
+  if (el) { el.classList.add('hl'); el.scrollIntoView({block: 'start'}); el.setAttribute('tabindex', '-1'); el.focus({preventScroll: true}); }
+  else $('count').textContent = tr('noDates');
+}
+
 async function start() {
   try {
     DEMO = location.hash === '#demo';
@@ -294,7 +320,7 @@ async function start() {
     return;
   }
   if (DEMO) { const b = document.createElement('p'); b.className = 'demo'; b.textContent = tr('demoBanner'); $('listPane').prepend(b); }
-  addEventListener('hashchange', () => { if ((location.hash === '#demo') !== DEMO) location.reload(); });
+  addEventListener('hashchange', () => { if ((location.hash === '#demo') !== DEMO) location.reload(); else focusHash(); });
   const ui = store.get(SITE.key + '-ui', {});
   const used = [...new Set(EVENTS.flatMap(e => e.styles))].filter(s => STYLES[s]);
   $('styleChips').innerHTML = used.map(s => `<button type="button" data-style="${esc(s)}" aria-pressed="false">${esc(STYLES[s])}</button>`).join('');
@@ -306,6 +332,7 @@ async function start() {
   document.querySelectorAll('[data-style]').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.style)));
   if (matchMedia('(max-width:860px)').matches) $('mapPane').classList.add('hide');
   render();
+  focusHash();
 }
 
 document.addEventListener('click', e => {

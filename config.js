@@ -6,6 +6,7 @@ window.SITE = {
   operator: '',   // who runs the site, shown on the About page
   contact: '',    // email for claims, fixes and removals; the button appears once this is set
   key: 'dxr-run',
+  siteUrl: 'https://run.forefoot.org/',  // used in calendar entries to link back
   name: 'Run London',
   pin: '#1f6f78',
   styleWord: 'Run types',
