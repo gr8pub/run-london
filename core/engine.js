@@ -1,4 +1,4 @@
-/* CORE v0.3 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.4 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -74,7 +74,7 @@ function card(r) {
     ${(() => { const c = [...(e.checks || [])]; const m = r.d.getMonth(), dd = r.d.getDate(); if (e.rule && ((m === 11 && dd >= 24) || (m === 0 && dd <= 1))) c.unshift('holiday period, weekly sessions may be off'); return c.length ? `<p class="chk">Check with the organiser: ${c.map(esc).join('; ')}.</p>` : ''; })()}
     <div class="acts">
       ${e.link ? `<a href="${esc(e.link)}" rel="noopener noreferrer" target="_blank">Organiser's page</a>` : ''}
-      <button type="button" data-ics="${esc(e.id)}" data-day="${ymd(r.d)}">Add to calendar</button>
+      ${calMenu(e, r.d)}
       ${SITE.contact ? `<a href="mailto:${esc(SITE.contact)}?subject=${encodeURIComponent('Listing: ' + e.title)}">Claim, fix or remove</a>` : ''}
       <button type="button" data-save="${esc(e.id)}" class="${saved.has(e.id) ? 'saved' : ''}" aria-pressed="${saved.has(e.id)}">${saved.has(e.id) ? 'Saved' : 'Save'}</button>
     </div>
@@ -92,8 +92,47 @@ function renderList(rows) {
   $('list').innerHTML = html;
 }
 
+/* Calendar links: Google, Outlook, and a file for Apple and every other calendar app. */
+const pad = n => String(n).padStart(2, '0');
+function times(ev, day) {
+  const [y, m, d] = day.split('-').map(Number);
+  if (!ev.start) return {allDay: true, s: new Date(y, m - 1, d), e: new Date(y, m - 1, d + 1)};
+  const [sh, sm] = ev.start.split(':').map(Number);
+  const s = new Date(y, m - 1, d, sh, sm);
+  let e;
+  if (ev.end) { const [eh, em] = ev.end.split(':').map(Number); e = new Date(y, m - 1, d, eh, em); if (e <= s) e = new Date(e.getTime() + DAYMS); }
+  else e = new Date(s.getTime() + (SITE.defaultHours || 2) * 3600e3);
+  return {allDay: false, s, e, guessedEnd: !ev.end};
+}
+const stamp = (d, allDay) => allDay ? `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}` : `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+const isoLocal = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:00`;
+function calText(ev, t) {
+  return [ev.detail, ev.price, t.guessedEnd ? 'End time not given; check with the organiser.' : '', ev.link, 'Check with the organiser before you travel.'].filter(Boolean).join(' ');
+}
+const where = ev => [ev.venue, ev.address, ev.postcode, ev.city].filter(Boolean).join(', ');
+function googleUrl(ev, day, weekly) {
+  const t = times(ev, day);
+  const q = new URLSearchParams({action: 'TEMPLATE', text: ev.title, dates: `${stamp(t.s, t.allDay)}/${stamp(t.e, t.allDay)}`, details: calText(ev, t), location: where(ev), ctz: 'Europe/London'});
+  if (weekly) q.set('recur', 'RRULE:FREQ=WEEKLY');
+  return 'https://calendar.google.com/calendar/render?' + q.toString();
+}
+function outlookUrl(ev, day) {
+  const t = times(ev, day);
+  const q = new URLSearchParams({path: '/calendar/action/compose', rru: 'addevent', subject: ev.title, startdt: t.allDay ? day : isoLocal(t.s), enddt: t.allDay ? ymd(t.e) : isoLocal(t.e), location: where(ev), body: calText(ev, t)});
+  if (t.allDay) q.set('allday', 'true');
+  return 'https://outlook.live.com/calendar/0/deeplink/compose?' + q.toString();
+}
+function calMenu(ev, d) {
+  const day = ymd(d), id = esc(ev.id);
+  const row = (label, weekly) => `<span class="calrow">${label ? `<span class="small">${label}</span>` : ''}
+      <a href="${esc(googleUrl(ev, day, weekly))}" rel="noopener noreferrer" target="_blank">Google</a>
+      ${weekly ? '' : `<a href="${esc(outlookUrl(ev, day))}" rel="noopener noreferrer" target="_blank">Outlook</a>`}
+      <button type="button" data-ics="${id}" data-day="${day}" data-weekly="${weekly ? 1 : ''}">Apple and others (.ics)</button></span>`;
+  return `<details class="cal"><summary>Add to calendar</summary>${ev.rule ? row('This date:', false) + row('Every week:', true) : row('', false)}</details>`;
+}
+
 /* Calendar file for one date of one event. */
-function icsFor(ev, day) {
+function icsFor(ev, day, weekly) {
   const d = day.replace(/-/g, '');
   const t = s => s ? s.replace(':', '') + '00' : '';
   const lines = ['BEGIN:VCALENDAR','VERSION:2.0',`PRODID:-//${SITE.name || 'Dance x Run'}//v0.2//EN`,'BEGIN:VEVENT',
@@ -108,6 +147,7 @@ function icsFor(ev, day) {
   lines.push(`SUMMARY:${clean(ev.title)}`);
   lines.push(`LOCATION:${clean([ev.venue, ev.address, ev.postcode, ev.city].filter(Boolean).join(', '))}`);
   lines.push(`DESCRIPTION:${clean([ev.detail, ev.price, ev.link, 'Check with the organiser before you travel.'].filter(Boolean).join(' '))}`);
+  if (weekly) lines.push('RRULE:FREQ=WEEKLY');
   if (ev.link) lines.push(`URL:${ev.link}`);
   lines.push('END:VEVENT', 'END:VCALENDAR');
   return lines.join('\r\n');
@@ -247,7 +287,7 @@ document.addEventListener('click', e => {
     render();
   } else if (b.dataset.ics) {
     const ev = EVENTS.find(x => x.id === b.dataset.ics);
-    if (ev) download(`${ev.id}-${b.dataset.day}.ics`, icsFor(ev, b.dataset.day));
+    if (ev) download(`${ev.id}-${b.dataset.day}${b.dataset.weekly ? '-weekly' : ''}.ics`, icsFor(ev, b.dataset.day, !!b.dataset.weekly));
   } else if (b.id === 'tabList') setTab('list');
   else if (b.id === 'tabMap') setTab('map');
 });

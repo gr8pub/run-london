@@ -1,4 +1,4 @@
-/* CORE v0.3: fills the About page from config.js. Identical in both repos. */
+/* CORE v0.4: fills the About page from config.js. Identical in both repos. */
 {
   const S = window.SITE || {};
   const who = document.getElementById('who'), c = document.getElementById('contactLine');
