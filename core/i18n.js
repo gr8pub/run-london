@@ -1,4 +1,4 @@
-/* CORE v0.10 (24 Dec 2026). Interface text for every language. Identical in both repos.
+/* CORE v0.11 (24 Dec 2026). Interface text for every language. Identical in both repos.
    To add a language: copy the "en" block, translate the values (keep the {placeholders}),
    then set lang and locale in config.js. Missing keys fall back to English. */
 window.I18N = {
@@ -9,6 +9,12 @@ window.I18N = {
     organiserPage: "Organiser's page", save: 'Save', saved: 'Saved',
     addCal: 'Add to calendar', thisDate: 'This date:', everyWeek: 'Every week:', icsLabel: 'Apple and others (.ics)',
     runBy: 'Run by {x}', verified: 'Verified organiser', unclaimed: "Unclaimed listing, from the organiser's public material.",
+    near: 'Near', nearPh: 'Postcode, area or town', nearGoBtn: 'Search', nearMeBtn: 'Use my location', nearClearBtn: 'Clear',
+    awayKm: '{x} km away', awayMi: '{x} miles away',
+    nearNote: 'Showing listings near {x}.', nearHidden: '{n} listings without a mappable venue are hidden.', nearHiddenOne: '1 listing without a mappable venue is hidden.',
+    nearLooking: 'Finding that place...', nearNotFound: 'We could not find that place. Try a full UK postcode, a postcode area like E14, or a town name.',
+    nearOffline: 'Place search is not available right now. The list still works.', nearNoGps: 'This browser cannot share a location.',
+    nearDenied: 'Location not shared. You can type a postcode or town instead.', yourLocation: 'your location', youSearched: 'You searched: {x}',
     mClaimIntro: 'Please answer every numbered line. We check each claim before a listing is handed over, usually within a few days.',
     mFixIntro: 'Please answer every numbered line so we can check and make the change.',
     mListing: 'Listing:',

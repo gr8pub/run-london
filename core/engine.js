@@ -1,4 +1,4 @@
-/* CORE v0.10 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.11 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -18,6 +18,44 @@ let EVENTS = [];
 let saved = new Set(store.get(SITE.key + '-saved', []));
 let picked = new Set();
 let map = null, layer = null, geoFailed = false, DEMO = false;
+/* Near search. A typed place goes to postcodes.io; "Use my location" stays in this browser and is never stored or sent. */
+let near = null, nearLayer = null;
+const MI = (SITE.units || 'km') === 'mi', UNIT_KM = MI ? 1.609344 : 1;
+const UKPC = /^[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}$/i, UKOUT = /^[A-Z]{1,2}\d[A-Z\d]?$/i;
+function kmBetween(a, b) {
+  const r = Math.PI / 180, dLat = (b[0] - a[0]) * r, dLng = (b[1] - a[1]) * r;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLng / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+async function resolvePlace(q) {
+  q = q.trim(); if (!q) return null;
+  const base = 'https://api.postcodes.io/';
+  const url = UKPC.test(q) ? base + 'postcodes/' + encodeURIComponent(q) : UKOUT.test(q) ? base + 'outcodes/' + encodeURIComponent(q) : base + 'places?limit=1&q=' + encodeURIComponent(q);
+  const r = await fetch(url); if (!r.ok) return null;
+  const j = await r.json(); const x = Array.isArray(j.result) ? j.result[0] : j.result;
+  if (!x || x.latitude == null) return null;
+  return {ll: [x.latitude, x.longitude], label: x.postcode || x.name_1 || x.outcode || q};
+}
+async function placeOf(e) {
+  if (e.lat && e.lng) return [Number(e.lat), Number(e.lng)];
+  if (e.postcode && UKPC.test(e.postcode)) { const g = await geocode([e.postcode]); return g[e.postcode] || null; }
+  return null;
+}
+async function applyNear(rows) {
+  if (!near) return {rows, hidden: 0};
+  const pcs = [...new Set(rows.map(r => r.ev).filter(e => !(e.lat && e.lng)).map(e => e.postcode).filter(p => p && UKPC.test(p)))];
+  await geocode(pcs);
+  const lim = Number($('radius').value) * UNIT_KM; let hidden = 0; const out = [];
+  for (const r of rows) {
+    const ll = await placeOf(r.ev);
+    if (!ll) { hidden++; continue; }
+    r.km = kmBetween(near.ll, ll);
+    if (!lim || r.km <= lim) out.push(r);
+  }
+  if ($('sortBy').value === 'near') out.sort((a, b) => a.km - b.km || a.d - b.d);
+  return {rows: out, hidden};
+}
+const distText = km => { const v = km / UNIT_KM; return tr(MI ? 'awayMi' : 'awayKm', {x: v < 10 ? v.toFixed(1) : Math.round(v)}); };
 
 /* Dates: work in local calendar days, never toISOString. */
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -155,6 +193,7 @@ function card(r) {
   const checks = [...(e.checks || [])]; const m = r.d.getMonth(), dd = r.d.getDate();
   if (e.rule && ((m === 11 && dd >= 24) || (m === 0 && dd <= 1))) checks.unshift(tr('holiday'));
   const mail = SITE.contact ? `<a href="${esc(mailFor(e, !!o))}">${esc(o ? tr('fixRemove') : tr('claim'))}</a>` : '';
+  const dist = r.km != null ? `<p class="meta dist">${esc(distText(r.km))}</p>` : '';
   const ch = e.change;
   const changeLine = r.cancelled ? `<p class="chg cancel">${esc(tr('cancelled'))}${ch.note ? ': ' + esc(ch.note) : ''}</p>`
     : ch ? `<p class="chg">${esc(tr('changed'))}${ch.venue ? ' ' + esc(tr('movedTo', {x: ch.venue})) : ''}${ch.note ? ' ' + esc(ch.note) : ''}</p>` : '';
@@ -164,6 +203,7 @@ function card(r) {
   return `<article${anchor} class="ev${o ? ' claimed own-' + colour : ''}${r.cancelled ? ' cancelled' : ''}">
     <h3>${esc(e.title)}</h3>
     ${changeLine}
+    ${dist}
     ${ownerLine(e)}
     <p class="meta">${esc(e.organiser)} · ${time} · ${rec}</p>
     ${collab}
@@ -302,7 +342,6 @@ async function renderMap(rows) {
   layer.clearLayers();
   const byEvent = new Map(); rows.filter(r => !r.cancelled).forEach(r => { const k = r.ev.id + '|' + (r.ev.postcode || '') + '|' + (r.ev.lat || '') + '|' + (r.ev.city || ''); if (!byEvent.has(k)) byEvent.set(k, r); });
   const evs = [...byEvent.values()].map(r => r.ev);
-  const UKPC = /^[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}$/i;
   const pcs = [...new Set(evs.filter(e => !(e.lat && e.lng)).map(e => e.postcode).filter(p => p && UKPC.test(p)))];
   const geo = await geocode(pcs);
   let shown = 0;
@@ -315,15 +354,25 @@ async function renderMap(rows) {
       .bindPopup(`<strong>${esc(e.title)}</strong><br>${esc(e.venue || '')} ${esc(e.postcode)}<br>${esc(e.start || '')}${e.change ? ' · ' + esc(tr('changedShort')) : ''}${e.link ? `<br><a href="${esc(e.link)}" rel="noopener noreferrer" target="_blank">Organiser's page</a>` : ''}`)
       .addTo(layer);
   }
-  if (pts.length > 1) map.fitBounds(pts, {padding: [30, 30], maxZoom: 13});
+  if (nearLayer) nearLayer.clearLayers(); else nearLayer = L.layerGroup().addTo(map);
+  if (near) {
+    const lim = Number($('radius').value) * UNIT_KM;
+    L.circleMarker(near.ll, {radius: 7, weight: 3, color: '#fff', fillColor: '#1f6f78', fillOpacity: 1}).bindPopup(esc(tr('youSearched', {x: near.label}))).addTo(nearLayer);
+    if (lim) { const c = L.circle(near.ll, {radius: lim * 1000, weight: 1.5, color: '#1f6f78', fillOpacity: .06}).addTo(nearLayer); map.fitBounds(c.getBounds(), {padding: [20, 20]}); }
+    else if (pts.length) map.fitBounds([near.ll, ...pts], {padding: [30, 30], maxZoom: 13});
+  } else if (pts.length > 1) map.fitBounds(pts, {padding: [30, 30], maxZoom: 13});
   const missing = evs.length - shown;
   if (geoFailed && !shown) { $('mapNote').textContent = tr('geoFail'); return; }
   $('mapNote').textContent = (shown === 1 ? tr('mapCountOne') : tr('mapCount', {n: shown})) + (missing ? (missing === 1 ? tr('mapMissingOne') : tr('mapMissing', {n: missing})) : '');
 }
 
-function render() {
-  const rows = filtered();
+let renderSeq = 0;
+async function render() {
+  const seq = ++renderSeq;
+  let rows = filtered(), hidden = 0;
+  if (near) { const n = await applyNear(rows); if (seq !== renderSeq) return; rows = n.rows; hidden = n.hidden; }
   renderList(rows);
+  $('nearNote').textContent = near ? tr('nearNote', {x: near.label}) + (hidden ? ' ' + (hidden === 1 ? tr('nearHiddenOne') : tr('nearHidden', {n: hidden})) : '') : '';
   if (!$('mapPane').classList.contains('hide') || matchMedia('(min-width:861px)').matches) renderMap(rows).then(() => map && map.invalidateSize());
   store.set(SITE.key + '-ui', {when: $('when').value, city: $('city').value, picked: [...picked]});
 }
@@ -442,6 +491,25 @@ document.addEventListener('click', e => {
   else if (b.id === 'tabMap') setTab('map');
 });
 ['when', 'city', 'savedOnly'].forEach(id => $(id).addEventListener('change', render));
+['radius', 'sortBy'].forEach(id => $(id) && $(id).addEventListener('change', render));
+async function goNear() {
+  const q = $('near').value; if (!q.trim()) { clearNear(); return; }
+  $('nearNote').textContent = tr('nearLooking');
+  try { const p = await resolvePlace(q); if (!p) { $('nearNote').textContent = tr('nearNotFound'); return; } near = p; $('nearClear').hidden = false; $('sortBy').value = 'near'; render(); }
+  catch (e) { $('nearNote').textContent = tr('nearOffline'); }
+}
+function clearNear() { near = null; $('near').value = ''; $('nearClear').hidden = true; $('sortBy').value = 'date'; render(); }
+if ($('near')) {
+  $('near').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); goNear(); } });
+  $('nearGo').addEventListener('click', goNear);
+  $('nearClear').addEventListener('click', clearNear);
+  $('nearMe').addEventListener('click', () => {
+    if (!navigator.geolocation) { $('nearNote').textContent = tr('nearNoGps'); return; }
+    $('nearNote').textContent = tr('nearLooking');
+    navigator.geolocation.getCurrentPosition(pos => { near = {ll: [pos.coords.latitude, pos.coords.longitude], label: tr('yourLocation')}; $('near').value = ''; $('nearClear').hidden = false; $('sortBy').value = 'near'; render(); },
+      () => { $('nearNote').textContent = tr('nearDenied'); }, {enableHighAccuracy: false, timeout: 10000, maximumAge: 300000});
+  });
+}
 $('pasteIn').addEventListener('input', renderPaste);
 
 start();

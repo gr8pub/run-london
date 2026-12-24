@@ -43,6 +43,28 @@
         <button type="button" id="tabMap" aria-pressed="false">Map</button>
       </div>
     </div>
+    <div class="row nearRow">
+      <label class="nearLbl">Near
+        <input id="near" type="search" inputmode="search" autocomplete="postal-code" placeholder="Postcode, area or town" maxlength="60">
+      </label>
+      <button type="button" id="nearGo">Search</button>
+      <button type="button" id="nearMe">Use my location</button>
+      <label>Within
+        <select id="radius">
+          <option value="1">1 mile</option>
+          <option value="3">3 miles</option>
+          <option value="5" selected>5 miles</option>
+          <option value="10">10 miles</option>
+          <option value="25">25 miles</option>
+          <option value="0">Any distance</option>
+        </select>
+      </label>
+      <label>Sort
+        <select id="sortBy"><option value="date">By date</option><option value="near">Nearest first</option></select>
+      </label>
+      <button type="button" id="nearClear" hidden>Clear</button>
+    </div>
+    <p id="nearNote" class="small" aria-live="polite"></p>
   </div>
 </section>
 

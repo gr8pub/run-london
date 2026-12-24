@@ -1,4 +1,4 @@
-/* CORE v0.9 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. */
+/* CORE v0.11 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. */
 :root{color-scheme:light dark;--bg:#fff7ef;--card:#ffffff;--ink:#1d1720;--mut:#5d5560;--line:#eadfd5;--acc:#d9482b;--acc2:#1f6f78;--warn:#8a4b00;--warnbg:#fff1d6}
 @media (prefers-color-scheme:dark){:root{--bg:#17121a;--card:#221b26;--ink:#f6efe9;--mut:#b9adb8;--line:#3a3040;--acc:#ff7a59;--acc2:#5fc3cc;--warn:#ffd28a;--warnbg:#3a2a12}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -89,3 +89,12 @@ body.run .top{color:#fff;background:#1f6f78}
 .emb.youtube{aspect-ratio:16/9}
 .emb.instagram,.emb.tiktok{height:620px;max-width:420px}
 .mlink{font-size:14px}
+
+/* Near search (v0.11) */
+.nearRow{flex-wrap:wrap;gap:.5rem;align-items:flex-end}
+.nearLbl{flex:1 1 14rem}
+.nearLbl input{width:100%;min-width:0}
+#near{font:inherit;padding:.45rem .6rem;border:1px solid #bbb;border-radius:.5rem}
+.nearRow button{font:inherit;padding:.45rem .8rem;border-radius:.5rem;border:1px solid #1f6f78;background:#fff;color:#1f6f78;cursor:pointer}
+.nearRow button#nearGo{background:#1f6f78;color:#fff}
+.meta.dist{font-weight:600;color:#1f6f78}
