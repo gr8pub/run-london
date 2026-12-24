@@ -1,4 +1,4 @@
-/* CORE v0.9 (24 Dec 2026). Interface text for every language. Identical in both repos.
+/* CORE v0.10 (24 Dec 2026). Interface text for every language. Identical in both repos.
    To add a language: copy the "en" block, translate the values (keep the {placeholders}),
    then set lang and locale in config.js. Missing keys fall back to English. */
 window.I18N = {
@@ -9,6 +9,25 @@ window.I18N = {
     organiserPage: "Organiser's page", save: 'Save', saved: 'Saved',
     addCal: 'Add to calendar', thisDate: 'This date:', everyWeek: 'Every week:', icsLabel: 'Apple and others (.ics)',
     runBy: 'Run by {x}', verified: 'Verified organiser', unclaimed: "Unclaimed listing, from the organiser's public material.",
+    mClaimIntro: 'Please answer every numbered line. We check each claim before a listing is handed over, usually within a few days.',
+    mFixIntro: 'Please answer every numbered line so we can check and make the change.',
+    mListing: 'Listing:',
+    mFullName: 'Your full name (first and last):',
+    mOrgName: 'Organiser, club, school or brand name:',
+    mRole: 'Your role (organiser, co-organiser, teacher, venue, promoter, brand, other):',
+    mRelation: 'Your link to this event (I founded and run it / I run it but did not found it / I co-run it / I work for the owner / other, please say):',
+    mProof: 'A public link showing you run it (official website, Instagram or event page):',
+    mVerify: 'How we can confirm it is you (keep one):',
+    mVerifyA: 'I will post the code {x} on the official Instagram, website or bio for 48 hours',
+    mVerifyB: "I am sending this from the event's official email domain",
+    mVerifyC: 'I am named as organiser on the official page linked above',
+    mPhone: 'Phone (optional, only if you would like a call):',
+    mChange: 'Anything to change in the listing (optional):',
+    mConnection: 'Your connection (organiser, attendee, venue, teacher, other):',
+    mWhat: 'What is wrong or should change (or ask for removal):',
+    mEvidence: 'A link that shows the correct details (optional):',
+    mConfirm: 'By sending this I confirm these details are true and that I have read how they are used: {x}',
+    mNotice: 'Notice version: {x}',
     claim: 'Is this yours? Claim, fix or remove', fixRemove: 'Report a change or ask for removal',
     found: '{n} dates found', foundOne: '1 date found', nothing: 'Nothing in this range. Try a longer period or fewer styles.',
     loadFail: 'Events could not be loaded. Please reload.',

@@ -1,4 +1,4 @@
-/* CORE v0.9 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.10 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -118,6 +118,32 @@ function mediaBlock(e) {
   }).join('')}</div>`;
 }
 
+/* Claim and fix emails: ask for everything up front so one email is enough to check a claim. */
+const NOTICE = 'privacy-2026-12-24';
+function ffCode() {
+  const a = new Uint8Array(3); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => a[i] = Math.random() * 256);
+  return 'FF-' + [...a].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+function mailFor(e, owned) {
+  const about = (SITE.siteUrl || '') + 'about.html#claims';
+  const listing = (SITE.siteUrl || '') + '#ev-' + e.id;
+  let subject, lines;
+  if (!owned) {
+    const code = ffCode();
+    subject = `Claim: ${e.title} (${code})`;
+    lines = [tr('mClaimIntro'), '', tr('mListing') + ' ' + listing, '',
+      '1. ' + tr('mFullName'), '', '2. ' + tr('mOrgName'), '', '3. ' + tr('mRole'), '', '4. ' + tr('mRelation'), '',
+      '5. ' + tr('mProof'), '', '6. ' + tr('mVerify'), '   a) ' + tr('mVerifyA', {x: code}), '   b) ' + tr('mVerifyB'), '   c) ' + tr('mVerifyC'), '',
+      '7. ' + tr('mPhone'), '', '8. ' + tr('mChange'), '', tr('mConfirm', {x: about}), tr('mNotice', {x: NOTICE})];
+  } else {
+    subject = `Change: ${e.title}`;
+    lines = [tr('mFixIntro'), '', tr('mListing') + ' ' + listing, '',
+      '1. ' + tr('mFullName'), '', '2. ' + tr('mConnection'), '', '3. ' + tr('mWhat'), '', '4. ' + tr('mEvidence'), '',
+      tr('mConfirm', {x: about}), tr('mNotice', {x: NOTICE})];
+  }
+  return `mailto:${SITE.contact}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+}
+
 function card(r) {
   const e = r.ev;
   const o = e.owner && e.owner.verified ? e.owner : null;
@@ -128,7 +154,7 @@ function card(r) {
   const rec = e.rule ? esc([].concat(e.rule.weekly).length > 1 ? tr('weeklyOn', {x: [].concat(e.rule.weekly).map(dayNames).join(', ')}) : tr('weekly')) : (e.until ? esc(tr('untilDate', {x: parseDay(e.until).toLocaleDateString(LOCALE, {day:'numeric', month:'short'})})) : esc(tr('oneDate')));
   const checks = [...(e.checks || [])]; const m = r.d.getMonth(), dd = r.d.getDate();
   if (e.rule && ((m === 11 && dd >= 24) || (m === 0 && dd <= 1))) checks.unshift(tr('holiday'));
-  const mail = SITE.contact ? `<a href="mailto:${esc(SITE.contact)}?subject=${encodeURIComponent((o ? 'Change: ' : 'Claim: ') + e.title)}">${esc(o ? tr('fixRemove') : tr('claim'))}</a>` : '';
+  const mail = SITE.contact ? `<a href="${esc(mailFor(e, !!o))}">${esc(o ? tr('fixRemove') : tr('claim'))}</a>` : '';
   const ch = e.change;
   const changeLine = r.cancelled ? `<p class="chg cancel">${esc(tr('cancelled'))}${ch.note ? ': ' + esc(ch.note) : ''}</p>`
     : ch ? `<p class="chg">${esc(tr('changed'))}${ch.venue ? ' ' + esc(tr('movedTo', {x: ch.venue})) : ''}${ch.note ? ' ' + esc(ch.note) : ''}</p>` : '';
