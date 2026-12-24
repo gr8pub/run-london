@@ -1,4 +1,4 @@
-/* CORE v0.11 (24 Dec 2026). Interface text for every language. Identical in both repos.
+/* CORE v0.12 (24 Dec 2026). Interface text for every language. Identical in both repos.
    To add a language: copy the "en" block, translate the values (keep the {placeholders}),
    then set lang and locale in config.js. Missing keys fall back to English. */
 window.I18N = {
@@ -15,6 +15,7 @@ window.I18N = {
     nearLooking: 'Finding that place...', nearNotFound: 'We could not find that place. Try a full UK postcode, a postcode area like E14, or a town name.',
     nearOffline: 'Place search is not available right now. The list still works.', nearNoGps: 'This browser cannot share a location.',
     nearDenied: 'Location not shared. You can type a postcode or town instead.', yourLocation: 'your location', youSearched: 'You searched: {x}',
+    titleCity: '{v} {c}', titleNear: '{v} near {c}', titleAny: '{v} near you',
     mClaimIntro: 'Please answer every numbered line. We check each claim before a listing is handed over, usually within a few days.',
     mFixIntro: 'Please answer every numbered line so we can check and make the change.',
     mListing: 'Listing:',

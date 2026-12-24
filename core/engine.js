@@ -1,4 +1,4 @@
-/* CORE v0.11 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.12 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -208,7 +208,7 @@ function card(r) {
     <p class="meta">${esc(e.organiser)} · ${time} · ${rec}</p>
     ${collab}
     ${e.host ? `<p class="meta">${esc(tr('hostedBy', {x: e.host}))}</p>` : ''}
-    <p class="meta">${SITE.placeLabel ? esc(SITE.placeLabel) + ': ' : ''}${where}${e.city && e.city !== (SITE.homeCity || 'London') ? ' · ' + esc(e.city) : ''}</p>
+    <p class="meta">${SITE.placeLabel ? esc(SITE.placeLabel) + ': ' : ''}${where}${e.city && e.city !== (SITE.homeCity || '') ? ' · ' + esc(e.city) : ''}</p>
     ${e.price ? `<p class="meta">${esc(e.price)}</p>` : ''}
     ${(SITE.extra || []).filter(([k]) => e[k]).map(([k, label]) => `<p class="meta">${esc(label)}: ${esc(e[k])}</p>`).join('')}
     ${e.detail ? `<p class="meta">${esc(e.detail)}</p>` : ''}
@@ -366,11 +366,22 @@ async function renderMap(rows) {
   $('mapNote').textContent = (shown === 1 ? tr('mapCountOne') : tr('mapCount', {n: shown})) + (missing ? (missing === 1 ? tr('mapMissingOne') : tr('mapMissing', {n: missing})) : '');
 }
 
+/* Heading follows the place: "<verb> <city>", "<verb> near <place>", or "<verb> near you". */
+function setTitle() {
+  const verb = SITE.verb || '', city = $('city') ? $('city').value : '';
+  let t;
+  if (city) t = tr('titleCity', {v: verb, c: city});
+  else if (near && near.label !== tr('yourLocation')) t = tr('titleNear', {v: verb, c: near.label});
+  else t = tr('titleAny', {v: verb});
+  if ($('pageTitle')) $('pageTitle').textContent = t;
+  document.title = t + ' · ' + (SITE.name || 'forefoot');
+}
 let renderSeq = 0;
 async function render() {
   const seq = ++renderSeq;
   let rows = filtered(), hidden = 0;
   if (near) { const n = await applyNear(rows); if (seq !== renderSeq) return; rows = n.rows; hidden = n.hidden; }
+  setTitle();
   renderList(rows);
   $('nearNote').textContent = near ? tr('nearNote', {x: near.label}) + (hidden ? ' ' + (hidden === 1 ? tr('nearHiddenOne') : tr('nearHidden', {n: hidden})) : '') : '';
   if (!$('mapPane').classList.contains('hide') || matchMedia('(min-width:861px)').matches) renderMap(rows).then(() => map && map.invalidateSize());
@@ -451,6 +462,12 @@ async function start() {
   $('city').innerHTML = '<option value="">Everywhere</option>' + cities.map(c => `<option>${esc(c)}</option>`).join('');
   if (ui.when) $('when').value = ui.when;
   if (ui.city && cities.includes(ui.city)) $('city').value = ui.city;
+  const qCity = new URLSearchParams(location.search).get('city');
+  if (qCity) {
+    const hit = cities.find(c => c.toLowerCase() === qCity.trim().toLowerCase());
+    if (hit) $('city').value = hit;
+    else if ($('near')) { $('near').value = qCity.slice(0, 60); setTimeout(goNear, 0); }
+  }
   (ui.picked || []).filter(s => used.includes(s)).forEach(s => picked.add(s));
   document.querySelectorAll('[data-style]').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.style)));
   if (matchMedia('(max-width:860px)').matches) $('mapPane').classList.add('hide');

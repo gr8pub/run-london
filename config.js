@@ -7,7 +7,8 @@ window.SITE = {
   contact: 'clubs@forefoot.org',    // email for claims, fixes and removals; the button appears once this is set
   key: 'dxr-run',
   siteUrl: 'https://run.forefoot.org/',  // used in calendar entries to link back
-  name: 'Run London',
+  name: 'Forefoot Run',
+  verb: 'Run',   // heading becomes 'Run <city>' or 'Run near you'
   pin: '#1f6f78',
   styleWord: 'Run types',
   distances: true,
