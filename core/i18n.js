@@ -1,4 +1,4 @@
-/* CORE v0.12 (24 Dec 2026). Interface text for every language. Identical in both repos.
+/* CORE v0.13 (24 Dec 2026). Interface text for every language. Identical in both repos.
    To add a language: copy the "en" block, translate the values (keep the {placeholders}),
    then set lang and locale in config.js. Missing keys fall back to English. */
 window.I18N = {
@@ -15,6 +15,27 @@ window.I18N = {
     nearLooking: 'Finding that place...', nearNotFound: 'We could not find that place. Try a full UK postcode, a postcode area like E14, or a town name.',
     nearOffline: 'Place search is not available right now. The list still works.', nearNoGps: 'This browser cannot share a location.',
     nearDenied: 'Location not shared. You can type a postcode or town instead.', yourLocation: 'your location', youSearched: 'You searched: {x}',
+    mNewSubject: 'New listing ({x})', mNewIntro: 'Please answer every numbered line. We check each new listing before it goes live, usually within a few days.',
+    mEvName: 'Event name:', mEvStyles: 'Style or type (for example salsa, bachata, social run, walk-run):',
+    mEvWhen: 'When (weekly day and start/finish time, or the date):', mEvWhere: 'Venue name, address and postcode, and city:',
+    mEvPrice: 'Price, and any discounts or free first session:', mEvLink: 'Booking or info link:',
+    gUserH: 'Make {n} yours', gStylesH: 'What do you like? Pick your {w}', gStylesNote: 'Saved on this device only, so the list opens the way you like it.',
+    gWhereH: 'Where are you?', gInstallH: 'Keep it on your phone', gInstallBtn: 'Save as app', gInstalled: 'You are already using it as an app.',
+    gInstallIOS: 'On iPhone or iPad: in Safari, tap the Share button, then "Add to Home Screen".',
+    gInstallOther: 'On Android or a computer: open your browser menu and choose "Install app" or "Add to Home screen".',
+    gBookmark: 'Or simply bookmark this page.', gHabitH: 'Build the habit',
+    gHabit: 'After each session, tap "I went". Your weekly streak and log stay on this device, never on our side.',
+    gOrgH: 'For organisers, teachers and run leaders', gOrg1H: '1. Already listed?',
+    gOrg1: 'Find your event in the list and tap "Is this yours?". An email opens with a few questions (your full name, your link to the event and a quick check) so we can hand the listing to you.',
+    gShowList: 'Show me the list', gOrg2H: '2. Not listed yet?',
+    gOrg2: 'Add your event. An email opens with everything we need in one go: when, where, price, booking link, and how we confirm it is yours.',
+    gAddEvent: 'Add my event', gOrg3H: '3. What you get, free',
+    gOrg3a: 'A "Verified organiser" badge once we have checked it is you.', gOrg3b: 'Your own colour on your listings.',
+    gOrg3c: 'Changes, cancellations and guest collaborations shown on the right date, and in people\'s calendars.',
+    gOrg3d: 'Coming soon: sign in with an emailed link to update your listing yourself in one tap.',
+    gOrg4H: '4. Tell your group', gOrg4: 'Share the link in your WhatsApp or Instagram so your regulars can add your dates to their calendar.',
+    gCopyLink: 'Copy the link', gCopied: 'Copied',
+    gOrgPrivacy: 'We use your details only to check and manage your listing. Your name, email and phone are never shown on the site. See About for how long we keep them.',
     titleCity: '{v} {c}', titleNear: '{v} near {c}', titleAny: '{v} near you',
     mClaimIntro: 'Please answer every numbered line. We check each claim before a listing is handed over, usually within a few days.',
     mFixIntro: 'Please answer every numbered line so we can check and make the change.',

@@ -1,4 +1,4 @@
-/* CORE v0.11 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. */
+/* CORE v0.13 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. */
 :root{color-scheme:light dark;--bg:#fff7ef;--card:#ffffff;--ink:#1d1720;--mut:#5d5560;--line:#eadfd5;--acc:#d9482b;--acc2:#1f6f78;--warn:#8a4b00;--warnbg:#fff1d6}
 @media (prefers-color-scheme:dark){:root{--bg:#17121a;--card:#221b26;--ink:#f6efe9;--mut:#b9adb8;--line:#3a3040;--acc:#ff7a59;--acc2:#5fc3cc;--warn:#ffd28a;--warnbg:#3a2a12}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -98,3 +98,23 @@ body.run .top{color:#fff;background:#1f6f78}
 .nearRow button{font:inherit;padding:.45rem .8rem;border-radius:.5rem;border:1px solid #1f6f78;background:#fff;color:#1f6f78;cursor:pointer}
 .nearRow button#nearGo{background:#1f6f78;color:#fff}
 .meta.dist{font-weight:600;color:#1f6f78}
+
+/* Guides and save-as-app (v0.13) */
+.rolebar{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 0}
+.rolebar button{font:inherit;font-weight:600;padding:.55rem 1rem;border-radius:999px;border:2px solid #fff;background:#fff;color:#222;cursor:pointer}
+.rolebar button#roleOrg,.rolebar button#installBtn{background:transparent;color:#fff}
+.rolebar.fresh button#roleUser{box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+dialog#guide{max-width:34rem;width:calc(100% - 2rem);border:0;border-radius:1rem;padding:1.2rem 1.2rem .6rem;box-shadow:0 10px 40px rgba(0,0,0,.3);background:#fffdf9;color:#222}
+dialog#guide::backdrop{background:rgba(20,20,20,.45)}
+#guideBody h2{margin:.2rem 0 .8rem;font-size:1.3rem}
+.gstep{border-top:1px solid #eee;padding:.7rem 0}
+.gstep h3{margin:0 0 .4rem;font-size:1rem}
+.gstep p{margin:.3rem 0}
+.gstep ul{margin:.2rem 0;padding-left:1.2rem}
+.gstep .chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.grow{display:flex;flex-wrap:wrap;gap:.4rem}
+.grow input{flex:1 1 10rem;min-width:0;font:inherit;padding:.45rem .6rem;border:1px solid #bbb;border-radius:.5rem}
+.gstep button,.gfoot button{font:inherit;padding:.45rem .8rem;border-radius:.5rem;border:1px solid #1f6f78;background:#fff;color:#1f6f78;cursor:pointer}
+.gbtn{display:inline-block;font:inherit;font-weight:600;padding:.5rem .9rem;border-radius:.5rem;background:#1f6f78!important;color:#fff!important;border:0!important;text-decoration:none;margin-top:.3rem}
+body.dance .gbtn{background:#d9482b!important}
+.gfoot{text-align:right;margin:.4rem 0 0}

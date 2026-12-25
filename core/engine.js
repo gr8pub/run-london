@@ -1,4 +1,4 @@
-/* CORE v0.12 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.13 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -528,6 +528,91 @@ if ($('near')) {
   });
 }
 $('pasteIn').addEventListener('input', renderPaste);
+
+/* Guides for visitors and organisers, saved preferences, and "save as app". v0.13 */
+function newEventMail() {
+  const code = ffCode(), about = (SITE.siteUrl || '') + 'about.html#claims';
+  const lines = [tr('mNewIntro'), '',
+    '1. ' + tr('mEvName'), '', '2. ' + tr('mOrgName'), '', '3. ' + tr('mEvStyles'), '', '4. ' + tr('mEvWhen'), '',
+    '5. ' + tr('mEvWhere'), '', '6. ' + tr('mEvPrice'), '', '7. ' + tr('mEvLink'), '',
+    '8. ' + tr('mFullName'), '', '9. ' + tr('mRole'), '', '10. ' + tr('mRelation'), '', '11. ' + tr('mProof'), '',
+    '12. ' + tr('mVerify'), '   a) ' + tr('mVerifyA', {x: code}), '   b) ' + tr('mVerifyB'), '   c) ' + tr('mVerifyC'), '',
+    '13. ' + tr('mPhone'), '', tr('mConfirm', {x: about}), tr('mNotice', {x: NOTICE})];
+  return `mailto:${SITE.contact}?subject=${encodeURIComponent(tr('mNewSubject', {x: code}))}&body=${encodeURIComponent(lines.join('\n'))}`;
+}
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+let installEvt = null;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if ($('installBtn')) $('installBtn').hidden = false; });
+function installBlock() {
+  const box = el('div', 'gstep');
+  box.append(el('h3', '', tr('gInstallH')));
+  if (standalone) { box.append(el('p', '', tr('gInstalled'))); return box; }
+  if (installEvt) {
+    const b = el('button', 'gbtn', tr('gInstallBtn')); b.type = 'button';
+    b.addEventListener('click', async () => { installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null; $('installBtn').hidden = true; });
+    box.append(b);
+  }
+  box.append(el('p', '', isIOS ? tr('gInstallIOS') : tr('gInstallOther')));
+  box.append(el('p', 'small', tr('gBookmark')));
+  return box;
+}
+function openGuide(role) {
+  const d = $('guide'), body = $('guideBody'); body.replaceChildren();
+  const prefs = store.get(SITE.key + '-prefs', {}); prefs.role = role; store.set(SITE.key + '-prefs', prefs);
+  if (role === 'user') {
+    body.append(el('h2', '', tr('gUserH', {n: SITE.name || ''})));
+    const s1 = el('div', 'gstep'); s1.append(el('h3', '', tr('gStylesH', {w: (SITE.styleWord || '').toLowerCase()})));
+    const chips = el('div', 'chips');
+    document.querySelectorAll('#styleChips [data-style]').forEach(src => {
+      const b = el('button', '', src.textContent); b.type = 'button'; b.dataset.gstyle = src.dataset.style;
+      b.setAttribute('aria-pressed', picked.has(src.dataset.style));
+      b.addEventListener('click', () => { src.click(); b.setAttribute('aria-pressed', picked.has(src.dataset.style)); });
+      chips.append(b);
+    });
+    s1.append(chips, el('p', 'small', tr('gStylesNote'))); body.append(s1);
+    const s2 = el('div', 'gstep'); s2.append(el('h3', '', tr('gWhereH')));
+    const row = el('div', 'grow');
+    const inp = el('input'); inp.type = 'search'; inp.placeholder = tr('nearPh'); inp.maxLength = 60; inp.value = $('near') ? $('near').value : '';
+    const go = el('button', 'gbtn', tr('nearGoBtn')); go.type = 'button';
+    go.addEventListener('click', () => { if (!$('near')) return; $('near').value = inp.value; d.close(); goNear(); });
+    const me = el('button', '', tr('nearMeBtn')); me.type = 'button';
+    me.addEventListener('click', () => { d.close(); $('nearMe').click(); });
+    row.append(inp, go, me); s2.append(row); body.append(s2);
+    body.append(installBlock());
+    const s4 = el('div', 'gstep'); s4.append(el('h3', '', tr('gHabitH')), el('p', '', tr('gHabit'))); body.append(s4);
+  } else {
+    body.append(el('h2', '', tr('gOrgH')));
+    const s1 = el('div', 'gstep'); s1.append(el('h3', '', tr('gOrg1H')), el('p', '', tr('gOrg1')));
+    const show = el('button', 'gbtn', tr('gShowList')); show.type = 'button';
+    show.addEventListener('click', () => { d.close(); $('listPane').scrollIntoView({behavior: 'smooth'}); });
+    s1.append(show); body.append(s1);
+    const s2 = el('div', 'gstep'); s2.append(el('h3', '', tr('gOrg2H')), el('p', '', tr('gOrg2')));
+    if (SITE.contact) { const a = el('a', 'gbtn', tr('gAddEvent')); a.href = newEventMail(); s2.append(a); }
+    body.append(s2);
+    const s3 = el('div', 'gstep'); s3.append(el('h3', '', tr('gOrg3H')));
+    const ul = el('ul'); ['gOrg3a', 'gOrg3b', 'gOrg3c', 'gOrg3d'].forEach(k => ul.append(el('li', '', tr(k)))); s3.append(ul); body.append(s3);
+    const s4 = el('div', 'gstep'); s4.append(el('h3', '', tr('gOrg4H')), el('p', '', tr('gOrg4')));
+    const copy = el('button', '', tr('gCopyLink')); copy.type = 'button';
+    copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(SITE.siteUrl || location.href); copy.textContent = tr('gCopied'); } catch (e) { copy.textContent = SITE.siteUrl || location.href; } });
+    s4.append(copy); body.append(s4);
+    body.append(el('p', 'small', tr('gOrgPrivacy')));
+  }
+  if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+}
+if ($('guide')) {
+  $('roleUser').addEventListener('click', () => openGuide('user'));
+  $('roleOrg').addEventListener('click', () => openGuide('org'));
+  $('guideClose').addEventListener('click', () => $('guide').close());
+  $('guide').addEventListener('click', e => { if (e.target === $('guide')) $('guide').close(); });
+  $('installBtn').addEventListener('click', () => { const d = $('guide'), b = $('guideBody'); b.replaceChildren(installBlock()); d.showModal ? d.showModal() : d.setAttribute('open', ''); });
+  if (isIOS && !standalone) $('installBtn').hidden = false;
+  if (!store.get(SITE.key + '-prefs', null)) $('rolebar').classList.add('fresh');
+}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/claude|claudeusercontent/.test(location.hostname)) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
 
 start();
 }
