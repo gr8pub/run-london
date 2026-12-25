@@ -779,7 +779,7 @@ function requestDialog(id, kindPreset, msgPreset) {
     if (!httpsOk(evid.value)) return formMsg(f, tr('aNeedHttps'));
     go.disabled = true;
     const {error} = await SB.from('requests').insert({event_id: id || null, full_name: full.value.trim(), relationship: rel.value, kind: kind.value,
-      message: msg.value.trim(), evidence_url: evid.value.trim() || null, consent_version: NOTICE});
+      message: msg.value.trim(), evidence_url: evid.value.trim() || null, consent_version: NOTICE, site: SITE.site});
     go.disabled = false;
     if (error) return formMsg(f, /Too many/.test(error.message) ? tr('aTooMany') : tr('aSaveFail'));
     f.replaceChildren(el('p', 'fmsg ok', tr('aRequestSent')));
@@ -803,7 +803,7 @@ function addEventDialog() {
     if (!httpsOk(link.value)) return formMsg(f, tr('aNeedHttps'));
     const message = [`Event: ${name.value}`, `Organiser: ${org.value}`, `Role: ${role.value}`, `Styles: ${styles.value}`, `When: ${when.value}`, `Where: ${where.value}`, `Price: ${price.value}`, `Site: ${SITE.site}`].join('\n').slice(0, 1000);
     go.disabled = true;
-    const {error} = await SB.from('requests').insert({event_id: null, full_name: full.value.trim(), relationship: 'organiser', kind: 'new', message, evidence_url: link.value.trim() || null, consent_version: NOTICE});
+    const {error} = await SB.from('requests').insert({event_id: null, full_name: full.value.trim(), relationship: 'organiser', kind: 'new', message, evidence_url: link.value.trim() || null, consent_version: NOTICE, site: SITE.site});
     go.disabled = false;
     if (error) return formMsg(f, /Too many/.test(error.message) ? tr('aTooMany') : tr('aSaveFail'));
     f.replaceChildren(el('p', 'fmsg ok', tr('aEventSent')));
