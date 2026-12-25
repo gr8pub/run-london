@@ -1,0 +1,20 @@
+name: Shared core check
+# Fails when core/ here differs from core/ in the twin repo, so a fix cannot reach one site and miss the other.
+on:
+  push:
+    paths: ['core/**']
+  schedule:
+    - cron: '41 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with gr8pub/dance-london
+        run: |
+          sleep 90
+          git clone --depth 1 https://github.com/gr8pub/dance-london.git /tmp/twin
+          if diff -rq core /tmp/twin/core; then echo "core/ identical in both sites"; else echo "::error::core/ differs between this repo and gr8pub/dance-london. Copy the change to both."; exit 1; fi
