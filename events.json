@@ -1,56 +1,113 @@
 [
-  {
-    "id": "mile-end-parkrun",
-    "title": "Mile End parkrun",
-    "organiser": "parkrun",
-    "styles": [
-      "parkrun"
-    ],
-    "rule": {
-      "weekly": 6
-    },
-    "start": "09:00",
-    "end": "",
-    "detail": "Weekly free 5k community event. Register before your first visit.",
-    "venue": "In front of Mile End Stadium, Mile End Park",
-    "address": "Burdett Road",
-    "postcode": "E3 4HL",
-    "city": "London",
-    "price": "Free",
-    "discounts": [],
-    "link": "https://www.parkrun.org.uk/mileend/",
-    "distance": "5k",
-    "pace": "",
-    "checks": [
-      "Start point (in front of Mile End Stadium, E3 4HL) taken from GoodGym and Friends of Mile End Park pages; the parkrun course page could not be opened on 24 Dec 2026, so check it before you go"
-    ],
-    "source": "parkrun website",
-    "kind": "parkrun"
+ {
+  "id": "mile-end-parkrun",
+  "title": "Mile End parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
   },
-  {
-    "id": "run-the-wharf",
-    "title": "Run the Wharf 2027 (Friday Night Lights)",
-    "organiser": "On and Friday Night Lights",
-    "styles": [
-      "race"
-    ],
-    "date": "2027-09-02",
-    "start": "",
-    "end": "",
-    "detail": "Early bird tickets sold out; next release coming.",
-    "venue": "",
-    "address": "Canary Wharf",
-    "postcode": "",
-    "city": "London",
-    "price": "",
-    "discounts": [],
-    "link": "",
-    "checks": [
-      "Named Friday Night Lights but 2 Sep 2027 is a Thursday"
-    ],
-    "source": "WhatsApp poster",
-    "distance": "",
-    "pace": "",
-    "kind": "race"
-  }
+  "start": "09:00",
+  "end": "",
+  "detail": "Weekly free 5k community event. Register before your first visit.",
+  "venue": "In front of Mile End Stadium, Mile End Park",
+  "address": "Burdett Road",
+  "postcode": "E3 4HL",
+  "city": "London",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.org.uk/mileend/",
+  "distance": "5k",
+  "pace": "",
+  "checks": [
+   "Start point (in front of Mile End Stadium, E3 4HL) taken from GoodGym and Friends of Mile End Park pages; the parkrun course page could not be opened on 24 Dec 2026, so check it before you go"
+  ],
+  "source": "parkrun website",
+  "kind": "parkrun"
+ },
+ {
+  "id": "run-the-wharf",
+  "title": "Run the Wharf 2027 (Friday Night Lights)",
+  "organiser": "On and Friday Night Lights",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-09-02",
+  "start": "",
+  "end": "",
+  "detail": "Early bird tickets sold out; next release coming.",
+  "venue": "",
+  "address": "Canary Wharf",
+  "postcode": "",
+  "city": "London",
+  "price": "",
+  "discounts": [],
+  "link": "",
+  "checks": [
+   "Named Friday Night Lights but 2 Sep 2027 is a Thursday"
+  ],
+  "source": "WhatsApp poster",
+  "distance": "",
+  "pace": "",
+  "kind": "race"
+ },
+ {
+  "id": "lsr-wednesday",
+  "title": "London Social Runners, Wednesday Run & Social Beer",
+  "organiser": "London Social Runners",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 3
+  },
+  "start": "19:00",
+  "end": "",
+  "detail": "7.5km loop along the river, over Tower Bridge and back over Waterloo Bridge, then a drink at The Understudy. Keep at least 6 minutes per km. Sign up on Meetup or Strava.",
+  "venue": "Outside the National Theatre main entrance (river side)",
+  "address": "South Bank",
+  "postcode": "SE1 9PX",
+  "city": "London",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.meetup.com/londonsocialrunners/",
+  "distance": "7.5km",
+  "pace": "6 min/km or faster",
+  "checks": [
+   "Read from the group's Meetup page (copy dated 20 Dec 2026); check the event there for holiday changes"
+  ],
+  "source": "Organiser's Meetup page",
+  "kind": "series"
+ },
+ {
+  "id": "lsr-saturday",
+  "title": "London Social Runners, Saturday Run & Social Brunch",
+  "organiser": "London Social Runners",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "10:00",
+  "end": "",
+  "detail": "One anticlockwise lap of Hyde Park, about 6.5km, at your own pace, then coffee and brunch at Whole Foods on Kensington High Street. They leave promptly.",
+  "venue": "Kings Arms Gate, south-west corner of Kensington Gardens",
+  "address": "Near the Royal Garden Hotel, 2-24 Kensington High Street",
+  "postcode": "",
+  "city": "London",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.meetup.com/londonsocialrunners/",
+  "distance": "6.5km",
+  "pace": "Any",
+  "checks": [
+   "Read from the group's Meetup page (copy dated 20 Dec 2026); check the event there for holiday changes",
+   "No postcode on the organiser's page, so not on the map"
+  ],
+  "source": "Organiser's Meetup page",
+  "kind": "series"
+ }
 ]
