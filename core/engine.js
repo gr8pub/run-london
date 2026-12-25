@@ -1,5 +1,7 @@
-/* CORE v0.25 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.26 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
+/* Refuse to run inside another site's frame (clickjacking). GitHub Pages cannot send a frame-ancestors header, so this guard does the job. */
+if (window.top !== window.self) { try { window.top.location.replace(window.location.href); } catch (e) { /* sandboxed */ } document.documentElement.textContent = ''; throw new Error('Forefoot will not run inside another site'); }
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
 const LANG = SITE.lang || 'en', LOCALE = SITE.locale || 'en-GB';

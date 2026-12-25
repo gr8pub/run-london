@@ -1,13 +1,21 @@
-# Run London (working name), version 0.3
+# Run London (forefoot.org), version 0.26 (25 Dec 2026)
 
 A free calendar and map of London runs: parkruns, club runs, social runs and races, built from organisers' own public posters, posts and websites.
 
-No account, no cookies, no analytics, no advertising trackers. Saved events stay in the visitor's browser. Booking always happens on the organiser's own page.
+No account is needed to browse. No ads, no analytics, no tracking cookies. Saved events, "I went" logs and streaks stay in the visitor's browser. Booking always happens on the organiser's own page.
+
+## What runs where (read this before judging security)
+Older versions (up to 0.3) were a pure static site with no server. Since 0.15 that is no longer true:
+- **In the browser (this repo, served by GitHub Pages):** the calendar, map, search, paste reader and saved events. Plain HTML, CSS and JavaScript, no build step, a strict Content-Security-Policy and a guard that refuses to run inside another site's frame.
+- **On the server (Supabase, Frankfurt):** sign-in by email link, organiser claims and fixes, member posts and votes, team roles, club pages' bios, links and logos, and an audit log. Every rule about who may read or change what is enforced in the database (row-level security and checked functions in `supabase/migrations/`), never by hiding buttons. The key in `config.js` is Supabase's publishable key, public by design.
+- **Email:** sign-in links and record copies are sent through Resend from contact.forefoot.org.
+- **Nightly build (GitHub Actions):** `tools/build_clubs.py` writes the club pages, sitemap, robots.txt and llms.txt. Club pages run no scripts at all.
+- **Third parties a visitor's browser may contact:** OpenStreetMap (map tiles), postcodes.io (postcode lookup), and Instagram, TikTok or YouTube only after the visitor taps to open a post. The full list is on the About page.
 
 ## This repo and its twin
 This site has a twin, `dance-london`, with the same design and interface. The two are kept separate now and are built to merge later.
 
-- `core/` is the shared part: `engine.js` (list, filters, map, calendar files, saving, paste reader), `style.css` and `vendor/` (Leaflet map library). It must stay identical in both repos. Every change to `core/` is made in both, and the first line of each core file carries the core version.
+- `core/` is the shared part: `engine.js` (list, filters, map, calendar files, saving, paste reader), `style.css` and `vendor/` (Leaflet map library). It must stay identical in both repos; a GitHub check (`.github/workflows/core-check.yml`) fails if the two copies differ. Every change to `core/` is made in both, and the first line of each core file carries the core version.
 - Everything that differs lives outside `core/`: `index.html` (wording), `config.js` (name, categories, paste-reader keywords, extra fields, colours) and `events.json` (listings).
 
 ## Merging the two later
