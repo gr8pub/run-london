@@ -111,7 +111,7 @@ async function boot() {
     $('signout').hidden = true;
     const box = el('section', 'apane');
     const email = el('input'); email.type = 'email'; email.autocomplete = 'email'; email.placeholder = 'you@example.com'; email.maxLength = 200;
-    const go = el('button', 'ok', 'Email me a sign-in link'); go.type = 'button';
+    const go = el('button', 'gbtn', 'Email me a sign-in link'); go.type = 'button';
     const out = el('p', 'small'); out.setAttribute('aria-live', 'polite');
     go.addEventListener('click', async () => {
       const v = email.value.trim(); if (!/^\S+@\S+\.\S+$/.test(v)) { out.textContent = 'Please enter your email address.'; return; }

@@ -125,7 +125,7 @@ body.dance .gbtn{background:#c63c20!important}
 .ff{display:grid;gap:.2rem}
 .ff span{font-weight:600;font-size:.92rem}
 .ff small{color:#555}
-.ff input,.ff select,.ff textarea{font:inherit;padding:.45rem .6rem;border:1px solid #bbb;border-radius:.5rem;width:100%;box-sizing:border-box;background:#fff}
+.ff input,.ff select,.ff textarea{font:inherit;padding:.45rem .6rem;border:1px solid #bbb;border-radius:.5rem;width:100%;box-sizing:border-box;background:#fff;color:#1d1720}
 .ff.check{display:flex;gap:.5rem;align-items:flex-start;font-size:.9rem}
 .ff.check input{width:auto;margin-top:.2rem}
 .ff.check span{font-weight:400}
@@ -135,16 +135,17 @@ body.dance .gbtn{background:#c63c20!important}
 #guideBody .gstep>button{margin:.2rem .3rem .2rem 0}
 /* Admin page */
 .apane{margin:1rem 0}
-.acard{border:1px solid #ddd;border-radius:.7rem;padding:.7rem .9rem;margin:.6rem 0;background:#fff}
+.acard{border:1px solid #ddd;border-radius:.7rem;padding:.7rem .9rem;margin:.6rem 0;background:#fff;color:#1d1720;--ink:#1d1720;--mut:#5d5560;--line:#ddd2c8;--card:#fff}
+.acard a{color:#1f6f78}
 .acard p{margin:.2rem 0}
 .acard select,.acard input{font:inherit;padding:.35rem .5rem;border:1px solid #bbb;border-radius:.4rem;margin:.3rem .3rem .3rem 0}
-.acard button{font:inherit;padding:.4rem .8rem;border-radius:.4rem;border:1px solid #888;background:#fff;cursor:pointer;margin:.3rem .3rem 0 0}
+.acard button{font:inherit;padding:.4rem .8rem;border-radius:.4rem;border:1px solid #888;background:#fff;color:#1d1720;cursor:pointer;margin:.3rem .3rem 0 0}
 .acard button.ok{background:#1f6f78;color:#fff;border-color:#1f6f78}
 .acard button.no{color:#8f2414;border-color:#8f2414}
-.amsg{white-space:pre-wrap;font:inherit;background:#f7f4ef;padding:.4rem .6rem;border-radius:.4rem}
+.amsg{white-space:pre-wrap;font:inherit;background:#f7f4ef;color:#1d1720;padding:.4rem .6rem;border-radius:.4rem}
 .alog{font-size:.85rem;padding-left:1.1rem}
 
-.checkprompt{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;padding:.6rem;border:1px solid #bbb;border-radius:.5rem;background:#fffdf9}
+.checkprompt{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;padding:.6rem;border:1px solid #bbb;border-radius:.5rem;background:#fffdf9;color:#1d1720}
 #copyPrompt{font:inherit;padding:.4rem .8rem;border-radius:.5rem;border:1px solid #1f6f78;background:#fff;color:#1f6f78;cursor:pointer}
 
 /* Member posts and votes (v0.15) */
