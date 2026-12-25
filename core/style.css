@@ -247,3 +247,11 @@ dialog#guide a{color:#1f6f78}
 .clubdir a{color:var(--ink)}
 .madewith{margin-top:26px;text-align:center;font-size:14px}
 .madewith a{color:var(--mut)}
+/* Club logos (v0.24) */
+.logobox{border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:12px;margin:0 0 14px;color:#1d1720;background:#fff}
+.logobox h3{margin:0 0 8px;font-size:17px}
+.logoprev{display:block;width:96px;height:96px;object-fit:contain;border-radius:10px;background:#f3f0ee;margin:0 0 8px}
+.linkish{background:none;border:0;color:#a3301a;text-decoration:underline;cursor:pointer;font:inherit;padding:6px 8px;margin-left:6px}
+.clubpage .clublogo{display:block;width:96px;height:96px;object-fit:contain;border-radius:14px;background:#fff;padding:6px;margin:4px 0 12px}
+.logoprev[hidden],.linkish[hidden]{display:none}
+.logobox label.small{display:flex;gap:8px;align-items:flex-start;margin:4px 0 10px}

@@ -1,4 +1,4 @@
-/* CORE v0.22 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.24 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -817,10 +817,70 @@ async function refreshMe() {
 /* Club page editor: owners and co-hosts write their club's bio and links; the nightly build publishes them. */
 const CLUB_LINKS = [['website', 'Website'], ['instagram', 'Instagram'], ['strava', 'Strava'], ['meetup', 'Meetup'], ['eventbrite', 'Eventbrite'],
   ['facebook', 'Facebook'], ['tiktok', 'TikTok'], ['youtube', 'YouTube'], ['whatsapp', 'WhatsApp group'], ['tickets', 'Tickets']];
+/* Club logos: shrunk in the browser to at most 400 px and re-encoded (which also drops photo metadata such as GPS), then stored at club-logos/<site>/<slug>. */
+const LOGO_MAX = 400, LOGO_BYTES = 200 * 1024;
+function canvasBlob(c, type, q) { return new Promise(res => c.toBlob(b => res(b), type, q)); }
+async function shrinkImage(file) {
+  let img;
+  try { img = await createImageBitmap(file, {imageOrientation: 'from-image'}); }
+  catch (e) { img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = URL.createObjectURL(file); }); }
+  const w = img.width, h = img.height, k = Math.min(1, LOGO_MAX / Math.max(w, h));
+  const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  let b = await canvasBlob(c, 'image/webp', 0.85);
+  if (!b || b.type !== 'image/webp') b = await canvasBlob(c, 'image/png');
+  if (b && b.size > LOGO_BYTES) {
+    const j = document.createElement('canvas'); j.width = c.width; j.height = c.height;
+    const g = j.getContext('2d'); g.fillStyle = '#ffffff'; g.fillRect(0, 0, j.width, j.height); g.drawImage(c, 0, 0);
+    b = await canvasBlob(j, 'image/jpeg', 0.8);
+  }
+  return b;
+}
+function logoSection(slug, cur) {
+  const path = `${SITE.site}/${slug}`;
+  const box = el('div', 'logobox');
+  const pic = el('img', 'logoprev'); pic.alt = ''; pic.width = 96; pic.height = 96;
+  const setPic = src => { pic.hidden = !src; if (src) pic.src = src; };
+  setPic(cur.logo_at ? `${SITE.supabaseUrl}/storage/v1/object/public/club-logos/${path}?v=${Date.parse(cur.logo_at) || 0}` : '');
+  const file = el('input'); file.type = 'file'; file.accept = 'image/png,image/jpeg,image/webp';
+  const rights = el('input'); rights.type = 'checkbox'; rights.id = 'logoRights';
+  const rl = el('label', 'small'); rl.htmlFor = 'logoRights'; rl.append(rights, ' ' + tr('lgRights'));
+  const up = el('button', 'gbtn', tr('lgUpload')); up.type = 'button';
+  const rm = el('button', 'linkish', tr('lgRemove')); rm.type = 'button'; rm.hidden = !cur.logo_at;
+  const msg = el('p', 'small'); msg.setAttribute('role', 'status');
+  up.addEventListener('click', async () => {
+    const f = file.files && file.files[0];
+    if (!f) { msg.textContent = tr('lgPick'); return; }
+    if (!/^image\/(png|jpeg|webp)$/.test(f.type)) { msg.textContent = tr('lgType'); return; }
+    if (f.size > 15 * 1024 * 1024) { msg.textContent = tr('lgHuge'); return; }
+    if (!rights.checked) { msg.textContent = tr('lgTick'); return; }
+    up.disabled = true; msg.textContent = tr('lgWorking');
+    try {
+      const blob = await shrinkImage(f);
+      if (!blob || blob.size > LOGO_BYTES) throw new Error('too big');
+      const r = await SB.storage.from('club-logos').upload(path, blob, {upsert: true, contentType: blob.type, cacheControl: '300'});
+      if (r.error) throw r.error;
+      const s = await SB.rpc('set_club_logo', {p_site: SITE.site, p_slug: slug, p_has: true});
+      if (s.error) throw s.error;
+      setPic(URL.createObjectURL(blob)); rm.hidden = false; file.value = ''; msg.textContent = tr('lgSaved');
+    } catch (e) { msg.textContent = /row-level|Only this club|403|Unauthorized/i.test(String(e && (e.message || e))) ? tr('cpNotYours') : tr('lgFail'); }
+    up.disabled = false;
+  });
+  rm.addEventListener('click', async () => {
+    rm.disabled = true;
+    const r = await SB.storage.from('club-logos').remove([path]);
+    const s = r.error ? r : await SB.rpc('set_club_logo', {p_site: SITE.site, p_slug: slug, p_has: false});
+    rm.disabled = false;
+    if (s.error) { msg.textContent = tr('lgFail'); return; }
+    setPic(''); rm.hidden = true; msg.textContent = tr('lgRemoved');
+  });
+  box.append(el('h3', '', tr('lgH')), pic, field(tr('lgFile'), file, tr('lgHint')), rl, up, rm, msg);
+  return box;
+}
 async function clubProfileDialog(name) {
   const slug = clubSlug(name);
   let cur = {bio: '', links: {}};
-  try { const r = await SB.from('club_profiles').select('bio,links').eq('site', SITE.site).eq('slug', slug).maybeSingle(); if (r.data) cur = r.data; } catch (e) { /* start blank */ }
+  try { const r = await SB.from('club_profiles').select('bio,links,logo_at').eq('site', SITE.site).eq('slug', slug).maybeSingle(); if (r.data) cur = r.data; } catch (e) { /* start blank */ }
   const f = el('form', 'fform');
   const bio = areaEl('bio', false, 600); bio.value = cur.bio || ''; bio.placeholder = tr('cpBioHint');
   f.append(field(tr('cpBio'), bio, tr('cpBioMax')));
@@ -843,7 +903,7 @@ async function clubProfileDialog(name) {
     if (error) return formMsg(f, /Only this club/.test(error.message) ? tr('cpNotYours') : tr('aSaveFail'));
     formMsg(f, tr('cpSaved'), true);
   });
-  showDialog([el('h2', '', tr('cpTitle', {x: name})), f]);
+  showDialog([el('h2', '', tr('cpTitle', {x: name})), logoSection(slug, cur), f]);
 }
 function teamClick() { if (isStaff) location.href = 'admin.html'; else accountDialog(); }
 function volunteerDialog() {
