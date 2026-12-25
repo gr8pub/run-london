@@ -20,7 +20,7 @@
   <div class="wrap"><p class="brandrow"><a href="./"><img src="logos/logo-white.svg" alt="Forefoot run, home" height="56"></a></p>
     <h1 id="pageTitle">Run near you</h1>
     <p class="lede">parkruns, club runs, social runs and races, in one calendar and one map. Free, no account, nothing about you is tracked.</p>
-    <p class="note">Version 0.18, 25 December 2026. Always check with the organiser before you travel.</p>
+    <p class="note">Version 0.19, 25 December 2026. Always check with the organiser before you travel.</p>
     <div class="rolebar" id="rolebar">
       <button type="button" id="roleUser">I run</button>
       <button type="button" id="roleOrg">I organise</button>
@@ -53,6 +53,15 @@
         <button type="button" id="tabMap" aria-pressed="false">Map</button>
       </div>
     </div>
+    <div class="row findRow">
+      <label class="findLbl">Find
+        <input id="q" type="search" inputmode="search" placeholder="Club, organiser or venue" maxlength="60" autocomplete="off">
+      </label>
+      <div class="viewsw" role="group" aria-label="Show as">
+        <button type="button" id="viewList" aria-pressed="true">List</button>
+        <button type="button" id="viewCal" aria-pressed="false">Calendar</button>
+      </div>
+    </div>
     <div class="row nearRow">
       <label class="nearLbl">Near
         <input id="near" type="search" inputmode="search" autocomplete="postal-code" placeholder="Postcode, area or town" maxlength="60">
@@ -80,8 +89,10 @@
 
 <main class="wrap main">
   <section id="listPane" class="pane" aria-label="Events">
+    <div id="pick" class="pick" hidden aria-live="polite"></div>
     <p id="streak"></p>
     <p id="count" class="count"></p>
+    <div id="cal" hidden></div>
     <div id="list"></div>
   </section>
   <section id="mapPane" class="pane" aria-label="Map">

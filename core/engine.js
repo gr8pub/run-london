@@ -1,4 +1,4 @@
-/* CORE v0.18 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.19 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -81,15 +81,24 @@ function occurrences(ev, from, to) {
   return out;
 }
 
-function filtered() {
-  const w = Number($('when').value), t0 = today();
-  const from = w < 0 ? new Date(t0.getTime() + w * DAYMS) : t0;
-  const to = w < 0 ? t0 : new Date(t0.getTime() + w * DAYMS);
-  const city = $('city').value, savedOnly = $('savedOnly').checked;
+/* Free-text search across club, organiser, venue, area, owner and style names. Accents and case don't matter. */
+const fold = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function matchesQ(ev, q) {
+  if (!q) return true;
+  const hay = fold([ev.title, ev.organiser, ev.venue, ev.address, ev.postcode, ev.city, ev.detail, ev.owner && ev.owner.name,
+    (ev.styles || []).map(x => STYLES[x] || x).join(' ')].join(' '));
+  return q.split(/\s+/).every(w => hay.includes(w));
+}
+function filtered(range) {
+  const w = range ? 1 : Number($('when').value), t0 = today();
+  const from = range ? range.from : (w < 0 ? new Date(t0.getTime() + w * DAYMS) : t0);
+  const to = range ? range.to : (w < 0 ? t0 : new Date(t0.getTime() + w * DAYMS));
+  const city = $('city').value, savedOnly = $('savedOnly').checked, q = fold($('q') ? $('q').value.trim() : '');
   const rows = [];
   for (const ev of EVENTS) {
     if (picked.size && !ev.styles.some(s => picked.has(s))) continue;
     if (savedOnly && !saved.has(ev.id)) continue;
+    if (!matchesQ(ev, q)) continue;
     for (const d of occurrences(ev, from, to)) {
       const ch = (ev.changes || []).find(c => c.date === ymd(d));
       const row = ch ? {ev: Object.assign({}, ev, ch, {id: ev.id, base: ev, change: ch}), d, cancelled: !!ch.cancelled} : {ev, d};
@@ -396,16 +405,106 @@ function setTitle() {
   if ($('pageTitle')) $('pageTitle').textContent = t;
   document.title = t + ' · ' + (SITE.name || 'forefoot');
 }
+/* Calendar view: month, week or day. It follows the same filters as the list; the "When" menu is for the list only. */
+let VIEW = 'list';
+const CAL = {mode: 'month', anchor: today()};
+const mondayOf = d => { const m = new Date(d.getFullYear(), d.getMonth(), d.getDate()); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); return m; };
+function calRange() {
+  const a = CAL.anchor;
+  if (CAL.mode === 'day') return {from: new Date(a), to: new Date(a)};
+  if (CAL.mode === 'week') { const f = mondayOf(a); return {from: f, to: new Date(f.getFullYear(), f.getMonth(), f.getDate() + 6)}; }
+  const first = new Date(a.getFullYear(), a.getMonth(), 1), last = new Date(a.getFullYear(), a.getMonth() + 1, 0);
+  const f = mondayOf(first), t = new Date(last); t.setDate(t.getDate() + (6 - ((t.getDay() + 6) % 7)));
+  return {from: f, to: t};
+}
+function calLabel() {
+  const a = CAL.anchor;
+  if (CAL.mode === 'day') return fmtDay(a);
+  if (CAL.mode === 'week') { const {from, to} = calRange(); return `${from.toLocaleDateString(LOCALE, {day: 'numeric', month: 'short'})} to ${to.toLocaleDateString(LOCALE, {day: 'numeric', month: 'short', year: 'numeric'})}`; }
+  return a.toLocaleDateString(LOCALE, {month: 'long', year: 'numeric'});
+}
+function calMove(step) {
+  const a = CAL.anchor;
+  CAL.anchor = step === 0 ? today() : CAL.mode === 'day' ? new Date(a.getFullYear(), a.getMonth(), a.getDate() + step)
+    : CAL.mode === 'week' ? new Date(a.getFullYear(), a.getMonth(), a.getDate() + 7 * step) : new Date(a.getFullYear(), a.getMonth() + step, 1);
+  render();
+}
+function calChip(r) {
+  const e = r.ev;
+  return `<button type="button" class="calchip${r.cancelled ? ' off' : ''}" data-calday="${ymd(r.d)}" data-calev="${esc(e.id)}" title="${esc(e.title)}${e.venue ? ', ' + esc(e.venue) : ''}"><b>${esc(e.start || '')}</b> ${esc(e.title)}</button>`;
+}
+function renderCal(rows) {
+  const byDay = {}; rows.forEach(r => (byDay[ymd(r.d)] = byDay[ymd(r.d)] || []).push(r));
+  const modeBtn = (m, label) => `<button type="button" data-calmode="${m}" aria-pressed="${CAL.mode === m}">${esc(label)}</button>`;
+  let html = `<div class="calbar"><div class="calmodes" role="group" aria-label="${esc(tr('calView'))}">${modeBtn('day', tr('calDay'))}${modeBtn('week', tr('calWeek'))}${modeBtn('month', tr('calMonth'))}</div>
+    <div class="calnav"><button type="button" data-calstep="-1" aria-label="${esc(tr('calPrev'))}">&#8249;</button><button type="button" data-calstep="0">${esc(tr('calToday'))}</button><button type="button" data-calstep="1" aria-label="${esc(tr('calNext'))}">&#8250;</button></div>
+    <h2 class="callabel">${esc(calLabel())}</h2></div>`;
+  const t0 = ymd(today());
+  if (CAL.mode === 'day') {
+    const list = byDay[ymd(CAL.anchor)] || [];
+    html += list.length ? list.map(card).join('') : `<p class="count">${esc(tr('calNone'))}</p>`;
+  } else {
+    const {from, to} = calRange(), days = [];
+    for (let d = new Date(from); d <= to; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) days.push(d);
+    const heads = days.slice(0, 7).map(d => `<div class="calhead">${esc(d.toLocaleDateString(LOCALE, {weekday: 'short'}))}</div>`).join('');
+    const cap = CAL.mode === 'month' ? 3 : 12;
+    html += `<div class="calgrid ${CAL.mode}">${heads}` + days.map(d => {
+      const k = ymd(d), list = byDay[k] || [], out = CAL.mode === 'month' && d.getMonth() !== CAL.anchor.getMonth();
+      const more = list.length > cap ? `<button type="button" class="calmore" data-calday="${k}">${esc(tr('calMore', {n: list.length - cap}))}</button>` : '';
+      return `<div class="calcell${out ? ' out' : ''}${k === t0 ? ' now' : ''}"><button type="button" class="calnum" data-calday="${k}" aria-label="${esc(fmtDay(d))}">${CAL.mode === 'week' ? esc(d.toLocaleDateString(LOCALE, {weekday: 'short', day: 'numeric'})) : d.getDate()}</button>${list.slice(0, cap).map(calChip).join('')}${more}</div>`;
+    }).join('') + '</div>';
+    if (!rows.length) html += `<p class="count">${esc(tr('calNone'))}</p>`;
+  }
+  $('cal').innerHTML = html;
+}
+function setView(v) {
+  VIEW = v === 'cal' ? 'cal' : 'list';
+  $('viewList').setAttribute('aria-pressed', VIEW === 'list'); $('viewCal').setAttribute('aria-pressed', VIEW === 'cal');
+  render();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-calmode],[data-calstep],[data-calday]');
+  if (!t || !$('cal') || !$('cal').contains(t)) return;
+  if (t.dataset.calmode) { CAL.mode = t.dataset.calmode; render(); return; }
+  if (t.dataset.calstep != null) { calMove(Number(t.dataset.calstep)); return; }
+  if (t.dataset.calday) {
+    CAL.mode = 'day'; CAL.anchor = parseDay(t.dataset.calday); const id = t.dataset.calev;
+    render().then(() => { const c = id && document.getElementById('ev-' + id); if (c) { c.classList.add('hl'); c.scrollIntoView({block: 'start'}); } else $('cal').scrollIntoView({block: 'start'}); });
+  }
+});
+
+/* Pick of the week: the team's choice, or the most liked listing or post this week. Hidden until the database answers. */
+let PICK = null;
+async function loadPick() {
+  if (!SB) return;
+  try { const r = await withTimeout(SB.rpc('current_pick', {p_site: SITE.site}), 8000); PICK = r.error ? null : r.data; } catch (e) { PICK = null; }
+}
+function renderPick() {
+  const box = $('pick'); if (!box) return;
+  if (!PICK || !PICK.target_id) { box.hidden = true; box.innerHTML = ''; return; }
+  let evId = PICK.kind === 'event' ? PICK.target_id : PICK.event_id;
+  if (!evId && PICK.kind === 'post') { for (const [k, list] of Object.entries(POSTS)) if (list.some(x => String(x.id) === String(PICK.target_id))) evId = k; }
+  const ev = EVENTS.find(x => x.id === evId);
+  if (!ev) { box.hidden = true; return; }
+  const what = PICK.kind === 'post' ? tr('pickPostOn', {x: ev.title}) : ev.title;
+  const why = PICK.source === 'team' ? tr('pickTeam') : tr('pickVotes', {n: PICK.likes || 0});
+  box.innerHTML = `<p class="pickh">${esc(tr('pickH'))}</p><p class="pickt"><a href="#ev-${esc(ev.id)}">${esc(what)}</a></p><p class="small">${esc(why)}${PICK.note ? ' · ' + esc(PICK.note) : ''}</p>`;
+  box.hidden = false;
+}
+
 let renderSeq = 0;
 async function render() {
   const seq = ++renderSeq;
-  let rows = filtered(), hidden = 0;
+  const cal = VIEW === 'cal';
+  let rows = filtered(cal ? calRange() : null), hidden = 0;
   if (near) { const n = await applyNear(rows); if (seq !== renderSeq) return; rows = n.rows; hidden = n.hidden; }
   setTitle();
-  renderList(rows);
+  $('cal').hidden = !cal; $('list').hidden = cal; $('count').hidden = cal; $('when').disabled = cal;
+  if (cal) renderCal(rows); else renderList(rows);
+  renderPick();
   $('nearNote').textContent = near ? tr('nearNote', {x: near.label}) + (hidden ? ' ' + (hidden === 1 ? tr('nearHiddenOne') : tr('nearHidden', {n: hidden})) : '') : '';
   if (!$('mapPane').classList.contains('hide') || matchMedia('(min-width:861px)').matches) renderMap(rows).then(() => map && map.invalidateSize());
-  store.set(SITE.key + '-ui', {when: $('when').value, city: $('city').value, picked: [...picked]});
+  store.set(SITE.key + '-ui', {when: $('when').value, city: $('city').value, picked: [...picked], view: VIEW, calMode: CAL.mode});
 }
 
 /* Paste reader: simple rules, a draft only. */
@@ -457,7 +556,7 @@ function focusHash() {
   if (!ev) { $('count').textContent = tr('gone'); return; }
   picked.clear(); document.querySelectorAll('[data-style]').forEach(b => b.setAttribute('aria-pressed', 'false'));
   $('city').value = ''; $('savedOnly').checked = false; $('when').value = '365';
-  if (!$('listPane').classList.contains('hide') || true) { $('listPane').classList.remove('hide'); }
+  $('listPane').classList.remove('hide'); if (VIEW !== 'list') { VIEW = 'list'; $('viewList').setAttribute('aria-pressed', 'true'); $('viewCal').setAttribute('aria-pressed', 'false'); }
   render();
   const el = document.getElementById('ev-' + m[1]);
   if (el) { el.classList.add('hl'); el.scrollIntoView({block: 'start'}); el.setAttribute('tabindex', '-1'); el.focus({preventScroll: true}); }
@@ -491,12 +590,15 @@ async function start() {
   (ui.picked || []).filter(s => used.includes(s)).forEach(s => picked.add(s));
   document.querySelectorAll('[data-style]').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.style)));
   if (matchMedia('(max-width:860px)').matches) $('mapPane').classList.add('hide');
+  if (ui.view === 'cal' && !location.hash) VIEW = 'cal';
+  if (['day', 'week', 'month'].includes(ui.calMode)) CAL.mode = ui.calMode;
+  $('viewList').setAttribute('aria-pressed', VIEW === 'list'); $('viewCal').setAttribute('aria-pressed', VIEW === 'cal');
   render();
   focusHash();
   /* Database extras (owners, owner edits) arrive after the first paint, so a slow or sleeping database never blanks the page. */
   if (!DEMO) mergeDb().then(async () => {
     if (!dbIds.size) { await new Promise(r => setTimeout(r, 2500)); await mergeDb(12000); }  /* the free database can take a few seconds to wake */
-    if (dbIds.size) { render(); await loadSocial(); render(); }
+    if (dbIds.size) { render(); await loadSocial(); await loadPick(); render(); }
   });
 }
 
@@ -543,6 +645,10 @@ async function goNear() {
 function clearNear() { near = null; $('near').value = ''; $('nearClear').hidden = true; $('sortBy').value = 'date'; render(); }
 if ($('near')) {
   $('near').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); goNear(); } });
+  $('viewList').addEventListener('click', () => setView('list'));
+  $('viewCal').addEventListener('click', () => setView('cal'));
+  let qTimer = null;
+  $('q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(render, 200); });
   $('nearGo').addEventListener('click', goNear);
   $('nearClear').addEventListener('click', clearNear);
   $('nearMe').addEventListener('click', () => {

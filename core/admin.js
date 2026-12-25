@@ -73,12 +73,27 @@ async function load() {
   top.forEach(p => { const {t} = score(p.id); st.append(card([el('h3', '', `${title(p)} [${p.events ? p.events.site : ''}]${p.featured ? ' · featured' : ''}`), link(p.url),
     kv('Votes', `Like ${t.likes} · Meh ${t.mehs} · No ${t.nos}`),
     btn(p.featured ? 'Unfeature' : 'Feature', () => act(SB.rpc('moderate_post', {p_post: p.id, p_status: 'live', p_featured: !p.featured}), 'Updated.'), 'ok'),
+    p.events ? btn('Make pick of the week', () => pickIt(p.events.site, 'post', String(p.id)), 'ok') : el('span'),
     btn('Hide', () => act(SB.rpc('moderate_post', {p_post: p.id, p_status: 'hidden', p_featured: false}), 'Post hidden.'), 'no')])); });
   const evs = await SB.from('events').select('id,site,data').eq('status', 'live');
   const te = (await SB.rpc('vote_totals', {p_type: 'event', p_ids: (evs.data || []).map(e => e.id)})).data || [];
   const sv = LEVEL >= 2 ? sec('Listings by votes', te.length) : el('div');
   te.map(t => ({t, e: (evs.data || []).find(e => e.id === t.target_id)})).sort((a, b) => (b.t.likes - b.t.nos) - (a.t.likes - a.t.nos))
-    .forEach(({t, e}) => sv.append(card([el('h3', '', `${e ? e.data.title : t.target_id} [${e ? e.site : ''}]`), kv('Votes', `Like ${t.likes} · Meh ${t.mehs} · No ${t.nos}`)])));
+    .forEach(({t, e}) => sv.append(card([el('h3', '', `${e ? e.data.title : t.target_id} [${e ? e.site : ''}]`), kv('Votes', `Like ${t.likes} · Meh ${t.mehs} · No ${t.nos}`),
+      e ? btn('Make pick of the week', () => pickIt(e.site, 'event', e.id), 'ok') : el('span')])));
+  if (LEVEL >= 2) {
+    const sk = sec('Pick of the week', 2);
+    sk.append(el('p', 'small', 'Shown at the top of each calendar. If the team picks nothing, the listing or post with the most likes this week (at least 3) is shown. Choose from "Listings by votes" or "Top voted member posts", or pick any listing below.'));
+    for (const site of ['dance', 'run']) {
+      const cur = await SB.rpc('current_pick', {p_site: site});
+      const c = cur.data;
+      const name = !c ? 'none yet' : c.kind === 'event' ? ((evs.data || []).find(x => x.id === c.target_id) || {data: {title: c.target_id}}).data.title : 'member post ' + c.target_id;
+      const sel = el('select'); (evs.data || []).filter(x => x.site === site).forEach(x => { const o = el('option', '', x.data.title || x.id); o.value = x.id; sel.append(o); });
+      sk.append(card([el('h3', '', `${site}: ${name}`), kv('Chosen by', !c ? '-' : c.source === 'team' ? 'the team' : 'member votes'), c && c.note ? kv('Note', c.note) : el('span'),
+        sel, btn('Pick this listing', () => pickIt(site, 'event', sel.value), 'ok'),
+        c && c.source === 'team' ? btn('Clear the team pick', () => act(SB.rpc('clear_pick', {p_site: site}), 'Team pick cleared.'), 'no') : el('span')]));
+    }
+  }
   const s3 = sec('Booking links waiting for a check', (links.data || []).length);
   (links.data || []).forEach(e => s3.append(card([el('h3', '', e.data.title || e.id), kv('Current link', e.data.link), link(e.pending_link), kv('Asked', when(e.pending_link_at)),
     btn('Apply new link', () => act(SB.rpc('decide_link', {p_event: e.id, p_apply: true}), 'Link applied.'), 'ok'),
@@ -91,6 +106,11 @@ async function load() {
   const s6 = LEVEL >= 3 ? sec('Housekeeping', 1) : el('div');
   s6.append(el('p', '', 'Deletes rejected claims and closed requests decided more than 12 months ago, as the privacy notice promises.'),
     btn('Run 12-month clean-up', () => act(SB.rpc('purge_closed', {p_months: 12}), 'Clean-up done.'), 'no'));
+}
+function pickIt(site, kind, id) {
+  const note = window.prompt('Optional short note shown with the pick (up to 200 characters), or leave empty:', '');
+  if (note === null) return;
+  return act(SB.rpc('set_pick', {p_site: site, p_kind: kind, p_target: id, p_note: note.slice(0, 200)}), 'Pick of the week set. It shows on the calendar now.');
 }
 async function teamSection(box) {
   const s = el('section', 'apane'); s.append(el('h2', '', 'Team and roles'));
