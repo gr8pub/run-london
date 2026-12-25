@@ -1,4 +1,4 @@
-/* CORE v0.19 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.20 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -405,8 +405,17 @@ function setTitle() {
   if ($('pageTitle')) $('pageTitle').textContent = t;
   document.title = t + ' · ' + (SITE.name || 'forefoot');
 }
+/* Holidays shown in the calendar, and a festive look from 18 December to 6 January. */
+const HOLIDAYS = {'12-24': 'hXmasEve', '12-25': 'hXmas', '12-26': 'hBoxing', '12-31': 'hNye', '01-01': 'hNewYear'};
+function festive() {
+  const n = new Date(), md = (n.getMonth() + 1) * 100 + n.getDate();
+  if (!(md >= 1218 || md <= 106)) return;
+  document.body.classList.add('festive');
+  const note = document.querySelector('.top .note');
+  if (note && !document.querySelector('.festnote')) { const p = document.createElement('p'); p.className = 'festnote'; p.textContent = tr('festNote'); note.after(p); }
+}
 /* Calendar view: month, week or day. It follows the same filters as the list; the "When" menu is for the list only. */
-let VIEW = 'list';
+let VIEW = 'list', READY = false;
 const CAL = {mode: 'month', anchor: today()};
 const mondayOf = d => { const m = new Date(d.getFullYear(), d.getMonth(), d.getDate()); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); return m; };
 function calRange() {
@@ -453,7 +462,8 @@ function renderCal(rows) {
       const more = list.length > cap ? `<button type="button" class="calmore" data-calday="${k}">${esc(tr('calMore', {n: list.length - cap}))}</button>` : '';
       const small = CAL.mode === 'month' && matchMedia('(max-width:620px)').matches;
       const inner = small ? (list.length ? `<button type="button" class="calcount" data-calday="${k}" aria-label="${esc(tr('calCount', {n: list.length}))}">${list.length}</button>` : '') : list.slice(0, cap).map(calChip).join('') + more;
-      return `<div class="calcell${out ? ' out' : ''}${k === t0 ? ' now' : ''}"><button type="button" class="calnum" data-calday="${k}" aria-label="${esc(fmtDay(d))}">${CAL.mode === 'week' ? esc(d.toLocaleDateString(LOCALE, {weekday: 'short', day: 'numeric'})) : d.getDate()}</button>${inner}</div>`;
+      const hol = HOLIDAYS[k.slice(5)];
+      return `<div class="calcell${out ? ' out' : ''}${k === t0 ? ' now' : ''}${hol ? ' hol' : ''}"${hol ? ` title="${esc(tr(hol))}"` : ''}><button type="button" class="calnum" data-calday="${k}" aria-label="${esc(fmtDay(d))}">${CAL.mode === 'week' ? esc(d.toLocaleDateString(LOCALE, {weekday: 'short', day: 'numeric'})) : d.getDate()}</button>${hol && !(CAL.mode === 'month' && matchMedia('(max-width:620px)').matches) ? `<span class="holname">${esc(tr(hol))}</span>` : ''}${inner}</div>`;
     }).join('') + '</div>';
     if (!rows.length) html += `<p class="count">${esc(tr('calNone'))}</p>`;
   }
@@ -509,7 +519,7 @@ async function render() {
   renderPick();
   $('nearNote').textContent = near ? tr('nearNote', {x: near.label}) + (hidden ? ' ' + (hidden === 1 ? tr('nearHiddenOne') : tr('nearHidden', {n: hidden})) : '') : '';
   if (!$('mapPane').classList.contains('hide') || matchMedia('(min-width:861px)').matches) renderMap(rows).then(() => map && map.invalidateSize());
-  store.set(SITE.key + '-ui', {when: $('when').value, city: $('city').value, picked: [...picked], view: VIEW, calMode: CAL.mode});
+  if (READY) store.set(SITE.key + '-ui', {when: $('when').value, city: $('city').value, picked: [...picked], view: VIEW, calMode: CAL.mode});   /* never save before start() has read the saved choices */
 }
 
 /* Paste reader: simple rules, a draft only. */
@@ -595,7 +605,8 @@ async function start() {
   (ui.picked || []).filter(s => used.includes(s)).forEach(s => picked.add(s));
   document.querySelectorAll('[data-style]').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.style)));
   if (matchMedia('(max-width:860px)').matches) $('mapPane').classList.add('hide');
-  if (ui.view === 'cal' && !location.hash) VIEW = 'cal';
+  VIEW = (ui.view === 'list' || /^#ev-/.test(location.hash)) ? 'list' : 'cal';   /* month calendar is the default; a saved choice of List is kept */
+  festive(); READY = true;
   if (['day', 'week', 'month'].includes(ui.calMode)) CAL.mode = ui.calMode;
   $('viewList').setAttribute('aria-pressed', VIEW === 'list'); $('viewCal').setAttribute('aria-pressed', VIEW === 'cal');
   render();

@@ -200,3 +200,12 @@ dialog#guide a{color:#1f6f78}
 @media (prefers-color-scheme:dark){.calcount{color:#1d1720}}
 .calgrid.month .calcell{min-height:64px}
 @media (min-width:621px){.calgrid.month .calcell{min-height:92px}}
+/* v0.20 festive season (18 Dec to 6 Jan): starry header, a string of lights, holiday names in the calendar */
+.festive .top{position:relative;background-image:radial-gradient(circle at 12% 30%,rgba(255,255,255,.22) 0 1.5px,transparent 2px),radial-gradient(circle at 38% 70%,rgba(255,255,255,.18) 0 1.5px,transparent 2px),radial-gradient(circle at 64% 22%,rgba(255,255,255,.2) 0 2px,transparent 2.5px),radial-gradient(circle at 86% 58%,rgba(255,255,255,.16) 0 1.5px,transparent 2px);background-size:180px 120px}
+.festive .top::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:14px;background:radial-gradient(circle,#ffd54a 0 4px,transparent 4.5px) 0 0/48px 14px,radial-gradient(circle,#7ee08a 0 4px,transparent 4.5px) 16px 0/48px 14px,radial-gradient(circle,#ff8aa8 0 4px,transparent 4.5px) 32px 0/48px 14px;z-index:2;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.festive .top::after{animation:twinkle 2.4s ease-in-out infinite alternate}}
+@keyframes twinkle{from{opacity:.65}to{opacity:1}}
+.festnote{margin:8px 0 0;font-size:15px;font-weight:600;max-width:62ch}
+.festnote::before{content:"\2733\FE0E  ";}
+.calcell.hol{border-color:#c8a43a}
+.holname{font-size:11px;font-weight:700;color:var(--acc2);line-height:1.2}
