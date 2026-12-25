@@ -107,7 +107,8 @@ for ev in events:
     c['events'].append(ev)
 
 def page(title, desc, canonical, body, jsonld=None):
-    ld = f'\n<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ''
+    ldtxt = json.dumps(jsonld, ensure_ascii=False).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e') if jsonld else ''
+    ld = f'\n<script type="application/ld+json">{ldtxt}</script>' if jsonld else ''
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
