@@ -1,0 +1,28 @@
+# Rebuilds the club pages, sitemap, robots.txt and llms.txt every night and whenever listings change,
+# so each club page's "next dates" stay current. Pages are plain HTML, readable by search engines and AI crawlers.
+name: Build club pages
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  push:
+    branches: [main]
+    paths: ['events.json', 'clubs.json', 'config.js', 'tools/build_clubs.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-clubs
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: python3 tools/build_clubs.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "gr8pub"
+          git config user.email "noreply@gr8.pub"
+          git add clubs sitemap.xml robots.txt llms.txt
+          git diff --cached --quiet || (git commit -m "Nightly club pages $(date -u +%F)" && git push)

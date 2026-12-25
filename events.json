@@ -109,5 +109,180 @@
   ],
   "source": "Organiser's Meetup page",
   "kind": "series"
+ },
+ {
+  "id": "cwrc-wednesday",
+  "title": "Canary Wharf Run Club, Wednesday evening run",
+  "organiser": "Canary Wharf Run Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 3
+  },
+  "start": "19:00",
+  "end": "",
+  "detail": "Social pace 5:30 to 7 min per km, about 30 to 90 minutes, around Canary Wharf docks, the Thames path and parks.",
+  "venue": "Canary Wharf (meeting point posted on the club's Strava and Instagram)",
+  "address": "Canary Wharf",
+  "postcode": "",
+  "city": "London",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.strava.com/clubs/CanaryWharfRunClub",
+  "distance": "",
+  "pace": "5:30 to 7 min/km",
+  "checks": [
+   "The club's Strava page gives no single meeting point: check the event there or on Instagram @canarywharfrunclub",
+   "Read from the club's Strava page (copy dated 18 Oct 2026); their Eventbrite page says nothing is planned right now",
+   "Not on the map (no postcode)"
+  ],
+  "source": "Club's Strava page",
+  "kind": "series"
+ },
+ {
+  "id": "cwrc-sunday",
+  "title": "Canary Wharf Run Club, Sunday run and coffee",
+  "organiser": "Canary Wharf Run Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 0
+  },
+  "start": "10:00",
+  "end": "",
+  "detail": "Social pace 5:30 to 7 min per km, about 30 to 90 minutes, then coffee.",
+  "venue": "Canary Wharf (meeting point posted on the club's Strava and Instagram)",
+  "address": "Canary Wharf",
+  "postcode": "",
+  "city": "London",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.strava.com/clubs/CanaryWharfRunClub",
+  "distance": "",
+  "pace": "5:30 to 7 min/km",
+  "checks": [
+   "The club's Strava page gives no single meeting point: check the event there or on Instagram @canarywharfrunclub",
+   "Read from the club's Strava page (copy dated 18 Oct 2026)",
+   "Not on the map (no postcode)"
+  ],
+  "source": "Club's Strava page",
+  "kind": "series"
+ },
+ {
+  "id": "bsr-wednesday",
+  "title": "Bermondsey Street Runners, Wednesday 5k or 10k",
+  "organiser": "Bermondsey Street Runners",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 3
+  },
+  "start": "19:00",
+  "end": "",
+  "detail": "5k or 10k from Crol and Co on Tanner Street.",
+  "venue": "Crol and Co",
+  "address": "Tanner Street, Bermondsey",
+  "postcode": "",
+  "city": "London",
+  "price": "Free",
+  "discounts": [],
+  "link": "",
+  "distance": "5k or 10k",
+  "pace": "",
+  "checks": [
+   "From the Living360 guide to free London run clubs (living360.uk), not the club's own page: check with the club before going",
+   "Not on the map (no postcode in the source)"
+  ],
+  "source": "Living360 guide",
+  "kind": "series"
+ },
+ {
+  "id": "bsr-friday",
+  "title": "Bermondsey Street Runners, Friday early 5k",
+  "organiser": "Bermondsey Street Runners",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 5
+  },
+  "start": "07:20",
+  "end": "",
+  "detail": "An early 5k from Tanner Street Park.",
+  "venue": "Tanner Street Park",
+  "address": "Tanner Street, Bermondsey",
+  "postcode": "",
+  "city": "London",
+  "price": "Free",
+  "discounts": [],
+  "link": "",
+  "distance": "5k",
+  "pace": "",
+  "checks": [
+   "From the Living360 guide to free London run clubs (living360.uk), not the club's own page: check with the club before going",
+   "Not on the map (no postcode in the source)"
+  ],
+  "source": "Living360 guide",
+  "kind": "series"
+ },
+ {
+  "id": "bsr-sunday",
+  "title": "Bermondsey Street Runners, Sunday long run",
+  "organiser": "Bermondsey Street Runners",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 0
+  },
+  "start": "07:50",
+  "end": "",
+  "detail": "9k to 21k from Chapter 72 on Bermondsey Street.",
+  "venue": "Chapter 72",
+  "address": "72 Bermondsey Street",
+  "postcode": "SE1 3UD",
+  "city": "London",
+  "price": "Free",
+  "discounts": [],
+  "link": "",
+  "distance": "9k to 21k",
+  "pace": "",
+  "checks": [
+   "From the Living360 guide to free London run clubs (living360.uk), not the club's own page: check with the club before going",
+   "Postcode from a GoodGym page for a joint run starting at Chapter 72"
+  ],
+  "source": "Living360 guide",
+  "kind": "series"
+ },
+ {
+  "id": "swifty-mondays",
+  "title": "Swifty Mondays, 6k along the Thames",
+  "organiser": "Swifty Mondays",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 1
+  },
+  "start": "19:00",
+  "end": "",
+  "detail": "A free social run of about 6k along the Thames, then a drink nearby.",
+  "venue": "The Dean Swift",
+  "address": "10 Gainsford Street",
+  "postcode": "SE1 2NE",
+  "city": "London",
+  "price": "Free",
+  "discounts": [],
+  "link": "",
+  "distance": "6k",
+  "pace": "",
+  "checks": [
+   "From the Living360 guide to free London run clubs (living360.uk), not the club's own page: check with the club before going"
+  ],
+  "source": "Living360 guide",
+  "kind": "series"
  }
 ]

@@ -1,5 +1,5 @@
 /* Forefoot offline helper v0.13. Same-origin files only; maps, place search and embeds always go to the network. */
-const CACHE = 'ff-run-v0.21';
+const CACHE = 'ff-run-v0.22';
 const SHELL = ['./', 'index.html', 'about.html', 'roles.html', 'config.js', 'brand.css', 'events.json', 'manifest.webmanifest',
   'core/engine.js', 'core/i18n.js', 'core/style.css', 'core/about.js', 'core/vendor/leaflet.js', 'core/vendor/leaflet.css', 'core/vendor/supabase.js',
   'logos/icon.svg', 'logos/logo-white.svg', 'logos/icon-180.png', 'logos/icon-192.png'];

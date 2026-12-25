@@ -226,3 +226,22 @@ dialog#guide a{color:#1f6f78}
 @keyframes clink{0%,100%{opacity:.2}50%{opacity:1}}
 @keyframes fall{0%{transform:translateY(-10px);opacity:0}20%{opacity:1}100%{transform:translateY(40px);opacity:0}}
 @media (max-width:620px){.fest-scene{max-width:300px}}
+/* v0.22 club pages (link in bio) */
+.orglink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.clubpage .top .logo{height:40px;width:auto}
+.clubpage .top .brandrow{display:inline-block;margin-bottom:10px}
+.clubmain{padding-top:18px;padding-bottom:28px}
+.clubmain section{margin:22px 0}
+.linkbtns{display:flex;flex-direction:column;gap:10px;max-width:520px}
+.linkbtn{display:block;text-align:center;font-weight:700;font-size:16px;padding:14px 18px;border-radius:999px;background:var(--card);color:var(--ink);border:2px solid var(--acc);text-decoration:none}
+.linkbtn:hover,.linkbtn:focus{background:var(--acc);color:#fff}
+.clubdates{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.clubdates li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.clubsessions{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.clubsession{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.clubsession h3{margin:0 0 6px;font-size:17px}
+.clubsession p{margin:4px 0}
+.claimbox{border:2px dashed var(--line);border-radius:14px;padding:12px 16px}
+.clubdir{list-style:none;padding:0;display:grid;gap:8px}
+.clubdir li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.clubdir a{color:var(--ink)}

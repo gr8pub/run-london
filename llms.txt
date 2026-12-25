@@ -1,0 +1,17 @@
+# Forefoot Run
+
+> Free, independent calendar and map of London runs, gathered from organisers' own public pages. No account needed, no tracking.
+
+Every listing says where its details came from and when they were checked. Always check with the organiser before you go.
+
+## Clubs and organisers
+- [Bermondsey Street Runners](https://run.forefoot.org/clubs/bermondsey-street-runners/): 3 regular sessions, 72 Bermondsey Street, Bermondsey
+- [Canary Wharf Run Club](https://run.forefoot.org/clubs/canary-wharf-run-club/): 2 regular sessions, Canary Wharf
+- [London Social Runners](https://run.forefoot.org/clubs/london-social-runners/): 2 regular sessions, 2-24 Kensington High Street, South Bank
+- [On and Friday Night Lights](https://run.forefoot.org/clubs/on-and-friday-night-lights/): 1 regular session, Canary Wharf
+- [parkrun](https://run.forefoot.org/clubs/parkrun/): 1 regular session, Burdett Road
+- [Swifty Mondays](https://run.forefoot.org/clubs/swifty-mondays/): 1 regular session, 10 Gainsford Street
+
+## Data
+- [All listings as JSON](https://run.forefoot.org/events.json)
+- [About, privacy and terms](https://run.forefoot.org/about.html)

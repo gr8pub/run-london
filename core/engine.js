@@ -1,4 +1,4 @@
-/* CORE v0.21 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.22 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -219,7 +219,7 @@ function card(r) {
     ${changeLine}
     ${dist}
     ${ownerLine(e)}
-    <p class="meta">${esc(e.organiser)} · ${time} · ${rec}</p>
+    <p class="meta">${e.organiser ? `<a class="orglink" href="clubs/${esc(clubSlug(e.organiser))}/">${esc(e.organiser)}</a>` : ''} · ${time} · ${rec}</p>
     ${collab}
     ${e.host ? `<p class="meta">${esc(tr('hostedBy', {x: e.host}))}</p>` : ''}
     <p class="meta">${SITE.placeLabel ? esc(SITE.placeLabel) + ': ' : ''}${where}${e.city && e.city !== (SITE.homeCity || '') ? ' · ' + esc(e.city) : ''}</p>
@@ -405,6 +405,8 @@ function setTitle() {
   if ($('pageTitle')) $('pageTitle').textContent = t;
   document.title = t + ' · ' + (SITE.name || 'forefoot');
 }
+/* Same rule as tools/build_clubs.py, so each organiser links to its club page. */
+const clubSlug = n => (String(n).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'club');
 /* Holidays shown in the calendar, and a festive look from 18 December to 6 January. */
 const HOLIDAYS = {'12-24': 'hXmasEve', '12-25': 'hXmas', '12-26': 'hBoxing', '12-31': 'hNye', '01-01': 'hNewYear'};
 function festive() {

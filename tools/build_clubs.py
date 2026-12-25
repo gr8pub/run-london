@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Build Forefoot club pages ("link in bio" style), a club directory, sitemap.xml, robots.txt and llms.txt.
+
+Run from the site folder:  python3 tools/build_clubs.py
+Reads config.js (site, name, domain), events.json and clubs.json (optional extra links and bios per club).
+Pages are plain HTML with no scripts, so search engines and AI crawlers can read them as they are.
+A GitHub Action reruns this every night so the "next dates" stay current.
+"""
+import datetime as dt, html, json, os, re
+from zoneinfo import ZoneInfo
+
+LON = ZoneInfo('Europe/London')
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+cfg = open(os.path.join(ROOT, 'config.js'), encoding='utf-8').read()
+SITE = re.search(r"site:\s*'([a-z]+)'", cfg).group(1)
+NAME = re.search(r"name:\s*'([^']+)'", cfg).group(1)
+DOMAIN = open(os.path.join(ROOT, 'CNAME')).read().strip()
+BASE = f'https://{DOMAIN}'
+STYLES = dict(re.findall(r"'?([a-z0-9-]+)'?:\s*'([^']+)'", re.search(r"styles:\s*\{(.*?)\}", cfg, re.S).group(1)))
+events = json.load(open(os.path.join(ROOT, 'events.json'), encoding='utf-8'))
+extra = {}
+if os.path.exists(os.path.join(ROOT, 'clubs.json')):
+    extra = json.load(open(os.path.join(ROOT, 'clubs.json'), encoding='utf-8'))
+DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+KIND = 'run club' if SITE == 'run' else 'dance organiser'
+NOUN = 'runs' if SITE == 'run' else 'classes and socials'
+CSP = ("default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; "
+       "base-uri 'none'; form-action 'none'; object-src 'none'")
+e = lambda s: html.escape(str(s or ''), quote=True)
+
+def slug(name):
+    s = re.sub(r'[^a-z0-9]+', '-', name.lower().replace('&', ' and ')).strip('-')
+    return s[:60] or 'club'
+
+def weekdays(ev):
+    r = ev.get('rule') or {}
+    return [] if r.get('weekly') is None else ([r['weekly']] if isinstance(r['weekly'], int) else list(r['weekly']))
+
+def next_dates(ev, today, n=6, horizon=70):
+    out, r = [], ev.get('rule') or {}
+    if r.get('weekly') is not None:
+        start = dt.date.fromisoformat(r['from']) if r.get('from') else None
+        stop = dt.date.fromisoformat(r['until']) if r.get('until') else None
+        skip = set(ev.get('cancelled') or [])
+        for i in range(horizon):
+            d = today + dt.timedelta(days=i)
+            if (d.weekday() + 1) % 7 in weekdays(ev) and (not start or d >= start) and (not stop or d <= stop) and d.isoformat() not in skip:
+                out.append(d)
+            if len(out) >= n: break
+    elif ev.get('date'):
+        d = dt.date.fromisoformat(ev['date'])
+        if d >= today: out.append(d)
+    return out
+
+def when_text(ev):
+    days = weekdays(ev)
+    t = ev.get('start') or ''
+    if ev.get('end'): t += f" to {ev['end']}"
+    if days: return f"Every {', '.join(DAYS[d] for d in days)}{', ' + t if t else ''}"
+    if ev.get('date'): return f"{dt.date.fromisoformat(ev['date']).strftime('%A %-d %B %Y')}{', ' + t if t else ''}"
+    return t
+
+def place(ev):
+    return ', '.join(x for x in [ev.get('venue'), ev.get('address'), ev.get('postcode')] if x)
+
+def iso(d, hm):
+    if not hm or not re.match(r'^\d{1,2}:\d{2}$', hm): return d.isoformat()
+    h, m = map(int, hm.split(':'))
+    return dt.datetime(d.year, d.month, d.day, h % 24, m, tzinfo=LON).isoformat()
+
+LINK_LABELS = [('website', 'Website'), ('instagram', 'Instagram'), ('strava', 'Strava'), ('meetup', 'Meetup'),
+               ('eventbrite', 'Eventbrite'), ('facebook', 'Facebook'), ('tiktok', 'TikTok'), ('whatsapp', 'WhatsApp group'), ('tickets', 'Tickets')]
+def guess_kind(url):
+    u = url.lower()
+    for k in ['instagram', 'strava', 'meetup', 'eventbrite', 'facebook', 'tiktok']:
+        if k in u: return k
+    if 'chat.whatsapp' in u: return 'whatsapp'
+    if any(k in u for k in ['tickettailor', 'ma.to', 'fatsoma', 'dice.fm', 'skiddle']): return 'tickets'
+    return 'website'
+
+today = dt.datetime.now(LON).date()
+clubs = {}
+for ev in events:
+    org = (ev.get('organiser') or '').strip()
+    if not org: continue
+    c = clubs.setdefault(slug(org), {'name': org, 'events': []})
+    c['events'].append(ev)
+
+def page(title, desc, canonical, body, jsonld=None):
+    ld = f'\n<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ''
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{e(canonical)}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{e(canonical)}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{BASE}/logos/icon-512.png">
+<link rel="icon" href="/logos/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/brand.css">
+<link rel="stylesheet" href="/core/style.css">{ld}
+</head>
+<body class="{SITE} clubpage">
+{body}
+</body>
+</html>
+'''
+
+def header(h1, sub=''):
+    return f'''<header class="top"><div class="wrap">
+  <a class="brandrow" href="/" aria-label="Forefoot {SITE} home"><img src="/logos/logo-white.svg" alt="forefoot {SITE}" class="logo" width="160" height="48"></a>
+  <h1>{e(h1)}</h1>{f'<p class="lede">{e(sub)}</p>' if sub else ''}
+</div></header>'''
+
+FOOT = f'''<footer class="foot wrap"><p><a href="/">{e(NAME)} calendar</a> · <a href="/clubs/">All clubs</a> · <a href="/about.html">About, privacy and terms</a></p>
+<p class="small">Free and independent. Listings come from organisers' own public pages and posts; always check with the organiser before you go.</p></footer>'''
+
+built = []
+for s, c in sorted(clubs.items()):
+    x = extra.get(s, {})
+    name = x.get('name') or c['name']
+    links = {}
+    for ev in c['events']:
+        if ev.get('link'): links.setdefault(guess_kind(ev['link']), ev['link'])
+    links.update({k: v for k, v in (x.get('links') or {}).items() if v})
+    styles = sorted({STYLES.get(st, st) for ev in c['events'] for st in ev.get('styles', [])})
+    areas = sorted({(ev.get('address') or '').split(',')[-1].strip() for ev in c['events'] if ev.get('address')} - {''})
+    sessions = sorted(c['events'], key=lambda ev: (min(weekdays(ev) or [9]) if weekdays(ev) else 9, ev.get('start') or ''))
+    bio = x.get('bio') or (f"{name} is a London {KIND} with {len(sessions)} regular {'session' if len(sessions) == 1 else 'sessions'} on Forefoot"
+                           + (f": {', '.join(styles)}" if styles and SITE == 'dance' else '') + (f", in {', '.join(areas)}" if areas else '') + '.')
+    desc = f"{name}: {bio} Times, places, prices and links, free on Forefoot."[:300]
+    btns = ''.join(f'<a class="linkbtn" href="{e(links[k])}" rel="noopener noreferrer" target="_blank">{e(lbl)}</a>' for k, lbl in LINK_LABELS if k in links)
+    rows, upcoming, ld_events = [], [], []
+    for ev in sessions:
+        price = ev.get('price') or 'Price not listed: check with the organiser'
+        notes = ''.join(f'<li>{e(n)}</li>' for n in ev.get('checks') or [])
+        rows.append(f'''<li class="clubsession"><h3>{e(ev.get('title'))}</h3>
+<p><b>{e(when_text(ev))}</b></p><p>{e(place(ev))}</p><p>{e(price)}</p>{f'<p>{e(ev.get("detail"))}</p>' if ev.get('detail') else ''}
+{f'<ul class="small">{notes}</ul>' if notes else ''}<p><a href="/#ev-{e(ev['id'])}">Open in the calendar, save it, or add it to your own calendar</a></p></li>''')
+        for d in next_dates(ev, today):
+            upcoming.append((d, ev))
+            loc = {'@type': 'Place', 'name': ev.get('venue') or name,
+                   'address': {'@type': 'PostalAddress', 'streetAddress': ev.get('address') or '', 'addressLocality': ev.get('city') or 'London',
+                               'postalCode': ev.get('postcode') or '', 'addressCountry': 'GB'}}
+            item = {'@type': 'Event', 'name': ev.get('title'), 'startDate': iso(d, ev.get('start')),
+                    'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode', 'eventStatus': 'https://schema.org/EventScheduled',
+                    'location': loc, 'organizer': {'@type': 'Organization', 'name': name, 'url': f'{BASE}/clubs/{s}/'},
+                    'url': f'{BASE}/clubs/{s}/', 'description': (ev.get('detail') or '')[:300]}
+            if ev.get('end'): item['endDate'] = iso(d, ev['end'])
+            if (ev.get('price') or '').lower().startswith('free'):
+                item['isAccessibleForFree'] = True
+                item['offers'] = {'@type': 'Offer', 'price': '0', 'priceCurrency': 'GBP', 'url': ev.get('link') or f'{BASE}/clubs/{s}/'}
+            ld_events.append(item)
+    upcoming.sort(key=lambda t: (t[0], t[1].get('start') or ''))
+    up_html = ''.join(f'<li><b>{e(d.strftime("%a %-d %b"))}</b> {e(ev.get("start") or "")} · {e(ev.get("title"))}</li>' for d, ev in upcoming[:8]) or '<li>No dates in the next few weeks.</li>'
+    jsonld = {'@context': 'https://schema.org', '@type': 'SportsOrganization' if SITE == 'run' else 'Organization', 'name': name,
+              'url': f'{BASE}/clubs/{s}/', 'description': bio, 'sameAs': [links[k] for k, _ in LINK_LABELS if k in links],
+              'areaServed': 'London', 'event': ld_events[:12]}
+    body = header(name, bio) + f'''
+<main class="wrap clubmain">
+  {f'<nav class="linkbtns" aria-label="{e(name)} links">{btns}</nav>' if btns else ''}
+  <section><h2>Next dates</h2><ul class="clubdates">{up_html}</ul>
+    <p class="small">Dates are worked out from the regular schedule and updated every night. Holidays and changes aren't always posted: check with the organiser.</p></section>
+  <section><h2>Regular {e(NOUN)}</h2><ul class="clubsessions">{''.join(rows)}</ul></section>
+  <section class="claimbox"><h2>Is this your club?</h2>
+    <p>Claim it for free to correct the details, add your own links and bio, and post photos or videos. Claiming checks that you really run it.</p>
+    <p><a class="linkbtn" href="/#ev-{e(sessions[0]['id'])}">Claim or fix this listing</a></p></section>
+  <p class="small">Information from {e(name)}'s own public pages where we could find them; each session above says where its details came from. Page updated {today.strftime('%-d %B %Y')}.</p>
+</main>
+{FOOT}'''
+    os.makedirs(os.path.join(ROOT, 'clubs', s), exist_ok=True)
+    open(os.path.join(ROOT, 'clubs', s, 'index.html'), 'w', encoding='utf-8').write(
+        page(f"{name} · {NAME}", desc, f'{BASE}/clubs/{s}/', body, jsonld))
+    built.append((s, name, len(sessions), styles, areas))
+
+# directory
+items = ''.join(f'<li><a href="/clubs/{s}/"><b>{e(n)}</b></a> <span class="small">{k} regular {"session" if k == 1 else "sessions"}{" · " + e(", ".join(a)) if a else ""}</span></li>' for s, n, k, st, a in sorted(built, key=lambda t: t[1].lower()))
+dir_body = header(f"{'Run clubs' if SITE == 'run' else 'Dance organisers'} in London", f"Every club and organiser on {NAME}, each with its own page of times, places and links.") + f'''
+<main class="wrap clubmain"><ul class="clubdir">{items}</ul>
+<section class="claimbox"><h2>Run a club or a night that's missing?</h2><p><a class="linkbtn" href="/">Add it from the calendar</a> ("I organise"). It's free.</p></section></main>
+{FOOT}'''
+os.makedirs(os.path.join(ROOT, 'clubs'), exist_ok=True)
+open(os.path.join(ROOT, 'clubs', 'index.html'), 'w', encoding='utf-8').write(page(f"All clubs · {NAME}", f"London {NOUN}: every club and organiser on {NAME}, with times, places and links.", f'{BASE}/clubs/', dir_body,
+     {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'{BASE}/clubs/{s}/', 'name': n} for i, (s, n, *_ ) in enumerate(sorted(built, key=lambda t: t[1].lower()))]}))
+
+# sitemap, robots, llms.txt
+urls = ['/', '/clubs/', '/about.html', '/roles.html'] + [f'/clubs/{s}/' for s, *_ in built]
+open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{today.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /admin.html\n\nSitemap: {BASE}/sitemap.xml\n')
+open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write(f"""# {NAME}
+
+> Free, independent calendar and map of London {NOUN}, gathered from organisers' own public pages. No account needed, no tracking.
+
+Every listing says where its details came from and when they were checked. Always check with the organiser before you go.
+
+## Clubs and organisers
+""" + ''.join(f"- [{n}]({BASE}/clubs/{s}/): {k} regular {'session' if k == 1 else 'sessions'}{', ' + ', '.join(a) if a else ''}\n" for s, n, k, st, a in sorted(built, key=lambda t: t[1].lower())) + f"""
+## Data
+- [All listings as JSON]({BASE}/events.json)
+- [About, privacy and terms]({BASE}/about.html)
+""")
+print(f'{SITE}: built {len(built)} club pages, directory, sitemap ({len(urls)} URLs), robots.txt, llms.txt')
