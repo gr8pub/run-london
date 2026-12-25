@@ -1,4 +1,4 @@
-/* CORE v0.14 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.15 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -157,7 +157,7 @@ function mediaBlock(e) {
 }
 
 /* Claim and fix emails: ask for everything up front so one email is enough to check a claim. */
-const NOTICE = 'privacy-2026-12-25';
+const NOTICE = 'privacy-2026-12-25b';
 function ffCode() {
   const a = new Uint8Array(3); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => a[i] = Math.random() * 256);
   return 'FF-' + [...a].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
@@ -219,6 +219,8 @@ function card(r) {
     ${e.detail ? `<p class="meta">${esc(e.detail)}</p>` : ''}
     <div class="tags">${kind}${e.styles.map(s => `<span class="tag">${esc(STYLES[s] || s)}</span>`).join('')}</div>
     ${mediaBlock(e)}
+    ${memberPosts(e)}
+    ${SOCIAL && dbIds.has(e.id) ? voteRow('event', e.id) : ''}
     ${(e.discounts || []).map(discountLine).join('')}
     ${checks.length ? `<p class="chk">${esc(tr('check', {x: checks.join('; ')}))}</p>` : ''}
     <div class="acts">
@@ -226,6 +228,7 @@ function card(r) {
       ${e.strava && /^https:\/\/(www\.)?strava\.com\//.test(e.strava) ? `<a href="${esc(e.strava)}" rel="noopener noreferrer" target="_blank">${esc(tr('onStrava'))}</a>` : ''}
       ${r.cancelled ? '' : calMenu(e, r.d)}
       ${mail}
+      ${SOCIAL && dbIds.has(e.id) ? `<button type="button" class="linkbtn" data-addpost="${esc(e.id)}">${esc(tr('pShare'))}</button>` : ''}
       ${wentBlock(e, r)}
       <button type="button" data-save="${esc(e.id)}" class="${saved.has(e.id) ? 'saved' : ''}" aria-pressed="${saved.has(e.id)}">${esc(saved.has(e.id) ? tr('saved') : tr('save'))}</button>
     </div>
@@ -491,7 +494,7 @@ async function start() {
   render();
   focusHash();
   /* Database extras (owners, owner edits) arrive after the first paint, so a slow or sleeping database never blanks the page. */
-  if (!DEMO) mergeDb().then(() => { if (dbIds.size) render(); });
+  if (!DEMO) mergeDb().then(async () => { if (dbIds.size) { render(); await loadSocial(); render(); } });
 }
 
 document.addEventListener('click', e => {
@@ -694,7 +697,10 @@ function signInDialog(why) {
     go.disabled = false;
     formMsg(f, error ? tr('aSendFail') : tr('aCheckEmail', {x: email.value.trim()}), !error);
   });
-  const get = el('div', 'gstep'); const ul = el('ul'); ['sGet1', 'sGet2', 'sGet3', 'sGet4'].forEach(k => ul.append(el('li', '', tr(k)))); get.append(el('h3', '', tr('sGetH')), ul);
+  const who = SITE.site === 'run' ? tr('wRunners') : tr('wDancers');
+  const get = el('div', 'gstep'); const ulU = el('ul'); ['sUser1', 'sUser2', 'sUser3'].forEach(k => ulU.append(el('li', '', tr(k))));
+  const ulO = el('ul'); ['sGet1', 'sGet2', 'sGet3'].forEach(k => ulO.append(el('li', '', tr(k))));
+  get.append(el('h3', '', tr('sGetH')), el('h4', '', tr('sForUsers', {x: who})), ulU, el('h4', '', tr('sForOrgs')), ulO, el('p', 'small', tr('sGet4')));
   const keep = el('div', 'gstep'); keep.append(el('h3', '', tr('sKeepH')), el('p', 'small', tr('sKeep')), el('h3', '', tr('sNotH')), el('p', 'small', tr('sNot')));
   const chk = el('p', 'small'); const ca = el('a', '', tr('sCheck')); ca.href = 'about.html#check-us'; chk.append(ca);
   const nodes = [el('h2', '', tr('aSignInH')), el('p', '', why || tr('aSignInWhy')), f, get, keep, chk];
@@ -709,6 +715,7 @@ function accountDialog() {
   if (yours.length) yours.forEach(e => { const b = el('button', '', tr('aEditX', {x: e.title})); b.type = 'button'; b.addEventListener('click', () => editDialog(e.id)); s1.append(b); });
   else s1.append(el('p', 'small', tr('aNoListings')));
   nodes.push(s1);
+  const modBox = el('div'); nodes.push(modBox); ownerPostsBlock(modBox);
   const s2 = el('div', 'gstep'); const add = el('button', 'gbtn', tr('gAddEvent')); add.type = 'button'; add.addEventListener('click', addEventDialog); s2.append(add); nodes.push(s2);
   if (isAdmin) { const a = el('a', 'gbtn', tr('aAdminPage')); a.href = 'admin.html'; const s3 = el('div', 'gstep'); s3.append(a); nodes.push(s3); }
   const out = el('button', '', tr('aSignOut')); out.type = 'button';
@@ -749,7 +756,7 @@ function claimDialog(id) {
   });
   showDialog([el('h2', '', tr('aClaimH', {x: e.title})), el('p', 'small', tr('mClaimIntro')), f]);
 }
-function requestDialog(id, kindPreset) {
+function requestDialog(id, kindPreset, msgPreset) {
   if (!me) { signInDialog(tr('aSignInToFix')); return; }
   const e = id ? EVENTS.find(x => x.id === id) : null;
   const f = el('form', 'fform');
@@ -758,6 +765,7 @@ function requestDialog(id, kindPreset) {
   const kind = selectEl('kind', [['fix', tr('kFix')], ['cancelled', tr('kCancelled')], ['remove', tr('kRemove')], ['other', tr('rOther')]], true);
   if (kindPreset) kind.value = kindPreset;
   const msg = areaEl('message', true, 1000); const evid = inputEl('evidence_url', 'url', false, 500, 'https://');
+  if (msgPreset) msg.value = msgPreset;
   const go = el('button', 'gbtn', tr('aSendRequest')); go.type = 'submit';
   f.append(field(tr('mFullName'), full), field(tr('aConnection'), rel), field(tr('aKind'), kind), field(tr('aWhat'), msg, tr('aWhatHint')), field(tr('aEvidence'), evid), confirmBox(), go);
   f.addEventListener('submit', async ev => {
@@ -826,6 +834,96 @@ function editDialog(id) {
   });
   showDialog([el('h2', '', tr('aEditX', {x: e.title})), f]);
 }
+/* Member posts and votes (v0.15). Posts are links to public YouTube, Instagram or TikTok posts; each waits for the
+   listing's organiser or an admin before it shows. Votes are Like (1), Meh (0) or No (-1), one per person per item;
+   only totals are public. The same vote routine works for any item type, for later prizes and resource decisions. */
+let POSTS = {}, TOTALS = {post: {}, event: {}}, MYVOTES = {}, SOCIAL = false;
+async function loadSocial() {
+  if (!SB || !dbIds.size) return;
+  try {
+    const ids = [...dbIds];
+    const p = await withTimeout(SB.from('posts').select('id,event_id,url,caption,featured,created_at').eq('status', 'live').in('event_id', ids).order('created_at', {ascending: false}).limit(300), 5000);
+    SOCIAL = !p.error; if (!SOCIAL) return;
+    POSTS = {}; (p.data || []).forEach(x => (POSTS[x.event_id] = POSTS[x.event_id] || []).push(x));
+    const postIds = (p.data || []).map(x => String(x.id));
+    const [tp, te] = await Promise.all([postIds.length ? SB.rpc('vote_totals', {p_type: 'post', p_ids: postIds}) : {data: []}, SB.rpc('vote_totals', {p_type: 'event', p_ids: ids})]);
+    TOTALS = {post: {}, event: {}};
+    (tp.data || []).forEach(t => TOTALS.post[t.target_id] = t); (te.data || []).forEach(t => TOTALS.event[t.target_id] = t);
+    MYVOTES = {};
+    if (me) { const v = await SB.from('votes').select('target_type,target_id,value'); (v.data || []).forEach(x => MYVOTES[x.target_type + ':' + x.target_id] = x.value); }
+  } catch (e) { /* social extras are optional */ }
+}
+function voteRow(type, id) {
+  const t = TOTALS[type][String(id)] || {likes: 0, mehs: 0, nos: 0}, mine = MYVOTES[type + ':' + id];
+  const b = (v, label, n) => `<button type="button" class="vote${mine === v ? ' on' : ''}" aria-pressed="${mine === v}" data-vote="${esc(type + '|' + id + '|' + v)}">${esc(label)} <span>${n}</span></button>`;
+  return `<div class="votes" role="group" aria-label="${esc(tr('vAria'))}">${b(1, tr('vLike'), t.likes)}${b(0, tr('vMeh'), t.mehs)}${b(-1, tr('vNo'), t.nos)}</div>`;
+}
+function memberPosts(e) {
+  const list = (POSTS[e.id] || []).slice().sort((a, b) => (b.featured - a.featured) || (((TOTALS.post[b.id] || {}).likes || 0) - ((TOTALS.post[a.id] || {}).likes || 0)));
+  if (!list.length) return '';
+  return `<div class="mposts"><p class="small"><b>${esc(tr('pFromMembers'))}</b></p>${list.slice(0, 6).map(x => {
+    const i = mediaInfo(x.url); if (!i || i.kind === 'link') return '';
+    return `<div class="embed mpost${x.featured ? ' featured' : ''}">${x.featured ? `<span class="tag">${esc(tr('pFeatured'))}</span>` : ''}
+      <button type="button" data-embed="${esc(i.src)}" data-kind="${esc(i.kind)}">${esc(tr('showPost', {x: i.kind}))}</button>
+      ${x.caption ? `<span class="small">${esc(x.caption)}</span>` : ''}${voteRow('post', x.id)}
+      <button type="button" class="linkbtn small" data-reportpost="${esc(e.id + '|' + x.id)}">${esc(tr('pReport'))}</button></div>`;
+  }).join('')}</div>`;
+}
+async function castVote(type, id, value) {
+  if (!me) { signInDialog(tr('aSignInToVote')); return; }
+  const key = type + ':' + id, prev = MYVOTES[key];
+  const t = TOTALS[type][String(id)] = TOTALS[type][String(id)] || {likes: 0, mehs: 0, nos: 0};
+  const field = v => v === 1 ? 'likes' : v === 0 ? 'mehs' : 'nos';
+  if (prev !== undefined) t[field(prev)] = Math.max(0, t[field(prev)] - 1);
+  let res;
+  if (prev === value) { delete MYVOTES[key]; res = await SB.from('votes').delete().eq('target_type', type).eq('target_id', String(id)).eq('user_id', me.id); }
+  else { MYVOTES[key] = value; t[field(value)]++; res = await SB.from('votes').upsert({target_type: type, target_id: String(id), user_id: me.id, value, updated_at: new Date().toISOString()}); }
+  if (res && res.error) { await loadSocial(); }
+  render();
+}
+function addPostDialog(eventId) {
+  if (!me) { signInDialog(tr('aSignInToPost')); return; }
+  const e = EVENTS.find(x => x.id === eventId); if (!e) return;
+  const f = el('form', 'fform');
+  const url = inputEl('url', 'url', true, 300, 'https://www.instagram.com/p/...'); const cap = inputEl('caption', 'text', false, 200);
+  const rights = el('label', 'ff check'); const ri = el('input'); ri.type = 'checkbox'; ri.required = true; rights.append(ri, el('span', '', tr('pRights')));
+  const go = el('button', 'gbtn', tr('pSend')); go.type = 'submit';
+  f.append(field(tr('pUrl'), url, tr('pUrlHint')), field(tr('pCaption'), cap), rights, confirmBox(), go);
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const i = mediaInfo(url.value.trim()); if (!i || i.kind === 'link') return formMsg(f, tr('pBadUrl'));
+    go.disabled = true;
+    const {error} = await SB.from('posts').insert({event_id: eventId, url: url.value.trim(), caption: cap.value.trim() || null, consent_version: NOTICE});
+    go.disabled = false;
+    if (error) return formMsg(f, /Too many|limit/i.test(error.message) ? tr('pTooMany') : tr('aSaveFail'));
+    f.replaceChildren(el('p', 'fmsg ok', tr('pSent')));
+  });
+  showDialog([el('h2', '', tr('pShareH', {x: e.title})), el('p', 'small', tr('pIntro')), f]);
+}
+async function ownerPostsBlock(container) {
+  if (!owned.size) return;
+  const {data} = await SB.from('posts').select('id,event_id,url,caption,created_at').eq('status', 'pending').in('event_id', [...owned]).order('created_at');
+  const box = el('div', 'gstep'); box.append(el('h3', '', tr('pWaitingH', {n: (data || []).length})));
+  (data || []).forEach(p => {
+    const row = el('div', 'acard');
+    const a = el('a', '', p.url); a.href = p.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    row.append(el('p', 'small', (EVENTS.find(x => x.id === p.event_id) || {}).title || p.event_id), a);
+    if (p.caption) row.append(el('p', 'small', p.caption));
+    [['live', false, tr('pApprove')], ['live', true, tr('pApproveFeature')], ['hidden', false, tr('pHide')]].forEach(([st, ft, label]) => {
+      const b = el('button', '', label); b.type = 'button';
+      b.addEventListener('click', async () => { b.disabled = true; const r = await SB.rpc('moderate_post', {p_post: p.id, p_status: st, p_featured: ft}); if (!r.error) { row.remove(); await loadSocial(); render(); } else b.disabled = false; });
+      row.append(b);
+    });
+    box.append(row);
+  });
+  container.append(box);
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b || !SB) return;
+  if (b.dataset.vote) { const [t, id, v] = b.dataset.vote.split('|'); castVote(t, id, Number(v)); }
+  else if (b.dataset.addpost) addPostDialog(b.dataset.addpost);
+  else if (b.dataset.reportpost) { const [eid, pid] = b.dataset.reportpost.split('|'); requestDialog(eid, 'other', tr('pReportMsg', {x: pid})); }
+});
 document.addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b || !SB) return;
   if (b.dataset.claimfor) claimDialog(b.dataset.claimfor);
@@ -835,7 +933,7 @@ document.addEventListener('click', ev => {
 if (SB && $('accountBtn')) {
   $('accountBtn').hidden = false;
   $('accountBtn').addEventListener('click', accountDialog);
-  SB.auth.onAuthStateChange(() => { refreshMe().then(render); });
+  SB.auth.onAuthStateChange(() => { refreshMe().then(loadSocial).then(render); });
   refreshMe().then(() => { if (EVENTS.length) render(); });
 }
 if (SB && $('guide')) {

@@ -146,3 +146,13 @@ body.dance .gbtn{background:#d9482b!important}
 
 .checkprompt{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;padding:.6rem;border:1px solid #bbb;border-radius:.5rem;background:#fffdf9}
 #copyPrompt{font:inherit;padding:.4rem .8rem;border-radius:.5rem;border:1px solid #1f6f78;background:#fff;color:#1f6f78;cursor:pointer}
+
+/* Member posts and votes (v0.15) */
+.votes{display:flex;gap:.3rem;margin:.35rem 0}
+.vote{font:inherit;font-size:.85rem;padding:.2rem .6rem;border-radius:999px;border:1px solid #bbb;background:#fff;cursor:pointer}
+.vote span{color:#666;margin-left:.2rem}
+.vote.on{background:#1f6f78;color:#fff;border-color:#1f6f78}
+.vote.on span{color:#e7f4ef}
+.mposts{margin:.4rem 0;padding:.4rem 0;border-top:1px dashed #ddd}
+.mpost.featured{outline:2px solid #f4a62a;border-radius:.5rem;padding:.3rem}
+#guideBody h4{margin:.5rem 0 .2rem;font-size:.95rem}

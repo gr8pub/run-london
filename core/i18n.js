@@ -1,4 +1,4 @@
-/* CORE v0.14 (24 Dec 2026). Interface text for every language. Identical in both repos.
+/* CORE v0.15 (24 Dec 2026). Interface text for every language. Identical in both repos.
    To add a language: copy the "en" block, translate the values (keep the {placeholders}),
    then set lang and locale in config.js. Missing keys fall back to English. */
 window.I18N = {
@@ -36,6 +36,18 @@ window.I18N = {
     gOrg4H: '4. Tell your group', gOrg4: 'Share the link in your WhatsApp or Instagram so your regulars can add your dates to their calendar.',
     gCopyLink: 'Copy the link', gCopied: 'Copied',
     gOrgPrivacy: 'We use your details only to check and manage your listing. Your name, email and phone are never shown on the site. See About for how long we keep them.',
+    wDancers: 'dancers', wRunners: 'runners', sForUsers: 'For {x}', sForOrgs: 'For organisers',
+    sUser1: 'Rate classes, socials and runs: Like, Meh or No.', sUser2: 'Share a post or video from a session you went to (checked before it shows).',
+    sUser3: 'Vote on the best posts and videos. Votes decide what we feature, and later prizes and where we put effort.',
+    vLike: 'Like', vMeh: 'Meh', vNo: 'No', vAria: 'Your vote', aSignInToVote: 'Sign in to vote. We email you a link, no password needed.',
+    aSignInToPost: 'Sign in to share a post or video. We email you a link, no password needed.',
+    pShare: 'Share a post or video', pShareH: 'Share a post or video: {x}', pFromMembers: 'Shared by members', pFeatured: 'Featured', pReport: 'Report',
+    pReportMsg: 'Report about shared post {x}: ', pIntro: 'Paste the link to a public Instagram, YouTube or TikTok post from this class, social or run. The organiser or we check it before it shows. Only your link and caption are shown, never your name or email.',
+    pUrl: 'Link to the post', pUrlHint: 'Instagram post or reel, YouTube video or short, or TikTok video.', pCaption: 'Caption (optional)',
+    pRights: 'It is my post, or I have the poster\'s permission. Anyone clearly recognisable has agreed to it being shared, and it shows no children.',
+    pSend: 'Send for checking', pBadUrl: 'Please use a link to an Instagram, YouTube or TikTok post.', pTooMany: 'You have several posts waiting. Please wait for them to be checked.',
+    pSent: 'Thank you. It will show once the organiser or we have checked it.', pWaitingH: 'Posts waiting for your check ({n})',
+    pApprove: 'Approve', pApproveFeature: 'Approve and feature', pHide: 'Hide',
     sGetH: 'What you get when you sign in', sGet1: 'Claim your listing, then edit it yourself: times, venue, price, your colour, or cancel one date.',
     sGet2: 'Send a correction or add an event with a short form instead of a long email.', sGet3: 'An account page that lists your listings.',
     sGet4: 'You do not need to sign in to browse, save events, add them to your calendar or log "I went".',

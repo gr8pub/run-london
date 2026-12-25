@@ -41,6 +41,29 @@ async function load() {
       btn('Mark done', () => act(SB.rpc('decide_request', {p_request: r.id, p_status: 'done', p_note: note.value || null}), 'Marked done.'), 'ok'),
       btn('Reject', () => act(SB.rpc('decide_request', {p_request: r.id, p_status: 'rejected', p_note: note.value || null}), 'Rejected.'), 'no')]));
   });
+  const posts = await SB.from('posts').select('id,event_id,url,caption,created_at,events(data,site)').eq('status', 'pending').order('created_at');
+  const sp = sec('Member posts waiting', (posts.data || []).length);
+  (posts.data || []).forEach(p => sp.append(card([el('h3', '', `${title(p)} [${p.events ? p.events.site : ''}]`), link(p.url), kv('Caption', p.caption), kv('Sent', when(p.created_at)),
+    el('p', 'small', 'Open the link. Hide anything showing children, anyone who looks like they did not agree, ads, or anything unrelated to the session.'),
+    btn('Approve', () => act(SB.rpc('moderate_post', {p_post: p.id, p_status: 'live', p_featured: false}), 'Post approved.'), 'ok'),
+    btn('Approve and feature', () => act(SB.rpc('moderate_post', {p_post: p.id, p_status: 'live', p_featured: true}), 'Post approved and featured.'), 'ok'),
+    btn('Hide', () => act(SB.rpc('moderate_post', {p_post: p.id, p_status: 'hidden', p_featured: false}), 'Post hidden.'), 'no')])));
+  const livePosts = await SB.from('posts').select('id,event_id,url,caption,featured,events(data,site)').eq('status', 'live').limit(500);
+  const lp = livePosts.data || [];
+  const tp = lp.length ? (await SB.rpc('vote_totals', {p_type: 'post', p_ids: lp.map(x => String(x.id))})).data || [] : [];
+  const tmap = {}; tp.forEach(t => tmap[t.target_id] = t);
+  const score = id => { const t = tmap[String(id)] || {likes: 0, mehs: 0, nos: 0}; return {t, s: t.likes - t.nos}; };
+  const top = lp.slice().sort((a, b) => score(b.id).s - score(a.id).s).slice(0, 20);
+  const st = sec('Top voted member posts (for features and prizes)', top.length);
+  top.forEach(p => { const {t} = score(p.id); st.append(card([el('h3', '', `${title(p)} [${p.events ? p.events.site : ''}]${p.featured ? ' · featured' : ''}`), link(p.url),
+    kv('Votes', `Like ${t.likes} · Meh ${t.mehs} · No ${t.nos}`),
+    btn(p.featured ? 'Unfeature' : 'Feature', () => act(SB.rpc('moderate_post', {p_post: p.id, p_status: 'live', p_featured: !p.featured}), 'Updated.'), 'ok'),
+    btn('Hide', () => act(SB.rpc('moderate_post', {p_post: p.id, p_status: 'hidden', p_featured: false}), 'Post hidden.'), 'no')])); });
+  const evs = await SB.from('events').select('id,site,data').eq('status', 'live');
+  const te = (await SB.rpc('vote_totals', {p_type: 'event', p_ids: (evs.data || []).map(e => e.id)})).data || [];
+  const sv = sec('Listings by votes', te.length);
+  te.map(t => ({t, e: (evs.data || []).find(e => e.id === t.target_id)})).sort((a, b) => (b.t.likes - b.t.nos) - (a.t.likes - a.t.nos))
+    .forEach(({t, e}) => sv.append(card([el('h3', '', `${e ? e.data.title : t.target_id} [${e ? e.site : ''}]`), kv('Votes', `Like ${t.likes} · Meh ${t.mehs} · No ${t.nos}`)])));
   const s3 = sec('Booking links waiting for a check', (links.data || []).length);
   (links.data || []).forEach(e => s3.append(card([el('h3', '', e.data.title || e.id), kv('Current link', e.data.link), link(e.pending_link), kv('Asked', when(e.pending_link_at)),
     btn('Apply new link', () => act(SB.rpc('decide_link', {p_event: e.id, p_apply: true}), 'Link applied.'), 'ok'),
