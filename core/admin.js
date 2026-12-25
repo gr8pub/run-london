@@ -44,8 +44,8 @@ async function load() {
       colour, note, btn('Approve and hand over', () => act(SB.rpc('approve_claim', {p_claim: c.id, p_colour: colour.value, p_note: note.value || null}), 'Claim approved.'), 'ok'),
       btn('Reject', () => act(SB.rpc('reject_claim', {p_claim: c.id, p_note: note.value || null}), 'Claim rejected.'), 'no')]));
   });
-  const s2 = LEVEL >= 2 ? sec('Requests waiting (fixes, removals, new events)', (reqs.data || []).length) : el('div');
-  (reqs.data || []).forEach(r => {
+  const s2 = LEVEL >= 2 ? sec('Requests waiting (safety reports first, then fixes, removals, new events)', (reqs.data || []).length) : el('div');
+  (reqs.data || []).sort((a, b) => (b.kind === 'safety') - (a.kind === 'safety')).forEach(r => {
     const note = el('input'); note.placeholder = 'Note (optional)'; note.maxLength = 300;
     const msg = el('pre', 'amsg', r.message);
     s2.append(card([el('h3', '', `${r.kind.toUpperCase()}: ${title(r)}`), kv('Full name', r.full_name), kv('Connection', r.relationship), msg, link(r.evidence_url),

@@ -59,6 +59,39 @@ def load_posts():
         print('posts not loaded:', type(ex).__name__)
         return []
 POSTS = load_posts()
+
+# "Details checked" dates confirmed in the calendar by organisers or the team (newer than events.json wins).
+def load_checked():
+    import urllib.request
+    try:
+        url = re.search(r"supabaseUrl:\s*'([^']+)'", cfg).group(1)
+        key = re.search(r"supabaseKey:\s*'([^']+)'", cfg).group(1)
+        req = urllib.request.Request(f"{url}/rest/v1/events?select=id,checked:data->>checked,checked_by:data->>checked_by&site=eq.{SITE}&status=eq.live",
+                                     headers={'apikey': key, 'Authorization': f'Bearer {key}'})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return {x['id']: x for x in json.load(r) if x.get('checked')}
+    except Exception as ex:
+        print('checked dates not loaded:', type(ex).__name__)
+        return {}
+load_checked.cache = load_checked()
+for _ev in events:
+    _c = load_checked.cache.get(_ev.get('id'))
+    if _c and re.fullmatch(r'\d{4}-\d{2}-\d{2}', _c['checked']) and _c['checked'] > (_ev.get('checked') or ''):
+        _ev['checked'], _ev['checked_by'] = _c['checked'], _c.get('checked_by')
+def fresh_text(ev):
+    c = ev.get('checked') or ''
+    if re.fullmatch(r'\d{4}-\d{2}-\d{2}', c):
+        d = dt.date.fromisoformat(c)
+        if (dt.date.today() - d).days <= 90:
+            who = 'the organiser' if ev.get('checked_by') == 'organiser' else 'the Forefoot team'
+            return f'Details checked by {who} on {d.day} {d.strftime("%B %Y")}.'
+    return 'Not confirmed in the last 90 days: check with the organiser before you go.'
+
+# Poster QR codes: one SVG per club page, pointing at the page itself.
+try:
+    import segno
+except ImportError:
+    segno = None
 def post_kind(u):
     if re.match(r'^https://(www\.)?(youtube\.com/(watch\?v=|shorts/)|youtu\.be/)[\w-]{6,20}', u): return 'YouTube'
     if re.match(r'^https://(www\.)?instagram\.com/(p|reel)/[\w-]{5,40}', u): return 'Instagram'
@@ -196,7 +229,7 @@ for s, c in sorted(clubs.items()):
         notes = ''.join(f'<li>{e(n)}</li>' for n in ev.get('checks') or [])
         rows.append(f'''<li class="clubsession"><h3>{e(ev.get('title'))}</h3>
 <p><b>{e(when_text(ev))}</b></p><p>{e(place(ev))}</p><p>{e(price)}</p>{f'<p>{e(ev.get("detail"))}</p>' if ev.get('detail') else ''}
-{f'<ul class="small">{notes}</ul>' if notes else ''}<p><a href="/#ev-{e(ev['id'])}">Open in the calendar, save it, or add it to your own calendar</a></p></li>''')
+{f'<ul class="small">{notes}</ul>' if notes else ''}<p class="small">{e(fresh_text(ev))}</p><p><a href="/#ev-{e(ev['id'])}">Open in the calendar, save it, or add it to your own calendar</a></p></li>''')
         for d in next_dates(ev, today):
             upcoming.append((d, ev))
             loc = {'@type': 'Place', 'name': ev.get('venue') or name,
@@ -227,6 +260,12 @@ for s, c in sorted(clubs.items()):
                 f'<a href="{e(p["url"])}" rel="nofollow ugc noopener noreferrer">Open on {e(k)}</a></li>')
     posts_html = (f'<ul class="clubposts">{"".join(post_li(p) for p in cposts[:6])}</ul>' if cposts else
                   f'<p>No posts yet. Been to a session? Share your Instagram, TikTok or YouTube post from the <a href="/#ev-{e(sessions[0]["id"])}">session card</a> and others can vote on it.</p>')
+    qr_html = ''
+    if segno:
+        os.makedirs(os.path.join(ROOT, 'clubs', s), exist_ok=True)
+        segno.make(f'{BASE}/clubs/{s}/', error='m').save(os.path.join(ROOT, 'clubs', s, 'qr.svg'), scale=8, border=4, dark='#1d1720', title=f'{name} on Forefoot')
+        qr_html = (f'<section><h2>Poster QR code</h2><div class="clubqr"><img src="qr.svg" alt="QR code linking to this page" width="140" height="140">'
+                   f'<p>Put this on posters, flyers or your website: it opens this page. <a href="qr.svg" download="{e(s)}-forefoot-qr.svg">Download the QR code</a> (SVG, prints sharp at any size).</p></div></section>')
     body = header(name, bio, x.get('logo')) + f'''
 <main class="wrap clubmain">
   {f'<nav class="linkbtns" aria-label="{e(name)} links">{btns}</nav>' if btns else ''}
@@ -235,6 +274,7 @@ for s, c in sorted(clubs.items()):
   <section><h2>Regular {e(NOUN)}</h2><ul class="clubsessions">{''.join(rows)}</ul></section>
   <section><h2>From the community</h2>{posts_html}
     <p class="small">Posts are shared by members and checked by the club or the Forefoot team before they show. Nothing from Instagram, TikTok or YouTube loads on this page.</p></section>
+  {qr_html}
   <section class="claimbox"><h2>Is this your club?</h2>
     <p>Claim it for free to correct the details, write your own bio, add your links (Instagram, Strava, WhatsApp, tickets and more) and post photos or videos. Claiming checks that you really run it. Once claimed, edit this page any time from Your account.</p>
     <p><a class="linkbtn" href="/#ev-{e(sessions[0]['id'])}">Claim or fix this listing</a></p></section>

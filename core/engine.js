@@ -1,4 +1,4 @@
-/* CORE v0.26 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.27 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 /* Refuse to run inside another site's frame (clickjacking). GitHub Pages cannot send a frame-ancestors header, so this guard does the job. */
 if (window.top !== window.self) { try { window.top.location.replace(window.location.href); } catch (e) { /* sandboxed */ } document.documentElement.textContent = ''; throw new Error('Forefoot will not run inside another site'); }
@@ -193,6 +193,24 @@ function mailFor(e, owned) {
   return `mailto:${SITE.contact}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
 }
 
+/* Freshness (v0.27): when the details were last confirmed, and by whom. Nothing is shown as checked unless someone really checked it. */
+const FRESH_DAYS = 90;
+function freshLine(e) {
+  const d = e.checked && /^\d{4}-\d{2}-\d{2}$/.test(e.checked) ? parseDay(e.checked) : null;
+  if (d && (Date.now() - d.getTime()) / DAYMS <= FRESH_DAYS) {
+    const when = d.toLocaleDateString(LOCALE, {day: 'numeric', month: 'short', year: 'numeric'});
+    return `<p class="meta ckline ok">${esc(tr(e.checked_by === 'organiser' ? 'ckByOrg' : 'ckByTeam', {x: when}))}</p>`;
+  }
+  return `<p class="meta ckline">${esc(tr('ckNot'))}</p>`;
+}
+async function confirmChecked(id, btn) {
+  if (!me) { signInDialog(tr('aSignInToFix')); return; }
+  btn.disabled = true;
+  const {data, error} = await SB.rpc('mark_checked', {p_event: id});
+  if (error) { btn.disabled = false; btn.textContent = tr('aSaveFail'); return; }
+  const e = EVENTS.find(x => x.id === id); if (e) { e.checked = data; e.checked_by = owned.has(id) ? 'organiser' : 'team'; }
+  render();
+}
 function card(r) {
   const e = r.ev;
   const o = e.owner && e.owner.verified ? e.owner : null;
@@ -202,6 +220,7 @@ function card(r) {
   const dayNames = d => new Date(2024, 0, 7 + d).toLocaleDateString(LOCALE, {weekday: 'short'});
   const rec = e.rule ? esc([].concat(e.rule.weekly).length > 1 ? tr('weeklyOn', {x: [].concat(e.rule.weekly).map(dayNames).join(', ')}) : tr('weekly')) : (e.until ? esc(tr('untilDate', {x: parseDay(e.until).toLocaleDateString(LOCALE, {day:'numeric', month:'short'})})) : esc(tr('oneDate')));
   const checks = [...(e.checks || [])]; const m = r.d.getMonth(), dd = r.d.getDate();
+  const canConfirm = SB && dbIds.has(e.id) && (owned.has(e.id) || isStaff);
   if (e.rule && ((m === 11 && dd >= 24) || (m === 0 && dd <= 1))) checks.unshift(tr('holiday'));
   let mail = SITE.contact ? `<a href="${esc(mailFor(e, !!o))}">${esc(o ? tr('fixRemove') : tr('claim'))}</a>` : '';
   if (SB && dbIds.has(e.id)) {
@@ -234,6 +253,7 @@ function card(r) {
     ${SOCIAL && dbIds.has(e.id) ? voteRow('event', e.id) : ''}
     ${(e.discounts || []).map(discountLine).join('')}
     ${checks.length ? `<p class="chk">${esc(tr('check', {x: checks.join('; ')}))}</p>` : ''}
+    ${freshLine(e)}${canConfirm ? `<button type="button" class="linkbtn small" data-confirm="${esc(e.id)}">${esc(tr('ckConfirm'))}</button>` : ''}
     <div class="acts">
       ${e.link ? `<a href="${esc(e.link)}" rel="noopener noreferrer" target="_blank">${esc(tr('organiserPage'))}</a>` : ''}
       ${e.strava && /^https:\/\/(www\.)?strava\.com\//.test(e.strava) ? `<a href="${esc(e.strava)}" rel="noopener noreferrer" target="_blank">${esc(tr('onStrava'))}</a>` : ''}
@@ -241,6 +261,7 @@ function card(r) {
       ${mail}
       ${SOCIAL && dbIds.has(e.id) ? `<button type="button" class="linkbtn" data-addpost="${esc(e.id)}">${esc(tr('pShare'))}</button>` : ''}
       ${wentBlock(e, r)}
+      ${SB && dbIds.has(e.id) ? `<button type="button" class="linkbtn small safety" data-safety="${esc(e.id)}">${esc(tr('sfBtn'))}</button>` : ''}
       <button type="button" data-save="${esc(e.id)}" class="${saved.has(e.id) ? 'saved' : ''}" aria-pressed="${saved.has(e.id)}">${esc(saved.has(e.id) ? tr('saved') : tr('save'))}</button>
     </div>
   </article>`;
@@ -811,6 +832,7 @@ async function mergeDb(wait = 6000) {
       dbIds.add(row.id); dbRows[row.id] = row;
       const base = row.owner_name ? row.data : (byId.has(row.id) ? EVENTS[byId.get(row.id)] : row.data);
       const ev = Object.assign({}, base, {id: row.id});
+      if (typeof row.data.checked === 'string' && (!ev.checked || row.data.checked > ev.checked)) { ev.checked = row.data.checked; ev.checked_by = row.data.checked_by; }
       if (row.owner_name) ev.owner = {name: row.owner_name, verified: !!row.verified_at, colour: row.owner_colour};
       if (byId.has(row.id)) EVENTS[byId.get(row.id)] = ev; else EVENTS.push(ev);
     }
@@ -1057,12 +1079,14 @@ function requestDialog(id, kindPreset, msgPreset) {
   const f = el('form', 'fform');
   const full = inputEl('full_name', 'text', true, 120); full.autocomplete = 'name';
   const rel = selectEl('relationship', [['organiser', tr('rOrganiser')], ['attendee', tr('relAttendee')], ['venue', tr('rVenue')], ['teacher', tr('rTeacher')], ['other', tr('rOther')]], true);
-  const kind = selectEl('kind', [['fix', tr('kFix')], ['cancelled', tr('kCancelled')], ['remove', tr('kRemove')], ['other', tr('rOther')]], true);
+  const kind = selectEl('kind', [['fix', tr('kFix')], ['cancelled', tr('kCancelled')], ['remove', tr('kRemove')], ['safety', tr('kSafety')], ['other', tr('rOther')]], true);
   if (kindPreset) kind.value = kindPreset;
+  const safetyNote = el('p', 'fmsg safetynote', tr('sfIntro')); safetyNote.hidden = kind.value !== 'safety';
+  kind.addEventListener('change', () => { safetyNote.hidden = kind.value !== 'safety'; });
   const msg = areaEl('message', true, 1000); const evid = inputEl('evidence_url', 'url', false, 500, 'https://');
   if (msgPreset) msg.value = msgPreset;
   const go = el('button', 'gbtn', tr('aSendRequest')); go.type = 'submit';
-  f.append(field(tr('mFullName'), full), field(tr('aConnection'), rel), field(tr('aKind'), kind), field(tr('aWhat'), msg, tr('aWhatHint')), field(tr('aEvidence'), evid), confirmBox(), go);
+  f.append(safetyNote, field(tr('mFullName'), full), field(tr('aConnection'), rel), field(tr('aKind'), kind), field(tr('aWhat'), msg, tr('aWhatHint')), field(tr('aEvidence'), evid), confirmBox(), go);
   f.addEventListener('submit', async ev => {
     ev.preventDefault();
     if (!fullNameOk(full.value)) return formMsg(f, tr('aNeedFullName'));
@@ -1075,7 +1099,7 @@ function requestDialog(id, kindPreset, msgPreset) {
     if (error) return formMsg(f, /Too many/.test(error.message) ? tr('aTooMany') : tr('aSaveFail'));
     f.replaceChildren(el('p', 'fmsg ok', tr('aRequestSent')));
   });
-  showDialog([el('h2', '', e ? tr('aFixH', {x: e.title}) : tr('aFixH', {x: ''})), f]);
+  showDialog([el('h2', '', kindPreset === 'safety' ? tr('sfH', {x: e ? e.title : ''}) : (e ? tr('aFixH', {x: e.title}) : tr('aFixH', {x: ''}))), f]);
 }
 function addEventDialog() {
   if (!me) { signInDialog(tr('aSignInToAdd')); return; }
@@ -1124,6 +1148,7 @@ function editDialog(id) {
     const {error} = await SB.from('events').update({data: nd, owner_colour: colour.value}).eq('id', id);
     go.disabled = false;
     if (error) return formMsg(f, tr('aSaveFail'));
+    try { await SB.rpc('mark_checked', {p_event: id}); } catch (x) { /* the edit itself is saved */ }
     formMsg(f, nd.link !== (d.link || '') ? tr('aSavedLinkPending') : tr('aSaved'), true);
     dbIds = new Set(); await mergeDb(); render();
   });
@@ -1261,6 +1286,8 @@ document.addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b || !SB) return;
   if (b.dataset.claimfor) claimDialog(b.dataset.claimfor);
   else if (b.dataset.fix) requestDialog(b.dataset.fix);
+  else if (b.dataset.safety) requestDialog(b.dataset.safety, 'safety');
+  else if (b.dataset.confirm) confirmChecked(b.dataset.confirm, b);
   else if (b.dataset.edit) editDialog(b.dataset.edit);
 });
 if (SB && $('accountBtn')) {

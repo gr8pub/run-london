@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: QR code library
+        run: python3 -m pip install --quiet segno==1.6.6
       - name: Build
         run: python3 tools/build_clubs.py
       - name: Commit if anything changed
