@@ -1,4 +1,4 @@
-/* Admin page (v0.14). Only accounts listed in public.admins see anything: the database refuses everyone else. */
+/* Team page (v0.18). Each person sees only what their active role covers: the database refuses everything else. */
 {
 const SITE = window.SITE || {};
 const $ = id => document.getElementById(id);
@@ -22,6 +22,13 @@ async function load() {
     SB.from('events').select('id,site,data,owner_name,owner_colour,verified_at').not('owner_id', 'is', null),
     SB.from('audit_log').select('at,action,event_id,detail').order('at', {ascending: false}).limit(40)]);
   box.replaceChildren();
+  try {
+    const ib = (await SB.rpc('team_inbox')).data || {};
+    const sum = el('section', 'apane'); sum.append(el('h2', '', 'Waiting for the team'),
+      el('p', '', `Claims ${ib.claims || 0}, requests ${ib.requests || 0}, member posts ${ib.posts || 0}, volunteers ${ib.volunteers || 0}. The team rules promise a reply within 7 days.`),
+      el('p', 'small', 'You see only what your role covers. A weekly report and any usage alerts go to the owner by email.'));
+    box.append(sum);
+  } catch (e) { /* summary is optional */ }
   const sec = (h, n) => { const s = el('section', 'apane'); s.append(el('h2', '', `${h} (${n})`)); box.append(s); return s; };
   if (LEVEL >= 3) teamSection(box);
   const s1 = LEVEL >= 3 ? sec('Claims waiting', (claims.data || []).length) : el('div');
@@ -40,7 +47,12 @@ async function load() {
     const note = el('input'); note.placeholder = 'Note (optional)'; note.maxLength = 300;
     const msg = el('pre', 'amsg', r.message);
     s2.append(card([el('h3', '', `${r.kind.toUpperCase()}: ${title(r)}`), kv('Full name', r.full_name), kv('Connection', r.relationship), msg, link(r.evidence_url),
-      kv('Sent', when(r.created_at)), el('p', 'small', 'Make the change in events.json (or ask Claude), then mark it done.'), note,
+      kv('Sent', when(r.created_at)),
+      r.kind === 'volunteer'
+        ? el('p', 'small', `Offers to help as ${r.wants_role} on the ${r.site || '?'} site. Inviting sends them the role responsibilities to accept; nothing is active until they do. Check you know them or their group first.`)
+        : el('p', 'small', 'Make the change in events.json (or ask Claude), then mark it done.'),
+      r.kind === 'volunteer' && LEVEL >= 3 ? btn(`Invite as ${r.wants_role}`, () => act(SB.rpc('invite_volunteer', {p_request: r.id}), 'Invitation sent. They will get an email.'), 'ok') : el('span'),
+      note,
       btn('Mark done', () => act(SB.rpc('decide_request', {p_request: r.id, p_status: 'done', p_note: note.value || null}), 'Marked done.'), 'ok'),
       btn('Reject', () => act(SB.rpc('decide_request', {p_request: r.id, p_status: 'rejected', p_note: note.value || null}), 'Rejected.'), 'no')]));
   });
@@ -95,7 +107,7 @@ async function teamSection(box) {
 }
 async function boot() {
   const {data} = await SB.auth.getSession();
-  if (!data.session) { $('panes').replaceChildren(el('p', '', 'Sign in on the main page first, with the admin email.')); return; }
+  if (!data.session) { $('panes').replaceChildren(el('p', '', 'Sign in on the main page first, with the email your role was given to. No role yet? Use "Offer to help" on the main page.')); return; }
   const st = await SB.rpc('my_staff'); MYROLES = st.data || [];
   LEVEL = Math.max(0, ...MYROLES.filter(r => r.status === 'active').map(r => LV[r.role] || 0));
   $('who').textContent = 'Signed in as ' + data.session.user.email + (MYROLES.length ? ' (' + MYROLES.map(r => r.role + ', ' + r.scope).join('; ') + ')' : '');

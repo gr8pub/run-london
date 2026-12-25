@@ -1,4 +1,4 @@
-/* CORE v0.17 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.18 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -157,7 +157,7 @@ function mediaBlock(e) {
 }
 
 /* Claim and fix emails: ask for everything up front so one email is enough to check a claim. */
-const NOTICE = 'privacy-2026-12-25c';
+const NOTICE = 'privacy-2026-12-25d';
 function ffCode() {
   const a = new Uint8Array(3); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => a[i] = Math.random() * 256);
   return 'FF-' + [...a].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
@@ -604,6 +604,7 @@ function openGuide(role) {
     row.append(inp, go, me); s2.append(row); body.append(s2);
     body.append(installBlock());
     const s4 = el('div', 'gstep'); s4.append(el('h3', '', tr('gHabitH')), el('p', '', tr('gHabit'))); body.append(s4);
+    if (SB) body.append(volunteerStep());
   } else {
     body.append(el('h2', '', tr('gOrgH')));
     const s1 = el('div', 'gstep'); s1.append(el('h3', '', tr('gOrg1H')), el('p', '', tr('gOrg1')));
@@ -619,6 +620,7 @@ function openGuide(role) {
     const copy = el('button', '', tr('gCopyLink')); copy.type = 'button';
     copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(SITE.siteUrl || location.href); copy.textContent = tr('gCopied'); } catch (e) { copy.textContent = SITE.siteUrl || location.href; } });
     s4.append(copy); body.append(s4);
+    if (SB) body.append(volunteerStep());
     body.append(el('p', 'small', tr('gOrgPrivacy')));
   }
   if (d.showModal) d.showModal(); else d.setAttribute('open', '');
@@ -673,6 +675,42 @@ async function refreshMe() {
     }
   } catch (e) { me = null; }
   const b = $('accountBtn'); if (b) b.textContent = me ? tr('aAccount') : tr('aSignIn');
+  const t = $('teamBtn');
+  if (t) {
+    let n = 0;
+    if (me && (isStaff || owned.size)) { try { const r = await SB.rpc('team_inbox'); const x = r.data || {}; n = (x.claims || 0) + (x.requests || 0) + (x.posts || 0); } catch (e) { /* counts are a nicety */ } }
+    t.hidden = !(me && (isStaff || owned.size));
+    t.textContent = n ? tr('tTeamN', {n}) : tr('tTeam');
+  }
+}
+function teamClick() { if (isStaff) location.href = 'admin.html'; else accountDialog(); }
+function volunteerDialog() {
+  if (!me) { signInDialog(tr('vSignIn')); return; }
+  const f = el('form', 'fform');
+  const full = inputEl('full_name', 'text', true, 120); full.autocomplete = 'name';
+  const role = selectEl('wants_role', [['moderator', tr('vMod')], ['editor', tr('vEd')]], true);
+  const hours = selectEl('hours', [['1-2 hours a month', tr('vH1')], ['3-5 hours a month', tr('vH2')], ['more than 5 hours a month', tr('vH3')]], true);
+  const msg = areaEl('message', true, 1000);
+  const terms = el('p', 'small'); const ta = el('a', '', tr('vTerms')); ta.href = 'roles.html'; ta.target = '_blank'; terms.append(ta);
+  const go = el('button', 'gbtn', tr('vSend')); go.type = 'submit';
+  f.append(field(tr('mFullName'), full), field(tr('vRole'), role), field(tr('vHours'), hours), field(tr('vWhy'), msg, tr('vWhyHint')), terms, confirmBox(), go);
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    if (!fullNameOk(full.value)) return formMsg(f, tr('aNeedFullName'));
+    if (msg.value.trim().length < 10) return formMsg(f, tr('aNeedMore'));
+    go.disabled = true;
+    const message = [`Volunteer: ${role.value}`, `Time: ${hours.value}`, `Site: ${SITE.site}`, '', msg.value.trim()].join('\n').slice(0, 1000);
+    const {error} = await SB.from('requests').insert({event_id: null, full_name: full.value.trim(), relationship: 'other', kind: 'volunteer', wants_role: role.value, message, consent_version: NOTICE, site: SITE.site});
+    go.disabled = false;
+    if (error) return formMsg(f, /Too many/.test(error.message) ? tr('aTooMany') : tr('aSaveFail'));
+    f.replaceChildren(el('p', 'fmsg ok', tr('vSent')));
+  });
+  showDialog([el('h2', '', tr('vH')), el('p', '', tr('vIntro')), f]);
+}
+function volunteerStep() {
+  const s = el('div', 'gstep'); const b = el('button', '', tr('vBtn')); b.type = 'button';
+  b.addEventListener('click', () => { $('guide').close(); volunteerDialog(); });
+  s.append(el('h3', '', tr('vStepH')), el('p', 'small', tr('vStep')), b); return s;
 }
 function field(label, input, hint) {
   const w = el('label', 'ff'); w.append(el('span', '', label), input); if (hint) w.append(el('small', '', hint)); return w;
@@ -722,6 +760,7 @@ function accountDialog() {
   const s2 = el('div', 'gstep'); const add = el('button', 'gbtn', tr('gAddEvent')); add.type = 'button'; add.addEventListener('click', addEventDialog); s2.append(add); nodes.push(s2);
   if (invites.length) { const ib = el('button', 'gbtn', tr('rPending')); ib.type = 'button'; ib.addEventListener('click', roleInviteDialog); const si = el('div', 'gstep'); si.append(ib); nodes.push(si); }
   if (isAdmin || isStaff) { const a = el('a', 'gbtn', tr('aAdminPage')); a.href = 'admin.html'; const s3 = el('div', 'gstep'); s3.append(a); nodes.push(s3); }
+  else nodes.push(volunteerStep());
   const out = el('button', '', tr('aSignOut')); out.type = 'button';
   out.addEventListener('click', async () => { await SB.auth.signOut(); await refreshMe(); $('guide').close(); render(); });
   nodes.push(out);
@@ -975,8 +1014,9 @@ document.addEventListener('click', ev => {
 if (SB && $('accountBtn')) {
   $('accountBtn').hidden = false;
   $('accountBtn').addEventListener('click', accountDialog);
+  if ($('teamBtn')) $('teamBtn').addEventListener('click', teamClick);
   SB.auth.onAuthStateChange(() => { refreshMe().then(loadSocial).then(() => { render(); if (invites.length && !$('guide').open) roleInviteDialog(); }); });
-  refreshMe().then(() => { if (EVENTS.length) render(); if (invites.length) roleInviteDialog(); });
+  refreshMe().then(() => { if (EVENTS.length) render(); if (invites.length) roleInviteDialog(); else if (new URLSearchParams(location.search).get('volunteer')) volunteerDialog(); });
 }
 if (SB && $('guide')) {
   /* Organiser guide "Add my event" uses the form once signed in. */
