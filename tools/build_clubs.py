@@ -29,10 +29,12 @@ def load_profiles():
     try:
         url = re.search(r"supabaseUrl:\s*'([^']+)'", cfg).group(1)
         key = re.search(r"supabaseKey:\s*'([^']+)'", cfg).group(1)
-        req = urllib.request.Request(f"{url}/rest/v1/club_profiles?select=slug,bio,links&site=eq.{SITE}",
+        req = urllib.request.Request(f"{url}/rest/v1/club_profiles?select=slug,bio,links,logo_at&site=eq.{SITE}",
                                      headers={'apikey': key, 'Authorization': f'Bearer {key}'})
         with urllib.request.urlopen(req, timeout=15) as r:
-            return {row['slug']: row for row in json.load(r)}
+            rows = json.load(r)
+        for row in rows: row['_logo_base'] = f"{url}/storage/v1/object/public/club-logos/{SITE}/"
+        return {row['slug']: row for row in rows}
     except Exception as ex:
         print('club profiles not loaded:', type(ex).__name__)
         return {}
@@ -41,10 +43,13 @@ for slug_, row in load_profiles().items():
     if row.get('bio'): x['bio'] = row['bio']; x['self_edited'] = True
     links = {k: v for k, v in (row.get('links') or {}).items() if isinstance(v, str) and v.startswith('https://')}
     if links: x['links'] = {**x.get('links', {}), **links}; x['self_edited'] = True
+    if row.get('logo_at') and re.fullmatch(r'[a-z0-9-]{1,60}', slug_):
+        v = re.sub(r'[^0-9]', '', row['logo_at'])[:14]
+        x['logo'] = f"{row['_logo_base']}{slug_}?v={v}"; x['self_edited'] = True
 DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 KIND = 'run club' if SITE == 'run' else 'dance organiser'
 NOUN = 'runs' if SITE == 'run' else 'classes and socials'
-CSP = ("default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; "
+CSP = ("default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data: https://pwlwndvcpsbqjlchvrrx.supabase.co; "
        "base-uri 'none'; form-action 'none'; object-src 'none'")
 e = lambda s: html.escape(str(s or ''), quote=True)
 
@@ -106,7 +111,7 @@ for ev in events:
     c = clubs.setdefault(slug(org), {'name': org, 'events': []})
     c['events'].append(ev)
 
-def page(title, desc, canonical, body, jsonld=None):
+def page(title, desc, canonical, body, jsonld=None, image=None):
     ldtxt = json.dumps(jsonld, ensure_ascii=False).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e') if jsonld else ''
     ld = f'\n<script type="application/ld+json">{ldtxt}</script>' if jsonld else ''
     return f'''<!DOCTYPE html>
@@ -123,7 +128,7 @@ def page(title, desc, canonical, body, jsonld=None):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{e(canonical)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{BASE}/logos/icon-512.png">
+<meta property="og:image" content="{e(image or BASE + '/logos/icon-512.png')}">
 <link rel="icon" href="/logos/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/brand.css">
 <link rel="stylesheet" href="/core/style.css">{ld}
@@ -134,10 +139,10 @@ def page(title, desc, canonical, body, jsonld=None):
 </html>
 '''
 
-def header(h1, sub=''):
+def header(h1, sub='', logo=None):
     return f'''<header class="top"><div class="wrap">
   <a class="brandrow" href="/" aria-label="Forefoot {SITE} home"><img src="/logos/logo-white.svg" alt="forefoot {SITE}" class="logo" width="160" height="48"></a>
-  <h1>{e(h1)}</h1>{f'<p class="lede">{e(sub)}</p>' if sub else ''}
+  {f'<img class="clublogo" src="{e(logo)}" alt="{e(h1)} logo" width="96" height="96">' if logo else ''}<h1>{e(h1)}</h1>{f'<p class="lede">{e(sub)}</p>' if sub else ''}
 </div></header>'''
 
 FOOT = f'''<footer class="foot wrap"><p><a href="/">{e(NAME)} calendar</a> · <a href="/clubs/">All clubs</a> · <a href="/about.html">About, privacy and terms</a></p>
@@ -182,9 +187,9 @@ for s, c in sorted(clubs.items()):
     upcoming.sort(key=lambda t: (t[0], t[1].get('start') or ''))
     up_html = ''.join(f'<li><b>{e(d.strftime("%a %-d %b"))}</b> {e(ev.get("start") or "")} · {e(ev.get("title"))}</li>' for d, ev in upcoming[:8]) or '<li>No dates in the next few weeks.</li>'
     jsonld = {'@context': 'https://schema.org', '@type': 'SportsOrganization' if SITE == 'run' else 'Organization', 'name': name,
-              'url': f'{BASE}/clubs/{s}/', 'description': bio, 'sameAs': [links[k] for k, _ in LINK_LABELS if k in links],
+              'url': f'{BASE}/clubs/{s}/', 'description': bio, 'sameAs': [links[k] for k, _ in LINK_LABELS if k in links], **({'logo': x['logo']} if x.get('logo') else {}),
               'areaServed': 'London', 'event': ld_events[:12]}
-    body = header(name, bio) + f'''
+    body = header(name, bio, x.get('logo')) + f'''
 <main class="wrap clubmain">
   {f'<nav class="linkbtns" aria-label="{e(name)} links">{btns}</nav>' if btns else ''}
   <section><h2>Next dates</h2><ul class="clubdates">{up_html}</ul>
@@ -199,7 +204,7 @@ for s, c in sorted(clubs.items()):
 {FOOT}'''
     os.makedirs(os.path.join(ROOT, 'clubs', s), exist_ok=True)
     open(os.path.join(ROOT, 'clubs', s, 'index.html'), 'w', encoding='utf-8').write(
-        page(f"{name} · {NAME}", desc, f'{BASE}/clubs/{s}/', body, jsonld))
+        page(f"{name} · {NAME}", desc, f'{BASE}/clubs/{s}/', body, jsonld, x.get('logo')))
     built.append((s, name, len(sessions), styles, areas))
 
 # directory
