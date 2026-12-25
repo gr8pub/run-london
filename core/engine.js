@@ -814,6 +814,37 @@ async function refreshMe() {
     t.textContent = n ? tr('tTeamN', {n}) : tr('tTeam');
   }
 }
+/* Club page editor: owners and co-hosts write their club's bio and links; the nightly build publishes them. */
+const CLUB_LINKS = [['website', 'Website'], ['instagram', 'Instagram'], ['strava', 'Strava'], ['meetup', 'Meetup'], ['eventbrite', 'Eventbrite'],
+  ['facebook', 'Facebook'], ['tiktok', 'TikTok'], ['youtube', 'YouTube'], ['whatsapp', 'WhatsApp group'], ['tickets', 'Tickets']];
+async function clubProfileDialog(name) {
+  const slug = clubSlug(name);
+  let cur = {bio: '', links: {}};
+  try { const r = await SB.from('club_profiles').select('bio,links').eq('site', SITE.site).eq('slug', slug).maybeSingle(); if (r.data) cur = r.data; } catch (e) { /* start blank */ }
+  const f = el('form', 'fform');
+  const bio = areaEl('bio', false, 600); bio.value = cur.bio || ''; bio.placeholder = tr('cpBioHint');
+  f.append(field(tr('cpBio'), bio, tr('cpBioMax')));
+  const inputs = {};
+  CLUB_LINKS.forEach(([k, label]) => { const i = inputEl('link_' + k, 'url', false, 300); i.placeholder = 'https://'; i.value = (cur.links || {})[k] || ''; inputs[k] = i; f.append(field(label, i)); });
+  const go = el('button', 'gbtn', tr('cpSave')); go.type = 'submit';
+  const view = el('a', '', tr('cpView')); view.href = `clubs/${slug}/`; view.target = '_blank';
+  f.append(go, el('p', 'small', tr('cpWhen')), view);
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const links = {};
+    for (const [k, i] of Object.entries(inputs)) {
+      const v = i.value.trim(); if (!v) continue;
+      if (!/^https:\/\/[^\s<>"]{4,300}$/.test(v)) return formMsg(f, tr('cpBadLink', {x: k}));
+      links[k] = v;
+    }
+    go.disabled = true;
+    const {error} = await SB.rpc('save_club_profile', {p_site: SITE.site, p_slug: slug, p_bio: bio.value.trim().slice(0, 600), p_links: links});
+    go.disabled = false;
+    if (error) return formMsg(f, /Only this club/.test(error.message) ? tr('cpNotYours') : tr('aSaveFail'));
+    formMsg(f, tr('cpSaved'), true);
+  });
+  showDialog([el('h2', '', tr('cpTitle', {x: name})), f]);
+}
 function teamClick() { if (isStaff) location.href = 'admin.html'; else accountDialog(); }
 function volunteerDialog() {
   if (!me) { signInDialog(tr('vSignIn')); return; }
@@ -888,6 +919,12 @@ function accountDialog() {
   else s1.append(el('p', 'small', tr('aNoListings')));
   nodes.push(s1);
   const modBox = el('div'); nodes.push(modBox); ownerPostsBlock(modBox);
+  const clubNames = [...new Set(yours.map(e => e.organiser).filter(Boolean))];
+  if (clubNames.length) {
+    const sc = el('div', 'gstep'); sc.append(el('h3', '', tr('cpH')), el('p', 'small', tr('cpIntro')));
+    clubNames.forEach(n => { const b = el('button', 'gbtn', tr('cpEdit', {x: n})); b.type = 'button'; b.addEventListener('click', () => clubProfileDialog(n)); sc.append(b); });
+    nodes.push(sc);
+  }
   const s2 = el('div', 'gstep'); const add = el('button', 'gbtn', tr('gAddEvent')); add.type = 'button'; add.addEventListener('click', addEventDialog); s2.append(add); nodes.push(s2);
   if (invites.length) { const ib = el('button', 'gbtn', tr('rPending')); ib.type = 'button'; ib.addEventListener('click', roleInviteDialog); const si = el('div', 'gstep'); si.append(ib); nodes.push(si); }
   if (isAdmin || isStaff) { const a = el('a', 'gbtn', tr('aAdminPage')); a.href = 'admin.html'; const s3 = el('div', 'gstep'); s3.append(a); nodes.push(s3); }
@@ -1147,7 +1184,7 @@ if (SB && $('accountBtn')) {
   $('accountBtn').addEventListener('click', accountDialog);
   if ($('teamBtn')) $('teamBtn').addEventListener('click', teamClick);
   SB.auth.onAuthStateChange(() => { refreshMe().then(loadSocial).then(() => { render(); if (invites.length && !$('guide').open) roleInviteDialog(); }); });
-  refreshMe().then(() => { if (EVENTS.length) render(); if (invites.length) roleInviteDialog(); else if (new URLSearchParams(location.search).get('volunteer')) volunteerDialog(); });
+  refreshMe().then(() => { if (EVENTS.length) render(); if (invites.length) roleInviteDialog(); else if (new URLSearchParams(location.search).get('volunteer')) volunteerDialog(); else if (new URLSearchParams(location.search).get('guide') === 'org') openGuide('org'); });
 }
 if (SB && $('guide')) {
   /* Organiser guide "Add my event" uses the form once signed in. */
