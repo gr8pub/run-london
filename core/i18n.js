@@ -74,7 +74,7 @@ window.I18N = {
     sKeepH: 'What we keep', sKeep: 'Your email address, what you send us, and when. Our database host records the IP address of each sign-in in its security logs. Full details and how long we keep them are on the About page.',
     sNotH: 'What we never do', sNot: 'No ads, no analytics, no tracking cookies, no selling or sharing your details, no mailing list. Signing in keeps a small sign-in key in this browser so you stay signed in; signing out removes it. Your "I went" log, streaks and saved events stay on this device and are never sent to us.',
     sCheck: 'Want to check us? See "Check our security yourself" on the About page.',
-    aSignIn: 'Sign in', aAccount: 'Your account', aSignInH: 'Sign in', aSignInWhy: 'We email you a link. No password needed.',
+    aSignIn: 'Sign in / join', aAccount: 'Your account', aSignInH: 'Sign in', aSignInWhy: 'We email you a link. No password needed.',
     aSignInToClaim: 'Sign in to claim this listing. We email you a link, no password needed.', aSignInToFix: 'Sign in to send a correction. We email you a link, no password needed.',
     aSignInToAdd: 'Sign in to add your event. We email you a link, no password needed.', aEmail: 'Your email', aSendLink: 'Email me a sign-in link',
     aSending: 'Sending...', aSendFail: 'We could not send the link. Check the address and try again in a minute.',

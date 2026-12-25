@@ -149,8 +149,8 @@ body.dance .gbtn{background:#d9482b!important}
 
 /* Member posts and votes (v0.15) */
 .votes{display:flex;gap:.3rem;margin:.35rem 0}
-.vote{font:inherit;font-size:.85rem;padding:.2rem .6rem;border-radius:999px;border:1px solid #bbb;background:#fff;cursor:pointer}
-.vote span{color:#666;margin-left:.2rem}
+.vote{font:inherit;font-size:.85rem;min-height:32px;padding:.2rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.vote span{color:var(--mut);margin-left:.25rem}
 .vote.on{background:#1f6f78;color:#fff;border-color:#1f6f78}
 .vote.on span{color:#e7f4ef}
 .mposts{margin:.4rem 0;padding:.4rem 0;border-top:1px dashed #ddd}
@@ -159,3 +159,10 @@ body.dance .gbtn{background:#d9482b!important}
 /* Role acceptance polish (v0.17) */
 .fform > button:not(.gbtn){font:inherit;padding:.45rem .8rem;border-radius:.5rem;border:1px solid #888;background:#fff;color:#333;cursor:pointer;justify-self:start}
 .ff.check input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:1.1rem;height:1.1rem;flex:0 0 auto;border-radius:0;padding:0}
+/* v0.18 contrast fixes: the dialog is always light, so it carries its own light colours; the dark theme header and accent chips get readable text. */
+dialog#guide{--bg:#fff7ef;--card:#ffffff;--ink:#1d1720;--mut:#5d5560;--line:#ddd2c8;--acc:#c63c20;--acc2:#1f6f78;--warn:#8a4b00;--warnbg:#fff1d6}
+dialog#guide a{color:#1f6f78}
+@media (prefers-color-scheme:dark){
+  .top{background:#b8361c}
+  .tag.kind,.acts .saved{color:#1d1720}
+}

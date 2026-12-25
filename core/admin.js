@@ -107,7 +107,24 @@ async function teamSection(box) {
 }
 async function boot() {
   const {data} = await SB.auth.getSession();
-  if (!data.session) { $('panes').replaceChildren(el('p', '', 'Sign in on the main page first, with the email your role was given to. No role yet? Use "Offer to help" on the main page.')); return; }
+  if (!data.session) {
+    $('signout').hidden = true;
+    const box = el('section', 'apane');
+    const email = el('input'); email.type = 'email'; email.autocomplete = 'email'; email.placeholder = 'you@example.com'; email.maxLength = 200;
+    const go = el('button', 'ok', 'Email me a sign-in link'); go.type = 'button';
+    const out = el('p', 'small'); out.setAttribute('aria-live', 'polite');
+    go.addEventListener('click', async () => {
+      const v = email.value.trim(); if (!/^\S+@\S+\.\S+$/.test(v)) { out.textContent = 'Please enter your email address.'; return; }
+      go.disabled = true; out.textContent = 'Sending...';
+      const {error} = await SB.auth.signInWithOtp({email: v, options: {emailRedirectTo: location.origin + location.pathname, shouldCreateUser: false}});
+      go.disabled = false;
+      out.textContent = error ? 'That did not work. Use the email your team role was given to, or sign in on the main page first.' : `Check ${v} for the link. If it opens the main page instead, press the Team button there.`;
+    });
+    const lab = el('label', 'ff'); lab.append(el('span', '', 'Your email'), email);
+    box.append(el('h2', '', 'Team sign-in'), el('p', '', 'For moderators, editors, admins and the owner. We email you a link; no password.'), lab, go, out,
+      el('p', 'small', 'No team role yet? Anyone can offer to help from the main page ("Offer to help").'));
+    $('panes').replaceChildren(box); return;
+  }
   const st = await SB.rpc('my_staff'); MYROLES = st.data || [];
   LEVEL = Math.max(0, ...MYROLES.filter(r => r.status === 'active').map(r => LV[r.role] || 0));
   $('who').textContent = 'Signed in as ' + data.session.user.email + (MYROLES.length ? ' (' + MYROLES.map(r => r.role + ', ' + r.scope).join('; ') + ')' : '');
