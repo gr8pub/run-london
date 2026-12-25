@@ -694,7 +694,10 @@ function signInDialog(why) {
     go.disabled = false;
     formMsg(f, error ? tr('aSendFail') : tr('aCheckEmail', {x: email.value.trim()}), !error);
   });
-  const nodes = [el('h2', '', tr('aSignInH')), el('p', '', why || tr('aSignInWhy')), f, el('p', 'small', tr('aSignInPrivacy'))];
+  const get = el('div', 'gstep'); const ul = el('ul'); ['sGet1', 'sGet2', 'sGet3', 'sGet4'].forEach(k => ul.append(el('li', '', tr(k)))); get.append(el('h3', '', tr('sGetH')), ul);
+  const keep = el('div', 'gstep'); keep.append(el('h3', '', tr('sKeepH')), el('p', 'small', tr('sKeep')), el('h3', '', tr('sNotH')), el('p', 'small', tr('sNot')));
+  const chk = el('p', 'small'); const ca = el('a', '', tr('sCheck')); ca.href = 'about.html#check-us'; chk.append(ca);
+  const nodes = [el('h2', '', tr('aSignInH')), el('p', '', why || tr('aSignInWhy')), f, get, keep, chk];
   if (SITE.contact) { const p = el('p', 'small'); const a = el('a', '', tr('aEmailInstead')); a.href = newEventMail(); p.append(a); nodes.push(p); }
   showDialog(nodes);
 }
