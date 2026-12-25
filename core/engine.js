@@ -1,4 +1,4 @@
-/* CORE v0.13 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.14 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -157,7 +157,7 @@ function mediaBlock(e) {
 }
 
 /* Claim and fix emails: ask for everything up front so one email is enough to check a claim. */
-const NOTICE = 'privacy-2026-12-24';
+const NOTICE = 'privacy-2026-12-25';
 function ffCode() {
   const a = new Uint8Array(3); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => a[i] = Math.random() * 256);
   return 'FF-' + [...a].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
@@ -192,7 +192,12 @@ function card(r) {
   const rec = e.rule ? esc([].concat(e.rule.weekly).length > 1 ? tr('weeklyOn', {x: [].concat(e.rule.weekly).map(dayNames).join(', ')}) : tr('weekly')) : (e.until ? esc(tr('untilDate', {x: parseDay(e.until).toLocaleDateString(LOCALE, {day:'numeric', month:'short'})})) : esc(tr('oneDate')));
   const checks = [...(e.checks || [])]; const m = r.d.getMonth(), dd = r.d.getDate();
   if (e.rule && ((m === 11 && dd >= 24) || (m === 0 && dd <= 1))) checks.unshift(tr('holiday'));
-  const mail = SITE.contact ? `<a href="${esc(mailFor(e, !!o))}">${esc(o ? tr('fixRemove') : tr('claim'))}</a>` : '';
+  let mail = SITE.contact ? `<a href="${esc(mailFor(e, !!o))}">${esc(o ? tr('fixRemove') : tr('claim'))}</a>` : '';
+  if (SB && dbIds.has(e.id)) {
+    mail = owned.has(e.id) ? `<button type="button" class="linkbtn" data-edit="${esc(e.id)}">${esc(tr('aEditListing'))}</button>`
+      : o ? `<button type="button" class="linkbtn" data-fix="${esc(e.id)}">${esc(tr('fixRemove'))}</button>`
+      : `<button type="button" class="linkbtn" data-claimfor="${esc(e.id)}">${esc(tr('claim'))}</button>`;
+  }
   const dist = r.km != null ? `<p class="meta dist">${esc(distText(r.km))}</p>` : '';
   const ch = e.change;
   const changeLine = r.cancelled ? `<p class="chg cancel">${esc(tr('cancelled'))}${ch.note ? ': ' + esc(ch.note) : ''}</p>`
@@ -485,6 +490,8 @@ async function start() {
   if (matchMedia('(max-width:860px)').matches) $('mapPane').classList.add('hide');
   render();
   focusHash();
+  /* Database extras (owners, owner edits) arrive after the first paint, so a slow or sleeping database never blanks the page. */
+  if (!DEMO) mergeDb().then(() => { if (dbIds.size) render(); });
 }
 
 document.addEventListener('click', e => {
@@ -624,6 +631,213 @@ if ($('guide')) {
 }
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && !/claude|claudeusercontent/.test(location.hostname)) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+/* Accounts (v0.14): sign in with an emailed link, claim, fix, add an event, edit your listing.
+   Listings always load from events.json first; the database adds owners and owner edits, and the page still works if it is down. */
+const SB = (window.supabase && SITE.supabaseUrl && SITE.supabaseKey)
+  ? window.supabase.createClient(SITE.supabaseUrl, SITE.supabaseKey, {auth: {flowType: 'implicit', persistSession: true, detectSessionInUrl: true}})
+  : null;
+let me = null, isAdmin = false, dbIds = new Set(), owned = new Set(), dbRows = {};
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+async function mergeDb() {
+  if (!SB) return;
+  try {
+    const {data, error} = await withTimeout(SB.from('events').select('id,data,owner_name,owner_colour,verified_at').eq('site', SITE.site).eq('status', 'live'), 5000);
+    if (error || !Array.isArray(data)) return;
+    const byId = new Map(EVENTS.map((e, i) => [e.id, i]));
+    for (const row of data) {
+      if (!row || !row.data || typeof row.data !== 'object') continue;
+      dbIds.add(row.id); dbRows[row.id] = row;
+      const base = row.owner_name ? row.data : (byId.has(row.id) ? EVENTS[byId.get(row.id)] : row.data);
+      const ev = Object.assign({}, base, {id: row.id});
+      if (row.owner_name) ev.owner = {name: row.owner_name, verified: !!row.verified_at, colour: row.owner_colour};
+      if (byId.has(row.id)) EVENTS[byId.get(row.id)] = ev; else EVENTS.push(ev);
+    }
+  } catch (e) { /* database asleep or offline: keep events.json */ }
+}
+async function refreshMe() {
+  if (!SB) return;
+  try {
+    const {data} = await SB.auth.getSession(); me = data && data.session ? data.session.user : null;
+    isAdmin = false; owned = new Set();
+    if (me) {
+      const a = await SB.rpc('is_admin'); isAdmin = a.data === true;
+      const o = await SB.from('events').select('id').eq('owner_id', me.id); (o.data || []).forEach(r => owned.add(r.id));
+    }
+  } catch (e) { me = null; }
+  const b = $('accountBtn'); if (b) b.textContent = me ? tr('aAccount') : tr('aSignIn');
+}
+function field(label, input, hint) {
+  const w = el('label', 'ff'); w.append(el('span', '', label), input); if (hint) w.append(el('small', '', hint)); return w;
+}
+function inputEl(name, type, req, max, ph) { const i = el('input'); i.name = name; i.type = type || 'text'; if (req) i.required = true; if (max) i.maxLength = max; if (ph) i.placeholder = ph; return i; }
+function selectEl(name, opts, req) { const s = el('select'); s.name = name; if (req) s.required = true; s.append(new Option(tr('aChoose'), '')); opts.forEach(([v, t]) => s.append(new Option(t, v))); return s; }
+function areaEl(name, req, max) { const t = el('textarea'); t.name = name; if (req) t.required = true; t.maxLength = max || 1000; t.rows = 4; return t; }
+function confirmBox() {
+  const c = el('label', 'ff check'); const i = el('input'); i.type = 'checkbox'; i.name = 'confirm'; i.required = true;
+  const a = el('a', '', tr('aNoticeLink')); a.href = 'about.html#your-data'; a.target = '_blank';
+  c.append(i, el('span', '', tr('aConfirm') + ' '), a); return c;
+}
+function showDialog(nodes) { const d = $('guide'), b = $('guideBody'); b.replaceChildren(...nodes); d.showModal ? d.showModal() : d.setAttribute('open', ''); }
+function formMsg(form, text, ok) { let m = form.querySelector('.fmsg'); if (!m) { m = el('p', 'fmsg'); form.append(m); } m.textContent = text; m.className = 'fmsg ' + (ok ? 'ok' : 'err'); }
+const httpsOk = v => !v || /^https:\/\/[^\s]{3,490}$/.test(v);
+const fullNameOk = v => /\S+\s+\S+/.test(v.trim()) && v.trim().length >= 3 && v.trim().length <= 120;
+function signInDialog(why) {
+  const f = el('form', 'fform'); f.noValidate = false;
+  const email = inputEl('email', 'email', true, 200, 'you@example.com'); email.autocomplete = 'email';
+  const go = el('button', 'gbtn', tr('aSendLink')); go.type = 'submit';
+  f.append(field(tr('aEmail'), email), go);
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault(); go.disabled = true; formMsg(f, tr('aSending'), true);
+    const {error} = await SB.auth.signInWithOtp({email: email.value.trim(), options: {emailRedirectTo: SITE.siteUrl || location.origin + location.pathname, shouldCreateUser: true}});
+    go.disabled = false;
+    formMsg(f, error ? tr('aSendFail') : tr('aCheckEmail', {x: email.value.trim()}), !error);
+  });
+  const nodes = [el('h2', '', tr('aSignInH')), el('p', '', why || tr('aSignInWhy')), f, el('p', 'small', tr('aSignInPrivacy'))];
+  if (SITE.contact) { const p = el('p', 'small'); const a = el('a', '', tr('aEmailInstead')); a.href = newEventMail(); p.append(a); nodes.push(p); }
+  showDialog(nodes);
+}
+function accountDialog() {
+  if (!me) { signInDialog(); return; }
+  const nodes = [el('h2', '', tr('aAccount')), el('p', '', tr('aSignedInAs', {x: me.email || ''}))];
+  const yours = EVENTS.filter(e => owned.has(e.id));
+  const s1 = el('div', 'gstep'); s1.append(el('h3', '', tr('aYourListings')));
+  if (yours.length) yours.forEach(e => { const b = el('button', '', tr('aEditX', {x: e.title})); b.type = 'button'; b.addEventListener('click', () => editDialog(e.id)); s1.append(b); });
+  else s1.append(el('p', 'small', tr('aNoListings')));
+  nodes.push(s1);
+  const s2 = el('div', 'gstep'); const add = el('button', 'gbtn', tr('gAddEvent')); add.type = 'button'; add.addEventListener('click', addEventDialog); s2.append(add); nodes.push(s2);
+  if (isAdmin) { const a = el('a', 'gbtn', tr('aAdminPage')); a.href = 'admin.html'; const s3 = el('div', 'gstep'); s3.append(a); nodes.push(s3); }
+  const out = el('button', '', tr('aSignOut')); out.type = 'button';
+  out.addEventListener('click', async () => { await SB.auth.signOut(); await refreshMe(); $('guide').close(); render(); });
+  nodes.push(out);
+  showDialog(nodes);
+}
+const ROLES = () => [['organiser', tr('rOrganiser')], ['co-organiser', tr('rCo')], ['teacher', tr('rTeacher')], ['venue', tr('rVenue')], ['promoter', tr('rPromoter')], ['brand', tr('rBrand')], ['other', tr('rOther')]];
+function claimDialog(id) {
+  if (!me) { signInDialog(tr('aSignInToClaim')); return; }
+  const e = EVENTS.find(x => x.id === id); if (!e) return;
+  const f = el('form', 'fform');
+  const full = inputEl('full_name', 'text', true, 120); full.autocomplete = 'name';
+  const org = inputEl('organiser_name', 'text', true, 120); org.value = e.organiser || '';
+  const role = selectEl('role', ROLES(), true);
+  const rel = selectEl('relation', [['founded_and_run', tr('relFounded')], ['run_not_founded', tr('relRun')], ['co_run', tr('relCo')], ['work_for_owner', tr('relWork')], ['other', tr('rOther')]], true);
+  const proof = inputEl('proof_url', 'url', true, 500, 'https://');
+  const ver = selectEl('verify_method', [['code_on_social', tr('vSocial')], ['code_on_website', tr('vWebsite')], ['email_from_domain', tr('vDomain')], ['listed_on_official_page', tr('vListed')], ['other', tr('rOther')]], true);
+  const social = inputEl('social_url', 'url', false, 500, 'https://'); const phone = inputEl('contact_phone', 'tel', false, 20);
+  const msg = areaEl('message', false, 1000);
+  const go = el('button', 'gbtn', tr('aSendClaim')); go.type = 'submit';
+  f.append(field(tr('mFullName'), full), field(tr('mOrgName'), org), field(tr('aRole'), role), field(tr('aRelation'), rel),
+    field(tr('aProof'), proof, tr('aProofHint')), field(tr('aVerify'), ver), field(tr('aSocial'), social), field(tr('aPhone'), phone),
+    field(tr('aMessage'), msg), confirmBox(), go);
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    if (!fullNameOk(full.value)) return formMsg(f, tr('aNeedFullName'));
+    if (!httpsOk(proof.value) || !proof.value || !httpsOk(social.value)) return formMsg(f, tr('aNeedHttps'));
+    if (phone.value && !/^[+0-9 ()-]{7,20}$/.test(phone.value)) return formMsg(f, tr('aBadPhone'));
+    go.disabled = true;
+    const row = {event_id: id, full_name: full.value.trim(), organiser_name: org.value.trim(), role: role.value, relation: rel.value,
+      proof_url: proof.value.trim(), verify_method: ver.value, social_url: social.value.trim() || null, contact_phone: phone.value.trim() || null,
+      message: msg.value.trim() || null, consent_version: NOTICE};
+    const {data, error} = await SB.from('claims').insert(row).select('code').single();
+    go.disabled = false;
+    if (error) return formMsg(f, /duplicate|unique/i.test(error.message) ? tr('aClaimDup') : tr('aSaveFail'));
+    f.replaceChildren(el('p', 'fmsg ok', tr('aClaimSent', {x: data.code})), el('p', '', tr('aClaimNext', {x: data.code})));
+  });
+  showDialog([el('h2', '', tr('aClaimH', {x: e.title})), el('p', 'small', tr('mClaimIntro')), f]);
+}
+function requestDialog(id, kindPreset) {
+  if (!me) { signInDialog(tr('aSignInToFix')); return; }
+  const e = id ? EVENTS.find(x => x.id === id) : null;
+  const f = el('form', 'fform');
+  const full = inputEl('full_name', 'text', true, 120); full.autocomplete = 'name';
+  const rel = selectEl('relationship', [['organiser', tr('rOrganiser')], ['attendee', tr('relAttendee')], ['venue', tr('rVenue')], ['teacher', tr('rTeacher')], ['other', tr('rOther')]], true);
+  const kind = selectEl('kind', [['fix', tr('kFix')], ['cancelled', tr('kCancelled')], ['remove', tr('kRemove')], ['other', tr('rOther')]], true);
+  if (kindPreset) kind.value = kindPreset;
+  const msg = areaEl('message', true, 1000); const evid = inputEl('evidence_url', 'url', false, 500, 'https://');
+  const go = el('button', 'gbtn', tr('aSendRequest')); go.type = 'submit';
+  f.append(field(tr('mFullName'), full), field(tr('aConnection'), rel), field(tr('aKind'), kind), field(tr('aWhat'), msg, tr('aWhatHint')), field(tr('aEvidence'), evid), confirmBox(), go);
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    if (!fullNameOk(full.value)) return formMsg(f, tr('aNeedFullName'));
+    if (msg.value.trim().length < 10) return formMsg(f, tr('aNeedMore'));
+    if (!httpsOk(evid.value)) return formMsg(f, tr('aNeedHttps'));
+    go.disabled = true;
+    const {error} = await SB.from('requests').insert({event_id: id || null, full_name: full.value.trim(), relationship: rel.value, kind: kind.value,
+      message: msg.value.trim(), evidence_url: evid.value.trim() || null, consent_version: NOTICE});
+    go.disabled = false;
+    if (error) return formMsg(f, /Too many/.test(error.message) ? tr('aTooMany') : tr('aSaveFail'));
+    f.replaceChildren(el('p', 'fmsg ok', tr('aRequestSent')));
+  });
+  showDialog([el('h2', '', e ? tr('aFixH', {x: e.title}) : tr('aFixH', {x: ''})), f]);
+}
+function addEventDialog() {
+  if (!me) { signInDialog(tr('aSignInToAdd')); return; }
+  const f = el('form', 'fform');
+  const full = inputEl('full_name', 'text', true, 120); full.autocomplete = 'name';
+  const name = inputEl('ev_name', 'text', true, 120), org = inputEl('ev_org', 'text', true, 120), styles = inputEl('ev_styles', 'text', false, 120);
+  const when = inputEl('ev_when', 'text', true, 160), where = inputEl('ev_where', 'text', true, 200), price = inputEl('ev_price', 'text', false, 120);
+  const link = inputEl('ev_link', 'url', false, 500, 'https://');
+  const role = selectEl('role', ROLES(), true);
+  const go = el('button', 'gbtn', tr('aSendEvent')); go.type = 'submit';
+  f.append(field(tr('mFullName'), full), field(tr('aRole'), role), field(tr('mEvName'), name), field(tr('mOrgName'), org), field(tr('mEvStyles'), styles),
+    field(tr('mEvWhen'), when), field(tr('mEvWhere'), where), field(tr('mEvPrice'), price), field(tr('mEvLink'), link), confirmBox(), go);
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    if (!fullNameOk(full.value)) return formMsg(f, tr('aNeedFullName'));
+    if (!httpsOk(link.value)) return formMsg(f, tr('aNeedHttps'));
+    const message = [`Event: ${name.value}`, `Organiser: ${org.value}`, `Role: ${role.value}`, `Styles: ${styles.value}`, `When: ${when.value}`, `Where: ${where.value}`, `Price: ${price.value}`, `Site: ${SITE.site}`].join('\n').slice(0, 1000);
+    go.disabled = true;
+    const {error} = await SB.from('requests').insert({event_id: null, full_name: full.value.trim(), relationship: 'organiser', kind: 'new', message, evidence_url: link.value.trim() || null, consent_version: NOTICE});
+    go.disabled = false;
+    if (error) return formMsg(f, /Too many/.test(error.message) ? tr('aTooMany') : tr('aSaveFail'));
+    f.replaceChildren(el('p', 'fmsg ok', tr('aEventSent')));
+  });
+  showDialog([el('h2', '', tr('gAddEvent')), el('p', 'small', tr('mNewIntro')), f]);
+}
+function editDialog(id) {
+  const row = dbRows[id]; const e = EVENTS.find(x => x.id === id); if (!row || !e) return;
+  const f = el('form', 'fform'); const d = Object.assign({}, row.data);
+  const mk = (k, label, max, type) => { const i = inputEl(k, type || 'text', false, max); i.value = d[k] || ''; f.append(field(label, i)); return i; };
+  const title = mk('title', tr('mEvName'), 120), detail = areaEl('detail', false, 600); detail.value = d.detail || ''; 
+  f.append(field(tr('aDetail'), detail));
+  const start = mk('start', tr('aStart'), 5, 'time'), end = mk('end', tr('aEnd'), 5, 'time');
+  const venue = mk('venue', tr('aVenue'), 120), address = mk('address', tr('aAddress'), 160), postcode = mk('postcode', tr('aPostcode'), 10), price = mk('price', tr('aPrice'), 120);
+  const link = mk('link', tr('mEvLink'), 500, 'url'); f.append(el('small', '', tr('aLinkReview')));
+  const colour = selectEl('colour', PALETTE.map((c, i) => [c, tr('aColourN', {n: i + 1})]), false); colour.value = row.owner_colour || 'c1'; f.append(field(tr('aColour'), colour));
+  const cdate = inputEl('cancel_date', 'date'), cnote = inputEl('cancel_note', 'text', false, 120);
+  f.append(el('h3', '', tr('aCancelH')), field(tr('aCancelDate'), cdate), field(tr('aCancelNote'), cnote));
+  const go = el('button', 'gbtn', tr('aSaveChanges')); go.type = 'submit'; f.append(go);
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    if (!httpsOk(link.value)) return formMsg(f, tr('aNeedHttps'));
+    const nd = Object.assign({}, d, {title: title.value.trim() || d.title, detail: detail.value.trim(), start: start.value, end: end.value, venue: venue.value.trim(),
+      address: address.value.trim(), postcode: postcode.value.trim().toUpperCase(), price: price.value.trim(), link: link.value.trim()});
+    if (cdate.value) nd.changes = [...(d.changes || []).filter(c => c.date !== cdate.value), {date: cdate.value, cancelled: true, note: cnote.value.trim()}];
+    go.disabled = true;
+    const {error} = await SB.from('events').update({data: nd, owner_colour: colour.value}).eq('id', id);
+    go.disabled = false;
+    if (error) return formMsg(f, tr('aSaveFail'));
+    formMsg(f, nd.link !== (d.link || '') ? tr('aSavedLinkPending') : tr('aSaved'), true);
+    dbIds = new Set(); await mergeDb(); render();
+  });
+  showDialog([el('h2', '', tr('aEditX', {x: e.title})), f]);
+}
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b || !SB) return;
+  if (b.dataset.claimfor) claimDialog(b.dataset.claimfor);
+  else if (b.dataset.fix) requestDialog(b.dataset.fix);
+  else if (b.dataset.edit) editDialog(b.dataset.edit);
+});
+if (SB && $('accountBtn')) {
+  $('accountBtn').hidden = false;
+  $('accountBtn').addEventListener('click', accountDialog);
+  SB.auth.onAuthStateChange(() => { refreshMe().then(render); });
+  refreshMe().then(() => { if (EVENTS.length) render(); });
+}
+if (SB && $('guide')) {
+  /* Organiser guide "Add my event" uses the form once signed in. */
+  $('guide').addEventListener('click', ev => { const a = ev.target.closest('a.gbtn'); if (a && me && a.href.startsWith('mailto:') && /New%20listing/.test(a.href)) { ev.preventDefault(); addEventDialog(); } });
 }
 
 start();

@@ -1,4 +1,4 @@
-/* CORE v0.13 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. */
+/* CORE v0.14 (24 Dec 2026). Identical copy in dance-london and run-london: change both together. */
 :root{color-scheme:light dark;--bg:#fff7ef;--card:#ffffff;--ink:#1d1720;--mut:#5d5560;--line:#eadfd5;--acc:#d9482b;--acc2:#1f6f78;--warn:#8a4b00;--warnbg:#fff1d6}
 @media (prefers-color-scheme:dark){:root{--bg:#17121a;--card:#221b26;--ink:#f6efe9;--mut:#b9adb8;--line:#3a3040;--acc:#ff7a59;--acc2:#5fc3cc;--warn:#ffd28a;--warnbg:#3a2a12}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -118,3 +118,28 @@ dialog#guide::backdrop{background:rgba(20,20,20,.45)}
 .gbtn{display:inline-block;font:inherit;font-weight:600;padding:.5rem .9rem;border-radius:.5rem;background:#1f6f78!important;color:#fff!important;border:0!important;text-decoration:none;margin-top:.3rem}
 body.dance .gbtn{background:#d9482b!important}
 .gfoot{text-align:right;margin:.4rem 0 0}
+
+/* Accounts and forms (v0.14) */
+.linkbtn{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+.fform{display:grid;gap:.6rem}
+.ff{display:grid;gap:.2rem}
+.ff span{font-weight:600;font-size:.92rem}
+.ff small{color:#555}
+.ff input,.ff select,.ff textarea{font:inherit;padding:.45rem .6rem;border:1px solid #bbb;border-radius:.5rem;width:100%;box-sizing:border-box;background:#fff}
+.ff.check{display:flex;gap:.5rem;align-items:flex-start;font-size:.9rem}
+.ff.check input{width:auto;margin-top:.2rem}
+.ff.check span{font-weight:400}
+.fmsg{padding:.5rem .7rem;border-radius:.5rem;margin:.3rem 0}
+.fmsg.ok{background:#e7f4ef;color:#134a50}
+.fmsg.err{background:#fde8e4;color:#8f2414}
+#guideBody .gstep>button{margin:.2rem .3rem .2rem 0}
+/* Admin page */
+.apane{margin:1rem 0}
+.acard{border:1px solid #ddd;border-radius:.7rem;padding:.7rem .9rem;margin:.6rem 0;background:#fff}
+.acard p{margin:.2rem 0}
+.acard select,.acard input{font:inherit;padding:.35rem .5rem;border:1px solid #bbb;border-radius:.4rem;margin:.3rem .3rem .3rem 0}
+.acard button{font:inherit;padding:.4rem .8rem;border-radius:.4rem;border:1px solid #888;background:#fff;cursor:pointer;margin:.3rem .3rem 0 0}
+.acard button.ok{background:#1f6f78;color:#fff;border-color:#1f6f78}
+.acard button.no{color:#8f2414;border-color:#8f2414}
+.amsg{white-space:pre-wrap;font:inherit;background:#f7f4ef;padding:.4rem .6rem;border-radius:.4rem}
+.alog{font-size:.85rem;padding-left:1.1rem}

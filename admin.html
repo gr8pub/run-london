@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://pwlwndvcpsbqjlchvrrx.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="logos/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="brand.css">
+<title>Admin · Forefoot Run</title>
+<link rel="stylesheet" href="core/style.css">
+</head>
+<body class="run">
+<header class="top"><div class="wrap"><p class="brandrow"><a href="./"><img src="logos/logo-white.svg" alt="Forefoot run, home" height="56"></a></p><h1>Admin</h1><p class="note"><span id="who"></span> <button type="button" id="signout">Sign out</button></p><p id="msg" class="note" aria-live="polite"></p></div></header>
+<main class="wrap" id="panes"></main>
+<script src="core/vendor/supabase.js"></script>
+<script src="config.js"></script>
+<script src="core/admin.js"></script>
+</body>
+</html>

@@ -6,6 +6,9 @@ window.SITE = {
   operator: '',   // who runs the site, shown on the About page
   contact: 'clubs@forefoot.org',    // email for claims, fixes and removals; the button appears once this is set
   key: 'dxr-run',
+  site: 'run',   // which listings this site reads from the shared database
+  supabaseUrl: 'https://pwlwndvcpsbqjlchvrrx.supabase.co',
+  supabaseKey: 'sb_publishable_B1MlFVfEMZO0ZmSvtBLDNw_vgCNDvlm',   // public by design; access is limited by row-level security
   siteUrl: 'https://run.forefoot.org/',  // used in calendar entries to link back
   name: 'Forefoot Run',
   verb: 'Run',   // heading becomes 'Run <city>' or 'Run near you'
