@@ -1,4 +1,4 @@
-/* CORE v0.15 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.16 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -641,7 +641,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 const SB = (window.supabase && SITE.supabaseUrl && SITE.supabaseKey)
   ? window.supabase.createClient(SITE.supabaseUrl, SITE.supabaseKey, {auth: {flowType: 'implicit', persistSession: true, detectSessionInUrl: true}})
   : null;
-let me = null, isAdmin = false, dbIds = new Set(), owned = new Set(), dbRows = {};
+let me = null, isAdmin = false, isStaff = false, dbIds = new Set(), owned = new Set(), ownerOf = new Set(), dbRows = {};
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
 async function mergeDb() {
   if (!SB) return;
@@ -663,10 +663,12 @@ async function refreshMe() {
   if (!SB) return;
   try {
     const {data} = await SB.auth.getSession(); me = data && data.session ? data.session.user : null;
-    isAdmin = false; owned = new Set();
+    isAdmin = false; isStaff = false; owned = new Set(); ownerOf = new Set();
     if (me) {
       const a = await SB.rpc('is_admin'); isAdmin = a.data === true;
-      const o = await SB.from('events').select('id').eq('owner_id', me.id); (o.data || []).forEach(r => owned.add(r.id));
+      const st = await SB.rpc('my_staff'); isStaff = Array.isArray(st.data) && st.data.length > 0;
+      const o = await SB.from('events').select('id').eq('owner_id', me.id); (o.data || []).forEach(r => { owned.add(r.id); ownerOf.add(r.id); });
+      const m = await SB.from('event_members').select('event_id').eq('user_id', me.id); (m.data || []).forEach(r => owned.add(r.event_id));
     }
   } catch (e) { me = null; }
   const b = $('accountBtn'); if (b) b.textContent = me ? tr('aAccount') : tr('aSignIn');
@@ -717,7 +719,7 @@ function accountDialog() {
   nodes.push(s1);
   const modBox = el('div'); nodes.push(modBox); ownerPostsBlock(modBox);
   const s2 = el('div', 'gstep'); const add = el('button', 'gbtn', tr('gAddEvent')); add.type = 'button'; add.addEventListener('click', addEventDialog); s2.append(add); nodes.push(s2);
-  if (isAdmin) { const a = el('a', 'gbtn', tr('aAdminPage')); a.href = 'admin.html'; const s3 = el('div', 'gstep'); s3.append(a); nodes.push(s3); }
+  if (isAdmin || isStaff) { const a = el('a', 'gbtn', tr('aAdminPage')); a.href = 'admin.html'; const s3 = el('div', 'gstep'); s3.append(a); nodes.push(s3); }
   const out = el('button', '', tr('aSignOut')); out.type = 'button';
   out.addEventListener('click', async () => { await SB.auth.signOut(); await refreshMe(); $('guide').close(); render(); });
   nodes.push(out);
@@ -832,7 +834,21 @@ function editDialog(id) {
     formMsg(f, nd.link !== (d.link || '') ? tr('aSavedLinkPending') : tr('aSaved'), true);
     dbIds = new Set(); await mergeDb(); render();
   });
-  showDialog([el('h2', '', tr('aEditX', {x: e.title})), f]);
+  const nodes = [el('h2', '', tr('aEditX', {x: e.title})), f];
+  if (ownerOf.has(id) || isAdmin) {
+    const co = el('div', 'gstep'); co.append(el('h3', '', tr('cH')), el('p', 'small', tr('cIntro')));
+    const list = el('ul'); co.append(list);
+    const load = async () => { const r = await SB.rpc('list_cohosts', {p_event: id}); list.replaceChildren(); (r.data || []).forEach(c => {
+      const li = el('li', '', c.email + ' '); const rm = el('button', 'linkbtn', tr('cRemove')); rm.type = 'button';
+      rm.addEventListener('click', async () => { await SB.rpc('remove_cohost', {p_event: id, p_email: c.email}); load(); }); li.append(rm); list.append(li); });
+      if (!(r.data || []).length) list.append(el('li', 'small', tr('cNone'))); };
+    const cf = el('form', 'fform'); const ce = inputEl('email', 'email', true, 200, 'name@example.com'); const cb = el('button', '', tr('cAdd')); cb.type = 'submit';
+    cf.append(field(tr('cEmail'), ce), cb);
+    cf.addEventListener('submit', async ev => { ev.preventDefault(); const r = await SB.rpc('add_cohost', {p_event: id, p_email: ce.value.trim()});
+      formMsg(cf, r.error ? (/No account/.test(r.error.message) ? tr('cNoAccount') : tr('aSaveFail')) : tr('cAdded'), !r.error); if (!r.error) { ce.value = ''; load(); } });
+    co.append(cf); nodes.push(co); load();
+  }
+  showDialog(nodes);
 }
 /* Member posts and votes (v0.15). Posts are links to public YouTube, Instagram or TikTok posts; each waits for the
    listing's organiser or an admin before it shows. Votes are Like (1), Meh (0) or No (-1), one per person per item;

@@ -1,4 +1,4 @@
-/* CORE v0.15 (24 Dec 2026). Interface text for every language. Identical in both repos.
+/* CORE v0.16 (24 Dec 2026). Interface text for every language. Identical in both repos.
    To add a language: copy the "en" block, translate the values (keep the {placeholders}),
    then set lang and locale in config.js. Missing keys fall back to English. */
 window.I18N = {
@@ -36,6 +36,9 @@ window.I18N = {
     gOrg4H: '4. Tell your group', gOrg4: 'Share the link in your WhatsApp or Instagram so your regulars can add your dates to their calendar.',
     gCopyLink: 'Copy the link', gCopied: 'Copied',
     gOrgPrivacy: 'We use your details only to check and manage your listing. Your name, email and phone are never shown on the site. See About for how long we keep them.',
+    cH: 'Co-hosts', cIntro: 'People you add can edit this listing and check its shared posts. They need to have signed in once. You stay the owner.',
+    cRemove: 'Remove', cNone: 'No co-hosts yet.', cAdd: 'Add co-host', cEmail: 'Their sign-in email', cAdded: 'Added.',
+    cNoAccount: 'No account with that email yet. Ask them to sign in once, then add them.',
     wDancers: 'dancers', wRunners: 'runners', sForUsers: 'For {x}', sForOrgs: 'For organisers',
     sUser1: 'Rate classes, socials and runs: Like, Meh or No.', sUser2: 'Share a post or video from a session you went to (checked before it shows).',
     sUser3: 'Vote on the best posts and videos. Votes decide what we feature, and later prizes and where we put effort.',

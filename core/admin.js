@@ -11,6 +11,8 @@ function kv(k, v) { const p = el('p'); p.append(el('b', '', k + ': '), document.
 function link(u) { const p = el('p'); p.append(el('b', '', 'Link: ')); if (u && /^https:\/\//.test(u)) { const a = el('a', '', u); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; p.append(a); } else p.append('-'); return p; }
 function btn(text, fn, cls) { const b = el('button', cls || '', text); b.type = 'button'; b.addEventListener('click', async () => { b.disabled = true; try { await fn(); } finally { b.disabled = false; } }); return b; }
 async function act(p, okMsg) { const {error} = await p; $('msg').textContent = error ? 'Failed: ' + error.message : okMsg; if (!error) load(); }
+let LEVEL = 0, MYROLES = [];
+const LV = {owner: 4, admin: 3, moderator: 2, editor: 1};
 async function load() {
   const box = $('panes'); box.replaceChildren(el('p', '', 'Loading...'));
   const [claims, reqs, links, owned, log] = await Promise.all([
@@ -21,7 +23,8 @@ async function load() {
     SB.from('audit_log').select('at,action,event_id,detail').order('at', {ascending: false}).limit(40)]);
   box.replaceChildren();
   const sec = (h, n) => { const s = el('section', 'apane'); s.append(el('h2', '', `${h} (${n})`)); box.append(s); return s; };
-  const s1 = sec('Claims waiting', (claims.data || []).length);
+  if (LEVEL >= 3) teamSection(box);
+  const s1 = LEVEL >= 3 ? sec('Claims waiting', (claims.data || []).length) : el('div');
   (claims.data || []).forEach(c => {
     const colour = el('select'); ['c1','c2','c3','c4','c5','c6','c7','c8'].forEach((v, i) => colour.append(new Option('Colour ' + (i + 1), v)));
     const note = el('input'); note.placeholder = 'Note (optional, kept in the log)'; note.maxLength = 300;
@@ -32,7 +35,7 @@ async function load() {
       colour, note, btn('Approve and hand over', () => act(SB.rpc('approve_claim', {p_claim: c.id, p_colour: colour.value, p_note: note.value || null}), 'Claim approved.'), 'ok'),
       btn('Reject', () => act(SB.rpc('reject_claim', {p_claim: c.id, p_note: note.value || null}), 'Claim rejected.'), 'no')]));
   });
-  const s2 = sec('Requests waiting (fixes, removals, new events)', (reqs.data || []).length);
+  const s2 = LEVEL >= 2 ? sec('Requests waiting (fixes, removals, new events)', (reqs.data || []).length) : el('div');
   (reqs.data || []).forEach(r => {
     const note = el('input'); note.placeholder = 'Note (optional)'; note.maxLength = 300;
     const msg = el('pre', 'amsg', r.message);
@@ -42,7 +45,7 @@ async function load() {
       btn('Reject', () => act(SB.rpc('decide_request', {p_request: r.id, p_status: 'rejected', p_note: note.value || null}), 'Rejected.'), 'no')]));
   });
   const posts = await SB.from('posts').select('id,event_id,url,caption,created_at,events(data,site)').eq('status', 'pending').order('created_at');
-  const sp = sec('Member posts waiting', (posts.data || []).length);
+  const sp = LEVEL >= 2 ? sec('Member posts waiting', (posts.data || []).length) : el('div');
   (posts.data || []).forEach(p => sp.append(card([el('h3', '', `${title(p)} [${p.events ? p.events.site : ''}]`), link(p.url), kv('Caption', p.caption), kv('Sent', when(p.created_at)),
     el('p', 'small', 'Open the link. Hide anything showing children, anyone who looks like they did not agree, ads, or anything unrelated to the session.'),
     btn('Approve', () => act(SB.rpc('moderate_post', {p_post: p.id, p_status: 'live', p_featured: false}), 'Post approved.'), 'ok'),
@@ -54,35 +57,49 @@ async function load() {
   const tmap = {}; tp.forEach(t => tmap[t.target_id] = t);
   const score = id => { const t = tmap[String(id)] || {likes: 0, mehs: 0, nos: 0}; return {t, s: t.likes - t.nos}; };
   const top = lp.slice().sort((a, b) => score(b.id).s - score(a.id).s).slice(0, 20);
-  const st = sec('Top voted member posts (for features and prizes)', top.length);
+  const st = LEVEL >= 2 ? sec('Top voted member posts (for features and prizes)', top.length) : el('div');
   top.forEach(p => { const {t} = score(p.id); st.append(card([el('h3', '', `${title(p)} [${p.events ? p.events.site : ''}]${p.featured ? ' · featured' : ''}`), link(p.url),
     kv('Votes', `Like ${t.likes} · Meh ${t.mehs} · No ${t.nos}`),
     btn(p.featured ? 'Unfeature' : 'Feature', () => act(SB.rpc('moderate_post', {p_post: p.id, p_status: 'live', p_featured: !p.featured}), 'Updated.'), 'ok'),
     btn('Hide', () => act(SB.rpc('moderate_post', {p_post: p.id, p_status: 'hidden', p_featured: false}), 'Post hidden.'), 'no')])); });
   const evs = await SB.from('events').select('id,site,data').eq('status', 'live');
   const te = (await SB.rpc('vote_totals', {p_type: 'event', p_ids: (evs.data || []).map(e => e.id)})).data || [];
-  const sv = sec('Listings by votes', te.length);
+  const sv = LEVEL >= 2 ? sec('Listings by votes', te.length) : el('div');
   te.map(t => ({t, e: (evs.data || []).find(e => e.id === t.target_id)})).sort((a, b) => (b.t.likes - b.t.nos) - (a.t.likes - a.t.nos))
     .forEach(({t, e}) => sv.append(card([el('h3', '', `${e ? e.data.title : t.target_id} [${e ? e.site : ''}]`), kv('Votes', `Like ${t.likes} · Meh ${t.mehs} · No ${t.nos}`)])));
   const s3 = sec('Booking links waiting for a check', (links.data || []).length);
   (links.data || []).forEach(e => s3.append(card([el('h3', '', e.data.title || e.id), kv('Current link', e.data.link), link(e.pending_link), kv('Asked', when(e.pending_link_at)),
     btn('Apply new link', () => act(SB.rpc('decide_link', {p_event: e.id, p_apply: true}), 'Link applied.'), 'ok'),
     btn('Discard', () => act(SB.rpc('decide_link', {p_event: e.id, p_apply: false}), 'Link discarded.'), 'no')])));
-  const s4 = sec('Owned listings', (owned.data || []).length);
+  const s4 = LEVEL >= 3 ? sec('Owned listings', (owned.data || []).length) : el('div');
   (owned.data || []).forEach(e => s4.append(card([el('h3', '', `${e.data.title || e.id} [${e.site}]`), kv('Owner', e.owner_name), kv('Verified', when(e.verified_at)),
     btn('Remove ownership', () => { if (window.prompt('Type REMOVE to take ownership away from ' + e.owner_name) === 'REMOVE') return act(SB.rpc('release_listing', {p_event: e.id}), 'Ownership removed.'); }, 'no')])));
-  const s5 = sec('Change log (latest 40)', (log.data || []).length);
+  const s5 = LEVEL >= 3 ? sec('Change log (latest 40)', (log.data || []).length) : el('div');
   const ul = el('ul', 'alog'); (log.data || []).forEach(l => ul.append(el('li', '', `${when(l.at)} · ${l.action} · ${l.event_id || ''}`))); s5.append(ul);
-  const s6 = sec('Housekeeping', 1);
+  const s6 = LEVEL >= 3 ? sec('Housekeeping', 1) : el('div');
   s6.append(el('p', '', 'Deletes rejected claims and closed requests decided more than 12 months ago, as the privacy notice promises.'),
     btn('Run 12-month clean-up', () => act(SB.rpc('purge_closed', {p_months: 12}), 'Clean-up done.'), 'no'));
+}
+async function teamSection(box) {
+  const s = el('section', 'apane'); s.append(el('h2', '', 'Team and roles'));
+  s.append(el('p', 'small', 'Owner: everything, including giving any role. Admin: claims, ownership, the log, clean-up, and giving moderator or editor roles. Moderator: member posts, reports and requests. Editor: listing details and booking links. Each role can cover one site or all sites. People must sign in once before you can add them.'));
+  const list = el('ul', 'alog'); s.append(list);
+  const r = await SB.rpc('list_staff');
+  (r.data || []).forEach(m => { const li = el('li', '', `${m.email} · ${m.role} · ${m.scope} `);
+    li.append(btn('Remove', () => { if (window.prompt('Type REMOVE to take the ' + m.role + ' role from ' + m.email) === 'REMOVE') return act(SB.rpc('revoke_role', {p_email: m.email, p_scope: m.scope}), 'Role removed.'); }, 'no')); list.append(li); });
+  const email = el('input'); email.type = 'email'; email.placeholder = 'Their sign-in email'; email.maxLength = 200;
+  const role = el('select'); ['editor', 'moderator', 'admin', 'owner'].forEach(x => role.append(new Option(x, x)));
+  const scope = el('select'); [['all', 'All sites'], ['dance', 'Dance'], ['run', 'Run'], ['gr8pub', 'Be.Gr8.pub']].forEach(([v, t]) => scope.append(new Option(t, v)));
+  s.append(card([el('h3', '', 'Give a role'), email, role, scope, btn('Give role', () => act(SB.rpc('grant_role', {p_email: email.value, p_role: role.value, p_scope: scope.value}), 'Role given.'), 'ok')]));
+  box.prepend(s);
 }
 async function boot() {
   const {data} = await SB.auth.getSession();
   if (!data.session) { $('panes').replaceChildren(el('p', '', 'Sign in on the main page first, with the admin email.')); return; }
-  const a = await SB.rpc('is_admin');
-  $('who').textContent = 'Signed in as ' + data.session.user.email;
-  if (a.data !== true) { $('panes').replaceChildren(el('p', '', 'This account is not an admin.')); return; }
+  const st = await SB.rpc('my_staff'); MYROLES = st.data || [];
+  LEVEL = Math.max(0, ...MYROLES.map(r => LV[r.role] || 0));
+  $('who').textContent = 'Signed in as ' + data.session.user.email + (MYROLES.length ? ' (' + MYROLES.map(r => r.role + ', ' + r.scope).join('; ') + ')' : '');
+  if (!LEVEL) { $('panes').replaceChildren(el('p', '', 'This account has no team role.')); return; }
   load();
 }
 $('signout').addEventListener('click', async () => { await SB.auth.signOut(); location.href = './'; });
