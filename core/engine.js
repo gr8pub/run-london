@@ -269,7 +269,7 @@ const where = ev => [ev.venue, ev.address, ev.postcode, ev.city].filter(Boolean)
 function googleUrl(ev, day, weekly) {
   const t = times(ev, day);
   const q = new URLSearchParams({action: 'TEMPLATE', text: ev.title, dates: `${stamp(t.s, t.allDay)}/${stamp(t.e, t.allDay)}`, details: calText(ev, t), location: where(ev), ctz: SITE.tz || 'Europe/London'});
-  if (weekly) q.set('recur', 'RRULE:FREQ=WEEKLY');
+  if (weekly) q.set('recur', 'RRULE:FREQ=WEEKLY' + (ev.rule && ev.rule.until ? ';UNTIL=' + ev.rule.until.replace(/-/g, '') : ''));
   return 'https://calendar.google.com/calendar/render?' + q.toString();
 }
 function outlookUrl(ev, day) {
@@ -295,7 +295,11 @@ function icsFor(ev, day, weekly) {
     `UID:${ev.id}-${d}@dance-x-run`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`];
   if (ev.start) {
     lines.push(`DTSTART;TZID=${SITE.tz || 'Europe/London'}:${d}T${t(ev.start)}`);
-    if (ev.end && ev.end > ev.start) lines.push(`DTEND;TZID=${SITE.tz || 'Europe/London'}:${d}T${t(ev.end)}`);
+    if (ev.end && ev.end !== ev.start) {
+      /* Ends after midnight: the end falls on the next day. */
+      const endDay = ev.end > ev.start ? d : new Date(Date.parse(day + 'T12:00:00Z') + DAYMS).toISOString().slice(0, 10).replace(/-/g, '');
+      lines.push(`DTEND;TZID=${SITE.tz || 'Europe/London'}:${endDay}T${t(ev.end)}`);
+    }
   } else {
     lines.push(`DTSTART;VALUE=DATE:${d}`);
   }
@@ -303,7 +307,15 @@ function icsFor(ev, day, weekly) {
   lines.push(`SUMMARY:${clean(ev.title)}`);
   lines.push(`LOCATION:${clean([ev.venue, ev.address, ev.postcode, ev.city].filter(Boolean).join(', '))}`);
   lines.push(`DESCRIPTION:${clean(calLines(ev, times(ev, day)).join('\n'))}`);
-  if (weekly) lines.push('RRULE:FREQ=WEEKLY');
+  if (weekly) {
+    /* Stop the repeat on the listing's end date, and skip dates the organiser has cancelled. */
+    const until = ev.rule && ev.rule.until ? ';UNTIL=' + ev.rule.until.replace(/-/g, '') + 'T235959Z' : '';
+    lines.push('RRULE:FREQ=WEEKLY' + until);
+    const tz = SITE.tz || 'Europe/London';
+    (ev.changes || []).filter(c => c.cancelled && c.date >= day).forEach(c => {
+      lines.push(ev.start ? `EXDATE;TZID=${tz}:${c.date.replace(/-/g, '')}T${t(ev.start)}` : `EXDATE;VALUE=DATE:${c.date.replace(/-/g, '')}`);
+    });
+  }
   lines.push(`URL:${listingUrl(ev)}`);
   lines.push('END:VEVENT', 'END:VCALENDAR');
   return lines.join('\r\n');
