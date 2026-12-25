@@ -1,4 +1,4 @@
-/* CORE v0.24 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.25 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -512,6 +512,28 @@ function renderPick() {
   box.hidden = false;
 }
 
+/* Featured wall (v0.25): the most liked and featured member posts from the last 60 days, across the calendar.
+   Same tap-to-load rule as everywhere else: nothing from Instagram, TikTok or YouTube loads until the visitor taps. */
+function wallScore(x) { const t = TOTALS.post[String(x.id)] || {}; return (x.featured ? 1000 : 0) + (t.likes || 0) - (t.nos || 0); }
+function renderWall() {
+  const box = $('wall'); if (!box) return;
+  const since = Date.now() - 60 * 864e5, all = [];
+  for (const [evId, list] of Object.entries(POSTS)) {
+    const ev = EVENTS.find(x => x.id === evId); if (!ev) continue;
+    list.forEach(x => { const i = mediaInfo(x.url); if (i && i.kind !== 'link' && Date.parse(x.created_at) >= since) all.push({x, ev, i}); });
+  }
+  all.sort((a, b) => wallScore(b.x) - wallScore(a.x) || Date.parse(b.x.created_at) - Date.parse(a.x.created_at));
+  if (!all.length) { box.hidden = true; box.innerHTML = ''; return; }
+  box.innerHTML = `<h2 class="wallh">${esc(tr('wallH'))}</h2><p class="small">${esc(tr('wallHint'))}</p><div class="wallgrid">${all.slice(0, 6).map(({x, ev, i}) => `
+    <div class="embed mpost wallpost${x.featured ? ' featured' : ''}">${x.featured ? `<span class="tag">${esc(tr('pFeatured'))}</span>` : ''}
+      <a class="small" href="#ev-${esc(ev.id)}"><b>${esc(ev.title)}</b>${ev.organiser ? ' · ' + esc(ev.organiser) : ''}</a>
+      <div class="embtap"><button type="button" data-embed="${esc(i.src)}" data-kind="${esc(i.kind)}">${esc(tr('showPost', {x: i.kind}))}</button>
+      <span class="small">${esc(tr('embedNote', {x: i.kind}))}</span></div>
+      ${x.caption ? `<span class="small">${esc(x.caption)}</span>` : ''}${voteRow('post', x.id)}
+      <button type="button" class="linkbtn small" data-reportpost="${esc(ev.id + '|' + x.id)}">${esc(tr('pReport'))}</button></div>`).join('')}</div>`;
+  box.hidden = false;
+}
+
 let renderSeq = 0;
 async function render() {
   const seq = ++renderSeq;
@@ -521,7 +543,7 @@ async function render() {
   setTitle();
   $('cal').hidden = !cal; $('list').hidden = cal; $('count').hidden = cal; $('when').disabled = cal;
   if (cal) renderCal(rows); else renderList(rows);
-  renderPick();
+  renderPick(); renderWall();
   $('nearNote').textContent = near ? tr('nearNote', {x: near.label}) + (hidden ? ' ' + (hidden === 1 ? tr('nearHiddenOne') : tr('nearHidden', {n: hidden})) : '') : '';
   if (!$('mapPane').classList.contains('hide') || matchMedia('(min-width:861px)').matches) renderMap(rows).then(() => map && map.invalidateSize());
   if (READY) store.set(SITE.key + '-ui', {when: $('when').value, city: $('city').value, picked: [...picked], view: VIEW, calMode: CAL.mode});   /* never save before start() has read the saved choices */
@@ -1149,7 +1171,7 @@ function memberPosts(e) {
   return `<div class="mposts"><p class="small"><b>${esc(tr('pFromMembers'))}</b></p>${list.slice(0, 6).map(x => {
     const i = mediaInfo(x.url); if (!i || i.kind === 'link') return '';
     return `<div class="embed mpost${x.featured ? ' featured' : ''}">${x.featured ? `<span class="tag">${esc(tr('pFeatured'))}</span>` : ''}
-      <button type="button" data-embed="${esc(i.src)}" data-kind="${esc(i.kind)}">${esc(tr('showPost', {x: i.kind}))}</button>
+      <div class="embtap"><button type="button" data-embed="${esc(i.src)}" data-kind="${esc(i.kind)}">${esc(tr('showPost', {x: i.kind}))}</button></div>
       ${x.caption ? `<span class="small">${esc(x.caption)}</span>` : ''}${voteRow('post', x.id)}
       <button type="button" class="linkbtn small" data-reportpost="${esc(e.id + '|' + x.id)}">${esc(tr('pReport'))}</button></div>`;
   }).join('')}</div>`;

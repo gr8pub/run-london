@@ -255,3 +255,12 @@ dialog#guide a{color:#1f6f78}
 .clubpage .clublogo{display:block;width:96px;height:96px;object-fit:contain;border-radius:14px;background:#fff;padding:6px;margin:4px 0 12px}
 .logoprev[hidden],.linkish[hidden]{display:none}
 .logobox label.small{display:flex;gap:8px;align-items:flex-start;margin:4px 0 10px}
+/* Featured wall (v0.25) */
+.wall{margin:14px 0}
+.wallh{font-size:22px;margin:0 0 2px}
+.wallgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-top:8px}
+.wallpost{background:var(--card);color:var(--ink)}
+.embtap{display:grid;gap:4px}
+.clubposts{list-style:none;padding:0;display:grid;gap:10px}
+.clubposts li{border:1px dashed var(--line);border-radius:10px;padding:10px}
+.wallpost .tag,.mpost .tag{justify-self:start}

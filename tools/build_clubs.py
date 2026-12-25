@@ -38,6 +38,33 @@ def load_profiles():
     except Exception as ex:
         print('club profiles not loaded:', type(ex).__name__)
         return {}
+# Member posts (live only) and their vote totals, for the "From the community" box on each club page.
+# Club pages run no scripts, so posts are listed as links: nothing from Instagram, TikTok or YouTube loads there.
+def load_posts():
+    import urllib.request
+    try:
+        url = re.search(r"supabaseUrl:\s*'([^']+)'", cfg).group(1)
+        key = re.search(r"supabaseKey:\s*'([^']+)'", cfg).group(1)
+        h = {'apikey': key, 'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'}
+        since = (dt.date.today() - dt.timedelta(days=180)).isoformat()
+        req = urllib.request.Request(f"{url}/rest/v1/posts?select=id,event_id,url,caption,featured,created_at&status=eq.live&created_at=gte.{since}&order=created_at.desc&limit=500", headers=h)
+        with urllib.request.urlopen(req, timeout=15) as r: rows = json.load(r)
+        if rows:
+            body = json.dumps({'p_type': 'post', 'p_ids': [str(x['id']) for x in rows]}).encode()
+            req = urllib.request.Request(f"{url}/rest/v1/rpc/vote_totals", data=body, headers=h, method='POST')
+            with urllib.request.urlopen(req, timeout=15) as r: tot = {str(t['target_id']): t for t in json.load(r)}
+            for x in rows: t = tot.get(str(x['id']), {}); x['likes'] = int(t.get('likes') or 0); x['nos'] = int(t.get('nos') or 0)
+        return rows
+    except Exception as ex:
+        print('posts not loaded:', type(ex).__name__)
+        return []
+POSTS = load_posts()
+def post_kind(u):
+    if re.match(r'^https://(www\.)?(youtube\.com/(watch\?v=|shorts/)|youtu\.be/)[\w-]{6,20}', u): return 'YouTube'
+    if re.match(r'^https://(www\.)?instagram\.com/(p|reel)/[\w-]{5,40}', u): return 'Instagram'
+    if re.match(r'^https://(www\.)?tiktok\.com/@[\w.-]+/video/\d{8,25}', u): return 'TikTok'
+    return None
+
 for slug_, row in load_profiles().items():
     x = extra.setdefault(slug_, {})
     if row.get('bio'): x['bio'] = row['bio']; x['self_edited'] = True
@@ -189,12 +216,25 @@ for s, c in sorted(clubs.items()):
     jsonld = {'@context': 'https://schema.org', '@type': 'SportsOrganization' if SITE == 'run' else 'Organization', 'name': name,
               'url': f'{BASE}/clubs/{s}/', 'description': bio, 'sameAs': [links[k] for k, _ in LINK_LABELS if k in links], **({'logo': x['logo']} if x.get('logo') else {}),
               'areaServed': 'London', 'event': ld_events[:12]}
+    ev_ids = {ev['id'] for ev in c['events']}
+    cposts = [p for p in POSTS if p.get('event_id') in ev_ids and post_kind(p.get('url') or '')]
+    cposts.sort(key=lambda p: (-(1000 if p.get('featured') else 0) - p.get('likes', 0) + p.get('nos', 0), p.get('created_at') or ''), reverse=False)
+    def post_li(p):
+        k = post_kind(p['url']); n = p.get('likes', 0)
+        return (f'<li>{"<b>Featured</b> · " if p.get("featured") else ""}<b>{e(k)}</b>{" · " + e(p["caption"]) if p.get("caption") else ""}'
+                f' <span class="small">· {n} {"like" if n == 1 else "likes"}</span><br>'
+                f'<a href="/#ev-{e(p["event_id"])}">Watch and vote on Forefoot</a> · '
+                f'<a href="{e(p["url"])}" rel="nofollow ugc noopener noreferrer">Open on {e(k)}</a></li>')
+    posts_html = (f'<ul class="clubposts">{"".join(post_li(p) for p in cposts[:6])}</ul>' if cposts else
+                  f'<p>No posts yet. Been to a session? Share your Instagram, TikTok or YouTube post from the <a href="/#ev-{e(sessions[0]["id"])}">session card</a> and others can vote on it.</p>')
     body = header(name, bio, x.get('logo')) + f'''
 <main class="wrap clubmain">
   {f'<nav class="linkbtns" aria-label="{e(name)} links">{btns}</nav>' if btns else ''}
   <section><h2>Next dates</h2><ul class="clubdates">{up_html}</ul>
     <p class="small">Dates are worked out from the regular schedule and updated every night. Holidays and changes aren't always posted: check with the organiser.</p></section>
   <section><h2>Regular {e(NOUN)}</h2><ul class="clubsessions">{''.join(rows)}</ul></section>
+  <section><h2>From the community</h2>{posts_html}
+    <p class="small">Posts are shared by members and checked by the club or the Forefoot team before they show. Nothing from Instagram, TikTok or YouTube loads on this page.</p></section>
   <section class="claimbox"><h2>Is this your club?</h2>
     <p>Claim it for free to correct the details, write your own bio, add your links (Instagram, Strava, WhatsApp, tickets and more) and post photos or videos. Claiming checks that you really run it. Once claimed, edit this page any time from Your account.</p>
     <p><a class="linkbtn" href="/#ev-{e(sessions[0]['id'])}">Claim or fix this listing</a></p></section>

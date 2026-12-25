@@ -74,7 +74,7 @@ window.I18N = {
     sUser3: 'Vote on the best posts and videos. Votes decide what we feature, and later prizes and where we put effort.',
     vLike: 'Like', vMeh: 'Meh', vNo: 'No', vAria: 'Your vote', aSignInToVote: 'Sign in to vote. We email you a link, no password needed.',
     aSignInToPost: 'Sign in to share a post or video. We email you a link, no password needed.',
-    pShare: 'Share a post or video', pShareH: 'Share a post or video: {x}', pFromMembers: 'Shared by members', pFeatured: 'Featured', pReport: 'Report',
+    pShare: 'Share a post or video', pShareH: 'Share a post or video: {x}', pFromMembers: 'Shared by members', wallH: 'Featured from the community', wallHint: 'The most liked and featured posts from the last 60 days. Vote on them here, and share your own from any session card.', pFeatured: 'Featured', pReport: 'Report',
     pReportMsg: 'Report about shared post {x}: ', pIntro: 'Paste the link to a public Instagram, YouTube or TikTok post from this class, social or run. The organiser or we check it before it shows. Only your link and caption are shown, never your name or email.',
     pUrl: 'Link to the post', pUrlHint: 'Instagram post or reel, YouTube video or short, or TikTok video.', pCaption: 'Caption (optional)',
     pRights: 'It is my post, or I have the poster\'s permission. Anyone clearly recognisable has agreed to it being shared, and it shows no children.',
