@@ -183,8 +183,12 @@ dialog#guide a{color:#1f6f78}
 .calcell.out{opacity:.45}
 .calcell.now{outline:2px solid var(--acc2)}
 .calnum{align-self:flex-start;font:inherit;font-size:13px;font-weight:700;background:none;border:0;color:var(--ink);padding:2px 4px;cursor:pointer;border-radius:6px}
-.calchip{font:inherit;font-size:12px;line-height:1.25;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:3px 5px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.calchip{font:inherit;font-size:12px;line-height:1.25;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:3px 5px;cursor:pointer;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;word-break:break-word}
+.calchip b{display:block}
+.mobonly{display:none}
+@media (max-width:860px){.tabs{display:none!important}.mobonly{display:inline-block}}
 .calchip b{font-weight:700}
+.calgrid.month .calchip b{font-size:11px}
 .calchip.off{text-decoration:line-through;opacity:.6}
 .calmore{font:inherit;font-size:12px;background:none;border:0;color:var(--acc2);text-align:left;cursor:pointer;padding:2px 4px}
 @media (max-width:620px){.calgrid.month .calchip{font-size:10px;padding:2px 3px}.calcell{min-height:70px}.calgrid.week{grid-template-columns:minmax(0,1fr)}.calgrid.week .calhead{display:none}.calgrid.week .calcell{min-height:0}}
@@ -192,3 +196,7 @@ dialog#guide a{color:#1f6f78}
 .pickh{margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
 .pickt{margin:2px 0;font-size:18px;font-weight:700}
 .pickt a{color:var(--ink)}
+.calcount{align-self:center;margin-top:4px;min-width:28px;min-height:28px;border-radius:999px;border:0;background:var(--acc);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+@media (prefers-color-scheme:dark){.calcount{color:#1d1720}}
+.calgrid.month .calcell{min-height:64px}
+@media (min-width:621px){.calgrid.month .calcell{min-height:92px}}

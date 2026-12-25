@@ -451,16 +451,21 @@ function renderCal(rows) {
     html += `<div class="calgrid ${CAL.mode}">${heads}` + days.map(d => {
       const k = ymd(d), list = byDay[k] || [], out = CAL.mode === 'month' && d.getMonth() !== CAL.anchor.getMonth();
       const more = list.length > cap ? `<button type="button" class="calmore" data-calday="${k}">${esc(tr('calMore', {n: list.length - cap}))}</button>` : '';
-      return `<div class="calcell${out ? ' out' : ''}${k === t0 ? ' now' : ''}"><button type="button" class="calnum" data-calday="${k}" aria-label="${esc(fmtDay(d))}">${CAL.mode === 'week' ? esc(d.toLocaleDateString(LOCALE, {weekday: 'short', day: 'numeric'})) : d.getDate()}</button>${list.slice(0, cap).map(calChip).join('')}${more}</div>`;
+      const small = CAL.mode === 'month' && matchMedia('(max-width:620px)').matches;
+      const inner = small ? (list.length ? `<button type="button" class="calcount" data-calday="${k}" aria-label="${esc(tr('calCount', {n: list.length}))}">${list.length}</button>` : '') : list.slice(0, cap).map(calChip).join('') + more;
+      return `<div class="calcell${out ? ' out' : ''}${k === t0 ? ' now' : ''}"><button type="button" class="calnum" data-calday="${k}" aria-label="${esc(fmtDay(d))}">${CAL.mode === 'week' ? esc(d.toLocaleDateString(LOCALE, {weekday: 'short', day: 'numeric'})) : d.getDate()}</button>${inner}</div>`;
     }).join('') + '</div>';
     if (!rows.length) html += `<p class="count">${esc(tr('calNone'))}</p>`;
   }
   $('cal').innerHTML = html;
 }
 function setView(v) {
-  VIEW = v === 'cal' ? 'cal' : 'list';
-  $('viewList').setAttribute('aria-pressed', VIEW === 'list'); $('viewCal').setAttribute('aria-pressed', VIEW === 'cal');
-  render();
+  const mapOnly = v === 'map';
+  if (!mapOnly) VIEW = v === 'cal' ? 'cal' : 'list';
+  const mapShown = mapOnly && matchMedia('(max-width:860px)').matches;
+  $('viewList').setAttribute('aria-pressed', !mapShown && VIEW === 'list'); $('viewCal').setAttribute('aria-pressed', !mapShown && VIEW === 'cal');
+  if ($('viewMap')) $('viewMap').setAttribute('aria-pressed', mapShown);
+  if (matchMedia('(max-width:860px)').matches) setTab(mapOnly ? 'map' : 'list'); else render();
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-calmode],[data-calstep],[data-calday]');
@@ -647,6 +652,7 @@ if ($('near')) {
   $('near').addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); goNear(); } });
   $('viewList').addEventListener('click', () => setView('list'));
   $('viewCal').addEventListener('click', () => setView('cal'));
+  if ($('viewMap')) $('viewMap').addEventListener('click', () => setView('map'));
   let qTimer = null;
   $('q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(render, 200); });
   $('nearGo').addEventListener('click', goNear);

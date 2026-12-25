@@ -42,7 +42,7 @@ window.I18N = {
     rAccepted: 'Thank you. You are now {r} for {s}. A copy of this record has been emailed to you.', rPending: 'A team role is waiting for you',
     tTeam: 'Team', tTeamN: 'Team ({n} waiting)',
     calView: 'Calendar view', calDay: 'Day', calWeek: 'Week', calMonth: 'Month', calPrev: 'Earlier', calNext: 'Later', calToday: 'Today',
-    calNone: 'Nothing on in this period with your current filters.', calMore: '+{n} more',
+    calNone: 'Nothing on in this period with your current filters.', calMore: '+{n} more', calCount: '{n} events, show the day',
     pickH: 'Pick of the week', pickTeam: 'Chosen by the Forefoot team', pickVotes: 'Most liked by members this week ({n} likes)', pickPostOn: 'A member post from {x}',
     vH: 'Help run Forefoot', vIntro: 'Forefoot is run by volunteers from the community. Offer a little time and we will be in touch. Nothing is active until you are invited and accept the role responsibilities.',
     vRole: 'How would you like to help?', vMod: 'Moderator: check member posts and requests', vEd: 'Editor: keep listing details accurate',
