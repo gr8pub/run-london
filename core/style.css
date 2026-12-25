@@ -245,3 +245,5 @@ dialog#guide a{color:#1f6f78}
 .clubdir{list-style:none;padding:0;display:grid;gap:8px}
 .clubdir li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .clubdir a{color:var(--ink)}
+.madewith{margin-top:26px;text-align:center;font-size:14px}
+.madewith a{color:var(--mut)}

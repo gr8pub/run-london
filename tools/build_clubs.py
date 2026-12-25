@@ -21,6 +21,26 @@ events = json.load(open(os.path.join(ROOT, 'events.json'), encoding='utf-8'))
 extra = {}
 if os.path.exists(os.path.join(ROOT, 'clubs.json')):
     extra = json.load(open(os.path.join(ROOT, 'clubs.json'), encoding='utf-8'))
+
+# Clubs' own edits (bio and links saved from "Your account"), read from the public club_profiles table.
+# They win over clubs.json. If the database can't be reached, the build carries on without them.
+def load_profiles():
+    import urllib.request
+    try:
+        url = re.search(r"supabaseUrl:\s*'([^']+)'", cfg).group(1)
+        key = re.search(r"supabaseKey:\s*'([^']+)'", cfg).group(1)
+        req = urllib.request.Request(f"{url}/rest/v1/club_profiles?select=slug,bio,links&site=eq.{SITE}",
+                                     headers={'apikey': key, 'Authorization': f'Bearer {key}'})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return {row['slug']: row for row in json.load(r)}
+    except Exception as ex:
+        print('club profiles not loaded:', type(ex).__name__)
+        return {}
+for slug_, row in load_profiles().items():
+    x = extra.setdefault(slug_, {})
+    if row.get('bio'): x['bio'] = row['bio']; x['self_edited'] = True
+    links = {k: v for k, v in (row.get('links') or {}).items() if isinstance(v, str) and v.startswith('https://')}
+    if links: x['links'] = {**x.get('links', {}), **links}; x['self_edited'] = True
 DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 KIND = 'run club' if SITE == 'run' else 'dance organiser'
 NOUN = 'runs' if SITE == 'run' else 'classes and socials'
@@ -69,7 +89,7 @@ def iso(d, hm):
     return dt.datetime(d.year, d.month, d.day, h % 24, m, tzinfo=LON).isoformat()
 
 LINK_LABELS = [('website', 'Website'), ('instagram', 'Instagram'), ('strava', 'Strava'), ('meetup', 'Meetup'),
-               ('eventbrite', 'Eventbrite'), ('facebook', 'Facebook'), ('tiktok', 'TikTok'), ('whatsapp', 'WhatsApp group'), ('tickets', 'Tickets')]
+               ('eventbrite', 'Eventbrite'), ('facebook', 'Facebook'), ('tiktok', 'TikTok'), ('whatsapp', 'WhatsApp group'), ('youtube', 'YouTube'), ('tickets', 'Tickets')]
 def guess_kind(url):
     u = url.lower()
     for k in ['instagram', 'strava', 'meetup', 'eventbrite', 'facebook', 'tiktok']:
@@ -170,9 +190,10 @@ for s, c in sorted(clubs.items()):
     <p class="small">Dates are worked out from the regular schedule and updated every night. Holidays and changes aren't always posted: check with the organiser.</p></section>
   <section><h2>Regular {e(NOUN)}</h2><ul class="clubsessions">{''.join(rows)}</ul></section>
   <section class="claimbox"><h2>Is this your club?</h2>
-    <p>Claim it for free to correct the details, add your own links and bio, and post photos or videos. Claiming checks that you really run it.</p>
+    <p>Claim it for free to correct the details, write your own bio, add your links (Instagram, Strava, WhatsApp, tickets and more) and post photos or videos. Claiming checks that you really run it. Once claimed, edit this page any time from Your account.</p>
     <p><a class="linkbtn" href="/#ev-{e(sessions[0]['id'])}">Claim or fix this listing</a></p></section>
-  <p class="small">Information from {e(name)}'s own public pages where we could find them; each session above says where its details came from. Page updated {today.strftime('%-d %B %Y')}.</p>
+  <p class="small">{'Bio and links written by the club. ' if x.get('self_edited') else ''}Session details come from {e(name)}'s own public pages where we could find them; each session says where. Page updated {today.strftime('%-d %B %Y')}.</p>
+  <p class="madewith"><a href="/?guide=org">Free club page by Forefoot · get yours</a></p>
 </main>
 {FOOT}'''
     os.makedirs(os.path.join(ROOT, 'clubs', s), exist_ok=True)
