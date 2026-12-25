@@ -271,3 +271,6 @@ dialog#guide a{color:#1f6f78}
 .linkbtn.safety{color:#a3301a}
 .clubqr{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
 .clubqr img{width:140px;height:140px;background:#fff;padding:6px;border-radius:8px}
+/* Trust notes (v0.29) */
+.trustnote{font-size:13px;color:#1d1720;background:#f1eef8;border-left:4px solid #6b5ba8;padding:8px 10px;border-radius:6px;margin:6px 0}
+.claimflag{background:#fff4e5;color:#1d1720;border-left:4px solid #c63c20;padding:8px 10px;border-radius:6px;margin:6px 0;font-size:14px}

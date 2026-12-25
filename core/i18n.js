@@ -9,6 +9,8 @@ window.I18N = {
     organiserPage: "Organiser's page", save: 'Save', saved: 'Saved',
     addCal: 'Add to calendar', thisDate: 'This date:', everyWeek: 'Every week:', icsLabel: 'Apple and others (.ics)',
     runBy: 'Run by {x}', verified: 'Verified organiser', unclaimed: "Unclaimed listing, from the organiser's public material.",
+    tnVenue: '{v} hosts sessions by different organisers. This one is run by {o}, not necessarily by the venue.', tnUnknownHost: 'an organiser we have not confirmed',
+    tnPay: 'We have not confirmed who runs this. Book only through the organiser\'s own page or a known ticket site, and never pay a person by bank transfer.',
     near: 'Near', nearPh: 'Postcode, area or town', nearGoBtn: 'Search', nearMeBtn: 'Use my location', nearClearBtn: 'Clear',
     awayKm: '{x} km away', awayMi: '{x} miles away',
     nearNote: 'Showing listings near {x}.', nearHidden: '{n} listings without a mappable venue are hidden.', nearHiddenOne: '1 listing without a mappable venue is hidden.',

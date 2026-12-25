@@ -274,6 +274,7 @@ for s, c in sorted(clubs.items()):
   <section><h2>Regular {e(NOUN)}</h2><ul class="clubsessions">{''.join(rows)}</ul></section>
   <section><h2>From the community</h2>{posts_html}
     <p class="small">Posts are shared by members and checked by the club or the Forefoot team before they show. Nothing from Instagram, TikTok or YouTube loads on this page.</p></section>
+  <p class="small">Book only through the organiser's own page or a well-known ticket site, and never pay a person by bank transfer. A venue hosting a session does not mean the venue runs it. <a href="/about.html#who-runs">How we check who runs a listing</a>.</p>
   {qr_html}
   <section class="claimbox"><h2>Is this your club?</h2>
     <p>Claim it for free to correct the details, write your own bio, add your links (Instagram, Strava, WhatsApp, tickets and more) and post photos or videos. Claiming checks that you really run it. Once claimed, edit this page any time from Your account.</p>

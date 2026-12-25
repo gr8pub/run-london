@@ -34,13 +34,32 @@ async function load() {
   const sec = (h, n) => { const s = el('section', 'apane'); s.append(el('h2', '', `${h} (${n})`)); box.append(s); return s; };
   if (LEVEL >= 3) teamSection(box);
   const s1 = LEVEL >= 3 ? sec('Claims waiting', (claims.data || []).length) : el('div');
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, '').toLowerCase(); } catch (e) { return ''; } };
+  const SOCIAL = /^(instagram\.com|facebook\.com|tiktok\.com|meetup\.com|eventbrite\.co\.uk|eventbrite\.com|strava\.com|linktr\.ee|x\.com|youtube\.com)$/;
+  const handle = u => { try { const x = new URL(u); return SOCIAL.test(host(u)) ? host(u) + '/' + (x.pathname.split('/').filter(Boolean)[0] || '').toLowerCase() : host(u); } catch (e) { return ''; } };
+  const claimFlags = c => {
+    const d = (c.events && c.events.data) || {}, f = [];
+    const known = [d.link, d.strava, ...((d.source || '').match(/https:\/\/[^\s,;)]+/g) || [])].filter(Boolean).map(handle);
+    const proof = handle(c.proof_url || '');
+    if (!known.length) f.push('The listing has no official link on record, so there is nothing independent to check this proof against. Find the organiser\'s real account yourself before approving.');
+    else if (proof && !known.includes(proof)) f.push(`The proof link (${proof}) is not one of the listing's recorded channels (${[...new Set(known)].join(', ')}). Scammers often use a look-alike account. Ask for the code on a recorded channel.`);
+    const rivals = (claims.data || []).filter(x => x.event_id === c.event_id && x.id !== c.id).length;
+    if (rivals) f.push(`${rivals} other claim(s) are waiting for this same listing. Decide them together; never approve the first one by default.`);
+    const lo = (d.organiser || '').toLowerCase(), co = (c.organiser_name || '').toLowerCase();
+    if (lo && co && !lo.includes(co) && !co.includes(lo)) f.push(`They call the organiser "${c.organiser_name}", but the listing says "${d.organiser}". The same venue can host different organisers: check they run this session, not just the venue.`);
+    if (c.verify_method === 'other') f.push('They chose "other" as the way to confirm. Ask for a code on a recorded channel or an email from the domain on record.');
+    if (c.verify_method === 'email_from_domain' && !known.some(k => !SOCIAL.test(k.split('/')[0]))) f.push('They chose email from their domain, but the listing has no website domain on record to match.');
+    return f;
+  };
   (claims.data || []).forEach(c => {
+    const flags = claimFlags(c);
     const colour = el('select'); ['c1','c2','c3','c4','c5','c6','c7','c8'].forEach((v, i) => colour.append(new Option('Colour ' + (i + 1), v)));
     const note = el('input'); note.placeholder = 'Note (optional, kept in the log)'; note.maxLength = 300;
     s1.append(card([el('h3', '', `${title(c)} [${c.events ? c.events.site : ''}]`), kv('Code', c.code), kv('Full name', c.full_name), kv('Organiser', c.organiser_name),
       kv('Role', c.role), kv('Link to event', c.relation), link(c.proof_url), kv('How to confirm', c.verify_method), kv('Social', c.social_url), kv('Phone', c.contact_phone),
       kv('Message', c.message), kv('Sent', when(c.created_at)), kv('Notice seen', c.consent_version),
-      el('p', 'small', 'Check: open the proof link and the listing\'s own source. For a code, look for ' + c.code + ' on the official account. Never rely on the email address they wrote from.'),
+      ...flags.map(t => el('p', 'claimflag', 'Warning: ' + t)),
+      el('p', 'small', 'Standard: approve only when ' + c.code + ' appears on a channel the listing already names (its website, Instagram or event page as recorded before this claim), or an email arrives from the domain on record. A channel the claimant supplies is not proof. Being the venue is not proof of running the session. Never rely on the email address they wrote from. If unsure, reject with a note and ask them to try again.'),
       colour, note, btn('Approve and hand over', () => act(SB.rpc('approve_claim', {p_claim: c.id, p_colour: colour.value, p_note: note.value || null}), 'Claim approved.'), 'ok'),
       btn('Reject', () => act(SB.rpc('reject_claim', {p_claim: c.id, p_note: note.value || null}), 'Claim rejected.'), 'no')]));
   });

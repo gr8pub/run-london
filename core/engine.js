@@ -1,4 +1,4 @@
-/* CORE v0.27 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.29 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 /* Refuse to run inside another site's frame (clickjacking). GitHub Pages cannot send a frame-ancestors header, so this guard does the job. */
 if (window.top !== window.self) { try { window.top.location.replace(window.location.href); } catch (e) { /* sandboxed */ } document.documentElement.textContent = ''; throw new Error('Forefoot will not run inside another site'); }
@@ -118,6 +118,19 @@ function discountLine(x) {
   return `<p class="disc">${esc(x.text)}${ends ? ` (${tr('until', {x: ''})}${esc(ends.toLocaleDateString(LOCALE,{day:'numeric',month:'short'}))})` : ''}</p>`;
 }
 
+/* Venue is not host (v0.28): when one venue has sessions from different organisers, say so, so a venue's name is never taken as proof of who runs a session. */
+const placeKey = x => { const pc = (x.postcode || '').replace(/\s+/g, '').toUpperCase(); return /^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(pc) ? 'pc:' + pc : ((x.venue || '').trim().toLowerCase() ? 'v:' + x.venue.trim().toLowerCase() : ''); };
+function sharedVenue(e) {   /* same full postcode (or, without one, same venue name) but a different organiser */
+  const k = placeKey(e); if (!k) return false;
+  const org = (e.organiser || '').trim().toLowerCase();
+  return EVENTS.some(x => x.id !== e.id && placeKey(x) === k && (x.organiser || '').trim().toLowerCase() !== org);
+}
+function trustNotes(e) {
+  const out = [];
+  if (sharedVenue(e)) out.push(tr('tnVenue', {v: e.venue, o: e.organiser || tr('tnUnknownHost')}));
+  if (!(e.owner && e.owner.verified) && (e.link || e.price)) out.push(tr('tnPay'));
+  return out.length ? `<p class="trustnote">${out.map(esc).join(' ')}</p>` : '';
+}
 function ownerLine(e) {
   const o = e.owner;
   if (o && o.verified && o.name) {
@@ -239,7 +252,7 @@ function card(r) {
     <h3>${esc(e.title)}</h3>
     ${changeLine}
     ${dist}
-    ${ownerLine(e)}
+    ${ownerLine(e)}${trustNotes(e)}
     <p class="meta">${e.organiser ? `<a class="orglink" href="clubs/${esc(clubSlug(e.organiser))}/">${esc(e.organiser)}</a>` : ''} · ${time} · ${rec}</p>
     ${collab}
     ${e.host ? `<p class="meta">${esc(tr('hostedBy', {x: e.host}))}</p>` : ''}
@@ -443,7 +456,7 @@ function festive() {
 }
 const FEST_SVG = '<svg class="fest-svg" viewBox="0 0 360 230" role="img" aria-label="Fireworks over a cheering crowd raising glasses"><rect width="360" height="230" rx="20" fill="#1d1638"/><g fill="#fff" opacity=".8"><circle cx="30" cy="24" r="1.2"/><circle cx="140" cy="18" r="1"/><circle cx="210" cy="30" r="1.3"/><circle cx="320" cy="22" r="1"/><circle cx="300" cy="90" r="1.1"/><circle cx="20" cy="100" r="1"/><circle cx="120" cy="120" r="1"/><circle cx="345" cy="130" r="1.2"/><circle cx="60" cy="60" r="0.9"/><circle cx="230" cy="120" r="0.9"/></g><g class="fw b1" stroke="#ffd54a" fill="#ffd54a" stroke-width="2.2" stroke-linecap="round"><line x1="88.0" y1="62.0" x2="110.0" y2="62.0"/><circle cx="114.0" cy="62.0" r="1.6"/><line x1="86.9" y1="66.0" x2="106.0" y2="77.0"/><circle cx="109.4" cy="79.0" r="1.6"/><line x1="84.0" y1="68.9" x2="95.0" y2="88.0"/><circle cx="97.0" cy="91.4" r="1.6"/><line x1="80.0" y1="70.0" x2="80.0" y2="92.0"/><circle cx="80.0" cy="96.0" r="1.6"/><line x1="76.0" y1="68.9" x2="65.0" y2="88.0"/><circle cx="63.0" cy="91.4" r="1.6"/><line x1="73.1" y1="66.0" x2="54.0" y2="77.0"/><circle cx="50.6" cy="79.0" r="1.6"/><line x1="72.0" y1="62.0" x2="50.0" y2="62.0"/><circle cx="46.0" cy="62.0" r="1.6"/><line x1="73.1" y1="58.0" x2="54.0" y2="47.0"/><circle cx="50.6" cy="45.0" r="1.6"/><line x1="76.0" y1="55.1" x2="65.0" y2="36.0"/><circle cx="63.0" cy="32.6" r="1.6"/><line x1="80.0" y1="54.0" x2="80.0" y2="32.0"/><circle cx="80.0" cy="28.0" r="1.6"/><line x1="84.0" y1="55.1" x2="95.0" y2="36.0"/><circle cx="97.0" cy="32.6" r="1.6"/><line x1="86.9" y1="58.0" x2="106.0" y2="47.0"/><circle cx="109.4" cy="45.0" r="1.6"/></g><g class="fw b2" stroke="#ff8aa8" fill="#ff8aa8" stroke-width="2.2" stroke-linecap="round"><line x1="275.0" y1="54.0" x2="296.0" y2="54.0"/><circle cx="300.0" cy="54.0" r="1.6"/><line x1="274.1" y1="57.5" x2="292.2" y2="68.0"/><circle cx="295.7" cy="70.0" r="1.6"/><line x1="271.5" y1="60.1" x2="282.0" y2="78.2"/><circle cx="284.0" cy="81.7" r="1.6"/><line x1="268.0" y1="61.0" x2="268.0" y2="82.0"/><circle cx="268.0" cy="86.0" r="1.6"/><line x1="264.5" y1="60.1" x2="254.0" y2="78.2"/><circle cx="252.0" cy="81.7" r="1.6"/><line x1="261.9" y1="57.5" x2="243.8" y2="68.0"/><circle cx="240.3" cy="70.0" r="1.6"/><line x1="261.0" y1="54.0" x2="240.0" y2="54.0"/><circle cx="236.0" cy="54.0" r="1.6"/><line x1="261.9" y1="50.5" x2="243.8" y2="40.0"/><circle cx="240.3" cy="38.0" r="1.6"/><line x1="264.5" y1="47.9" x2="254.0" y2="29.8"/><circle cx="252.0" cy="26.3" r="1.6"/><line x1="268.0" y1="47.0" x2="268.0" y2="26.0"/><circle cx="268.0" cy="22.0" r="1.6"/><line x1="271.5" y1="47.9" x2="282.0" y2="29.8"/><circle cx="284.0" cy="26.3" r="1.6"/><line x1="274.1" y1="50.5" x2="292.2" y2="40.0"/><circle cx="295.7" cy="38.0" r="1.6"/></g><g class="fw b3" stroke="#7ee08a" fill="#7ee08a" stroke-width="2.2" stroke-linecap="round"><line x1="183.0" y1="40.0" x2="196.0" y2="40.0"/><circle cx="200.0" cy="40.0" r="1.6"/><line x1="182.0" y1="42.9" x2="192.6" y2="50.6"/><circle cx="195.8" cy="52.9" r="1.6"/><line x1="179.5" y1="44.8" x2="183.6" y2="57.1"/><circle cx="184.8" cy="60.9" r="1.6"/><line x1="176.5" y1="44.8" x2="172.4" y2="57.1"/><circle cx="171.2" cy="60.9" r="1.6"/><line x1="174.0" y1="42.9" x2="163.4" y2="50.6"/><circle cx="160.2" cy="52.9" r="1.6"/><line x1="173.0" y1="40.0" x2="160.0" y2="40.0"/><circle cx="156.0" cy="40.0" r="1.6"/><line x1="174.0" y1="37.1" x2="163.4" y2="29.4"/><circle cx="160.2" cy="27.1" r="1.6"/><line x1="176.5" y1="35.2" x2="172.4" y2="22.9"/><circle cx="171.2" cy="19.1" r="1.6"/><line x1="179.5" y1="35.2" x2="183.6" y2="22.9"/><circle cx="184.8" cy="19.1" r="1.6"/><line x1="182.0" y1="37.1" x2="192.6" y2="29.4"/><circle cx="195.8" cy="27.1" r="1.6"/></g><g class="fw b4" stroke="#8ac7ff" fill="#8ac7ff" stroke-width="2.2" stroke-linecap="round"><line x1="334.0" y1="120.0" x2="344.0" y2="120.0"/><circle cx="348.0" cy="120.0" r="1.6"/><line x1="332.8" y1="122.8" x2="339.9" y2="129.9"/><circle cx="342.7" cy="132.7" r="1.6"/><line x1="330.0" y1="124.0" x2="330.0" y2="134.0"/><circle cx="330.0" cy="138.0" r="1.6"/><line x1="327.2" y1="122.8" x2="320.1" y2="129.9"/><circle cx="317.3" cy="132.7" r="1.6"/><line x1="326.0" y1="120.0" x2="316.0" y2="120.0"/><circle cx="312.0" cy="120.0" r="1.6"/><line x1="327.2" y1="117.2" x2="320.1" y2="110.1"/><circle cx="317.3" cy="107.3" r="1.6"/><line x1="330.0" y1="116.0" x2="330.0" y2="106.0"/><circle cx="330.0" cy="102.0" r="1.6"/><line x1="332.8" y1="117.2" x2="339.9" y2="110.1"/><circle cx="342.7" cy="107.3" r="1.6"/></g><rect class="cf" x="70" y="110" width="4" height="7" rx="1" fill="#ff8aa8" transform="rotate(20 70 110)"/><rect class="cf" x="110" y="90" width="4" height="7" rx="1" fill="#7ee08a" transform="rotate(-30 110 90)"/><rect class="cf" x="255" y="105" width="4" height="7" rx="1" fill="#ffd54a" transform="rotate(40 255 105)"/><rect class="cf" x="300" y="80" width="4" height="7" rx="1" fill="#8ac7ff" transform="rotate(-15 300 80)"/><rect class="cf" x="150" y="70" width="4" height="7" rx="1" fill="#ffd54a" transform="rotate(60 150 70)"/><rect class="cf" x="215" y="75" width="4" height="7" rx="1" fill="#ff8aa8" transform="rotate(-50 215 75)"/><g class="crowd" fill="#3b2f6e" stroke="#3b2f6e"><circle cx="8" cy="178" r="9"/><rect x="-6" y="186" width="28" height="40" rx="12"/><circle cx="34" cy="182" r="9"/><rect x="20" y="190" width="28" height="40" rx="12"/><path d="M24 194 L16 166" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="60" cy="184" r="9"/><rect x="46" y="192" width="28" height="40" rx="12"/><path d="M70 196 L79 170" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="86" cy="186" r="9"/><rect x="72" y="194" width="28" height="40" rx="12"/><circle cx="112" cy="186" r="9"/><rect x="98" y="194" width="28" height="40" rx="12"/><path d="M102 198 L94 170" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="138" cy="180" r="9"/><rect x="124" y="188" width="28" height="40" rx="12"/><circle cx="164" cy="186" r="9"/><rect x="150" y="194" width="28" height="40" rx="12"/><path d="M174 198 L183 172" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="190" cy="178" r="9"/><rect x="176" y="186" width="28" height="40" rx="12"/><path d="M180 190 L172 162" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="216" cy="180" r="9"/><rect x="202" y="188" width="28" height="40" rx="12"/><circle cx="242" cy="186" r="9"/><rect x="228" y="194" width="28" height="40" rx="12"/><circle cx="268" cy="180" r="9"/><rect x="254" y="188" width="28" height="40" rx="12"/><path d="M258 192 L250 164" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M278 192 L287 166" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="294" cy="182" r="9"/><rect x="280" y="190" width="28" height="40" rx="12"/><circle cx="320" cy="186" r="9"/><rect x="306" y="194" width="28" height="40" rx="12"/><circle cx="346" cy="186" r="9"/><rect x="332" y="194" width="28" height="40" rx="12"/><path d="M336 198 L328 170" stroke-width="6" stroke-linecap="round" fill="none"/></g><g transform="translate(172 138) rotate(-14)"><path d="M-9 -26 L9 -26 L6 -4 Q0 2 -6 -4 Z" fill="#ffe9a8" stroke="#f6c64f" stroke-width="1.5"/><path d="M-7 -20 L7 -20 L5 -6 Q0 -2 -5 -6 Z" fill="#f6c64f"/><line x1="0" y1="0" x2="0" y2="16" stroke="#ffe9a8" stroke-width="2.5"/><line x1="-7" y1="17" x2="7" y2="17" stroke="#ffe9a8" stroke-width="2.5" stroke-linecap="round"/></g><g transform="translate(188 138) rotate(14)"><path d="M-9 -26 L9 -26 L6 -4 Q0 2 -6 -4 Z" fill="#ffe9a8" stroke="#f6c64f" stroke-width="1.5"/><path d="M-7 -20 L7 -20 L5 -6 Q0 -2 -5 -6 Z" fill="#f6c64f"/><line x1="0" y1="0" x2="0" y2="16" stroke="#ffe9a8" stroke-width="2.5"/><line x1="-7" y1="17" x2="7" y2="17" stroke="#ffe9a8" stroke-width="2.5" stroke-linecap="round"/></g><g class="clink" stroke="#fff6cf" stroke-width="2" stroke-linecap="round"><line x1="180" y1="98" x2="180" y2="88"/><line x1="170" y1="102" x2="163" y2="95"/><line x1="190" y1="102" x2="197" y2="95"/></g></svg>';
 /* Calendar view: month, week or day. It follows the same filters as the list; the "When" menu is for the list only. */
-let VIEW = 'list', READY = false;
+let VIEW = 'list', READY = false, DEEP = false;   /* DEEP: opened at one listing (#ev-...); that temporary view and its filters are not saved as the visitor's choice */
 const CAL = {mode: 'month', anchor: today()};
 const mondayOf = d => { const m = new Date(d.getFullYear(), d.getMonth(), d.getDate()); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); return m; };
 function calRange() {
@@ -498,6 +511,7 @@ function renderCal(rows) {
   $('cal').innerHTML = html;
 }
 function setView(v) {
+  DEEP = false;
   const mapOnly = v === 'map';
   if (!mapOnly) VIEW = v === 'cal' ? 'cal' : 'list';
   const mapShown = mapOnly && matchMedia('(max-width:860px)').matches;
@@ -505,6 +519,8 @@ function setView(v) {
   if ($('viewMap')) $('viewMap').setAttribute('aria-pressed', mapShown);
   if (matchMedia('(max-width:860px)').matches) setTab(mapOnly ? 'map' : 'list'); else render();
 }
+document.addEventListener('change', e => { if (e.target.closest && e.target.closest('#when,#city,#savedOnly,#q')) DEEP = false; }, true);
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-style]')) DEEP = false; }, true);
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-calmode],[data-calstep],[data-calday]');
   if (!t || !$('cal') || !$('cal').contains(t)) return;
@@ -569,7 +585,7 @@ async function render() {
   renderPick(); renderWall();
   $('nearNote').textContent = near ? tr('nearNote', {x: near.label}) + (hidden ? ' ' + (hidden === 1 ? tr('nearHiddenOne') : tr('nearHidden', {n: hidden})) : '') : '';
   if (!$('mapPane').classList.contains('hide') || matchMedia('(min-width:861px)').matches) renderMap(rows).then(() => map && map.invalidateSize());
-  if (READY) store.set(SITE.key + '-ui', {when: $('when').value, city: $('city').value, picked: [...picked], view: VIEW, calMode: CAL.mode});   /* never save before start() has read the saved choices */
+  if (READY && !DEEP) store.set(SITE.key + '-ui', {when: $('when').value, city: $('city').value, picked: [...picked], view: VIEW, vv: 2, calMode: CAL.mode});   /* never save before start() has read the saved choices */
 }
 
 /* Paste reader: simple rules, a draft only. */
@@ -621,6 +637,7 @@ function focusHash() {
   if (!ev) { $('count').textContent = tr('gone'); return; }
   picked.clear(); document.querySelectorAll('[data-style]').forEach(b => b.setAttribute('aria-pressed', 'false'));
   $('city').value = ''; $('savedOnly').checked = false; $('when').value = '365';
+  DEEP = true;
   $('listPane').classList.remove('hide'); if (VIEW !== 'list') { VIEW = 'list'; $('viewList').setAttribute('aria-pressed', 'true'); $('viewCal').setAttribute('aria-pressed', 'false'); }
   render();
   const el = document.getElementById('ev-' + m[1]);
@@ -655,7 +672,7 @@ async function start() {
   (ui.picked || []).filter(s => used.includes(s)).forEach(s => picked.add(s));
   document.querySelectorAll('[data-style]').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.style)));
   if (matchMedia('(max-width:860px)').matches) $('mapPane').classList.add('hide');
-  VIEW = (ui.view === 'list' || /^#ev-/.test(location.hash)) ? 'list' : 'cal';   /* month calendar is the default; a saved choice of List is kept */
+  VIEW = ((ui.view === 'list' && ui.vv === 2) || /^#ev-/.test(location.hash)) ? 'list' : 'cal';   /* month calendar is the default; only a List choice made by tapping List (vv 2, from v0.28) is kept, so visitors stuck in List by an old deep link start on the calendar again */
   festive(); READY = true;
   if (['day', 'week', 'month'].includes(ui.calMode)) CAL.mode = ui.calMode;
   $('viewList').setAttribute('aria-pressed', VIEW === 'list'); $('viewCal').setAttribute('aria-pressed', VIEW === 'cal');
