@@ -1,4 +1,4 @@
-/* CORE v0.16 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.17 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 const SITE = window.SITE || {};
 const STYLES = SITE.styles || {};
@@ -157,7 +157,7 @@ function mediaBlock(e) {
 }
 
 /* Claim and fix emails: ask for everything up front so one email is enough to check a claim. */
-const NOTICE = 'privacy-2026-12-25b';
+const NOTICE = 'privacy-2026-12-25c';
 function ffCode() {
   const a = new Uint8Array(3); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => a[i] = Math.random() * 256);
   return 'FF-' + [...a].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
@@ -641,7 +641,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 const SB = (window.supabase && SITE.supabaseUrl && SITE.supabaseKey)
   ? window.supabase.createClient(SITE.supabaseUrl, SITE.supabaseKey, {auth: {flowType: 'implicit', persistSession: true, detectSessionInUrl: true}})
   : null;
-let me = null, isAdmin = false, isStaff = false, dbIds = new Set(), owned = new Set(), ownerOf = new Set(), dbRows = {};
+let me = null, isAdmin = false, isStaff = false, invites = [], dbIds = new Set(), owned = new Set(), ownerOf = new Set(), dbRows = {};
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
 async function mergeDb() {
   if (!SB) return;
@@ -663,10 +663,11 @@ async function refreshMe() {
   if (!SB) return;
   try {
     const {data} = await SB.auth.getSession(); me = data && data.session ? data.session.user : null;
-    isAdmin = false; isStaff = false; owned = new Set(); ownerOf = new Set();
+    isAdmin = false; isStaff = false; invites = []; owned = new Set(); ownerOf = new Set();
     if (me) {
       const a = await SB.rpc('is_admin'); isAdmin = a.data === true;
-      const st = await SB.rpc('my_staff'); isStaff = Array.isArray(st.data) && st.data.length > 0;
+      const st = await SB.rpc('my_staff'); const rows = Array.isArray(st.data) ? st.data : [];
+      isStaff = rows.some(r => r.status === 'active'); invites = rows.filter(r => r.status === 'invited');
       const o = await SB.from('events').select('id').eq('owner_id', me.id); (o.data || []).forEach(r => { owned.add(r.id); ownerOf.add(r.id); });
       const m = await SB.from('event_members').select('event_id').eq('user_id', me.id); (m.data || []).forEach(r => owned.add(r.event_id));
     }
@@ -719,6 +720,7 @@ function accountDialog() {
   nodes.push(s1);
   const modBox = el('div'); nodes.push(modBox); ownerPostsBlock(modBox);
   const s2 = el('div', 'gstep'); const add = el('button', 'gbtn', tr('gAddEvent')); add.type = 'button'; add.addEventListener('click', addEventDialog); s2.append(add); nodes.push(s2);
+  if (invites.length) { const ib = el('button', 'gbtn', tr('rPending')); ib.type = 'button'; ib.addEventListener('click', roleInviteDialog); const si = el('div', 'gstep'); si.append(ib); nodes.push(si); }
   if (isAdmin || isStaff) { const a = el('a', 'gbtn', tr('aAdminPage')); a.href = 'admin.html'; const s3 = el('div', 'gstep'); s3.append(a); nodes.push(s3); }
   const out = el('button', '', tr('aSignOut')); out.type = 'button';
   out.addEventListener('click', async () => { await SB.auth.signOut(); await refreshMe(); $('guide').close(); render(); });
@@ -934,6 +936,30 @@ async function ownerPostsBlock(container) {
   });
   container.append(box);
 }
+/* Team role invitations (v0.17): a role only becomes active once the person reads and accepts the responsibilities. */
+const ROLE_TERMS = 'roles-2026-12-25';
+function roleInviteDialog() {
+  const inv = invites[0]; if (!inv) return;
+  const scope = inv.scope === 'all' ? tr('rAllSites') : inv.scope;
+  const f = el('form', 'fform');
+  const a = el('a', '', tr('rReadTerms')); a.href = 'roles.html'; a.target = '_blank';
+  const p1 = el('p'); p1.append(a);
+  const c1 = el('label', 'ff check'); const i1 = el('input'); i1.type = 'checkbox'; i1.required = true; c1.append(i1, el('span', '', tr('rAgree', {r: inv.role, v: ROLE_TERMS})));
+  const c2 = el('label', 'ff check'); const i2 = el('input'); i2.type = 'checkbox'; i2.required = true; c2.append(i2, el('span', '', tr('rAdult')));
+  const yes = el('button', 'gbtn', tr('rAccept')); yes.type = 'submit';
+  const no = el('button', '', tr('rDecline')); no.type = 'button';
+  f.append(p1, el('p', 'small', tr('rSummary_' + inv.role)), el('p', 'small', tr('rShared')), c1, c2, yes, no);
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault(); yes.disabled = true;
+    const r = await SB.rpc('accept_role', {p_scope: inv.scope, p_terms_version: ROLE_TERMS});
+    yes.disabled = false;
+    if (r.error) return formMsg(f, tr('aSaveFail'));
+    f.replaceChildren(el('p', 'fmsg ok', tr('rAccepted', {r: inv.role, s: scope}))); await refreshMe(); render();
+  });
+  no.addEventListener('click', async () => { if (!window.confirm(tr('rDeclineConfirm'))) return; const r = await SB.rpc('decline_role', {p_scope: inv.scope});
+    if (!r.error) { f.replaceChildren(el('p', 'fmsg ok', tr('rDeclined'))); await refreshMe(); } else formMsg(f, tr('aSaveFail')); });
+  showDialog([el('h2', '', tr('rInviteH', {r: inv.role, s: scope})), f]);
+}
 document.addEventListener('click', ev => {
   const b = ev.target.closest('button'); if (!b || !SB) return;
   if (b.dataset.vote) { const [t, id, v] = b.dataset.vote.split('|'); castVote(t, id, Number(v)); }
@@ -949,8 +975,8 @@ document.addEventListener('click', ev => {
 if (SB && $('accountBtn')) {
   $('accountBtn').hidden = false;
   $('accountBtn').addEventListener('click', accountDialog);
-  SB.auth.onAuthStateChange(() => { refreshMe().then(loadSocial).then(render); });
-  refreshMe().then(() => { if (EVENTS.length) render(); });
+  SB.auth.onAuthStateChange(() => { refreshMe().then(loadSocial).then(() => { render(); if (invites.length && !$('guide').open) roleInviteDialog(); }); });
+  refreshMe().then(() => { if (EVENTS.length) render(); if (invites.length) roleInviteDialog(); });
 }
 if (SB && $('guide')) {
   /* Organiser guide "Add my event" uses the form once signed in. */

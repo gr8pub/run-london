@@ -156,3 +156,6 @@ body.dance .gbtn{background:#d9482b!important}
 .mposts{margin:.4rem 0;padding:.4rem 0;border-top:1px dashed #ddd}
 .mpost.featured{outline:2px solid #f4a62a;border-radius:.5rem;padding:.3rem}
 #guideBody h4{margin:.5rem 0 .2rem;font-size:.95rem}
+/* Role acceptance polish (v0.17) */
+.fform > button:not(.gbtn){font:inherit;padding:.45rem .8rem;border-radius:.5rem;border:1px solid #888;background:#fff;color:#333;cursor:pointer;justify-self:start}
+.ff.check input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;width:1.1rem;height:1.1rem;flex:0 0 auto;border-radius:0;padding:0}

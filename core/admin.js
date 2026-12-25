@@ -82,24 +82,24 @@ async function load() {
 }
 async function teamSection(box) {
   const s = el('section', 'apane'); s.append(el('h2', '', 'Team and roles'));
-  s.append(el('p', 'small', 'Owner: everything, including giving any role. Admin: claims, ownership, the log, clean-up, and giving moderator or editor roles. Moderator: member posts, reports and requests. Editor: listing details and booking links. Each role can cover one site or all sites. People must sign in once before you can add them.'));
+  s.append(el('p', 'small', 'Owner: everything, including giving any role. Admin: claims, ownership, the log, clean-up, and giving moderator or editor roles. Moderator: member posts, reports and requests. Editor: listing details and booking links. Each role can cover one site or all sites. People must sign in once before you can add them. A role stays inactive until the person accepts the role responsibilities (roles.html); both of you get an email record.'));
   const list = el('ul', 'alog'); s.append(list);
   const r = await SB.rpc('list_staff');
-  (r.data || []).forEach(m => { const li = el('li', '', `${m.email} · ${m.role} · ${m.scope} `);
+  (r.data || []).forEach(m => { const li = el('li', '', `${m.email} · ${m.role} · ${m.scope} · ${m.status === 'active' ? 'accepted ' + (m.terms_version || '') + ' ' + when(m.accepted_at) : 'invited, not yet accepted'} `);
     li.append(btn('Remove', () => { if (window.prompt('Type REMOVE to take the ' + m.role + ' role from ' + m.email) === 'REMOVE') return act(SB.rpc('revoke_role', {p_email: m.email, p_scope: m.scope}), 'Role removed.'); }, 'no')); list.append(li); });
   const email = el('input'); email.type = 'email'; email.placeholder = 'Their sign-in email'; email.maxLength = 200;
   const role = el('select'); ['editor', 'moderator', 'admin', 'owner'].forEach(x => role.append(new Option(x, x)));
   const scope = el('select'); [['all', 'All sites'], ['dance', 'Dance'], ['run', 'Run'], ['gr8pub', 'Be.Gr8.pub']].forEach(([v, t]) => scope.append(new Option(t, v)));
-  s.append(card([el('h3', '', 'Give a role'), email, role, scope, btn('Give role', () => act(SB.rpc('grant_role', {p_email: email.value, p_role: role.value, p_scope: scope.value}), 'Role given.'), 'ok')]));
+  s.append(card([el('h3', '', 'Give a role'), email, role, scope, btn('Invite to role', () => act(SB.rpc('grant_role', {p_email: email.value, p_role: role.value, p_scope: scope.value}), 'Invitation sent. The role becomes active when they accept it.'), 'ok')]));
   box.prepend(s);
 }
 async function boot() {
   const {data} = await SB.auth.getSession();
   if (!data.session) { $('panes').replaceChildren(el('p', '', 'Sign in on the main page first, with the admin email.')); return; }
   const st = await SB.rpc('my_staff'); MYROLES = st.data || [];
-  LEVEL = Math.max(0, ...MYROLES.map(r => LV[r.role] || 0));
+  LEVEL = Math.max(0, ...MYROLES.filter(r => r.status === 'active').map(r => LV[r.role] || 0));
   $('who').textContent = 'Signed in as ' + data.session.user.email + (MYROLES.length ? ' (' + MYROLES.map(r => r.role + ', ' + r.scope).join('; ') + ')' : '');
-  if (!LEVEL) { $('panes').replaceChildren(el('p', '', 'This account has no team role.')); return; }
+  if (!LEVEL) { $('panes').replaceChildren(el('p', '', MYROLES.length ? 'Your role is waiting for you to accept it. Go back to the main page while signed in to read and accept it.' : 'This account has no team role.')); return; }
   load();
 }
 $('signout').addEventListener('click', async () => { await SB.auth.signOut(); location.href = './'; });

@@ -1,4 +1,4 @@
-/* CORE v0.16 (24 Dec 2026). Interface text for every language. Identical in both repos.
+/* CORE v0.17 (24 Dec 2026). Interface text for every language. Identical in both repos.
    To add a language: copy the "en" block, translate the values (keep the {placeholders}),
    then set lang and locale in config.js. Missing keys fall back to English. */
 window.I18N = {
@@ -36,6 +36,15 @@ window.I18N = {
     gOrg4H: '4. Tell your group', gOrg4: 'Share the link in your WhatsApp or Instagram so your regulars can add your dates to their calendar.',
     gCopyLink: 'Copy the link', gCopied: 'Copied',
     gOrgPrivacy: 'We use your details only to check and manage your listing. Your name, email and phone are never shown on the site. See About for how long we keep them.',
+    rAllSites: 'all sites', rReadTerms: 'Read the full role responsibilities (opens in a new tab)', rInviteH: 'You have been invited as {r} ({s})',
+    rAgree: 'I have read the {r} responsibilities (version {v}) and I agree to them.', rAdult: 'I am 18 or over.',
+    rAccept: 'Accept the role', rDecline: 'Decline', rDeclineConfirm: 'Decline this role?', rDeclined: 'Declined. Thank you for letting us know.',
+    rAccepted: 'Thank you. You are now {r} for {s}. A copy of this record has been emailed to you.', rPending: 'A team role is waiting for you',
+    rShared: 'For every role: act fairly and declare conflicts of interest; keep personal data confidential; never share your sign-in; report problems within 24 hours; your actions are logged; you can step down at any time.',
+    rSummary_owner: 'Owner: everything, including giving any role, and legal responsibility for the sites.',
+    rSummary_admin: 'Admin: check claims against the listing\'s own source, handle ownership and disputes, run the 12-month clean-up, and appoint moderators and editors.',
+    rSummary_moderator: 'Moderator: check member posts, reports and requests within 7 days; hide anything showing children, shared without consent, illegal or harmful; tell the owner at once about anything illegal.',
+    rSummary_editor: 'Editor: keep listing details accurate from the organiser\'s own sources, and check booking links before applying them.',
     cH: 'Co-hosts', cIntro: 'People you add can edit this listing and check its shared posts. They need to have signed in once. You stay the owner.',
     cRemove: 'Remove', cNone: 'No co-hosts yet.', cAdd: 'Add co-host', cEmail: 'Their sign-in email', cAdded: 'Added.',
     cNoAccount: 'No account with that email yet. Ask them to sign in once, then add them.',
