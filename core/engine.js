@@ -494,7 +494,10 @@ async function start() {
   render();
   focusHash();
   /* Database extras (owners, owner edits) arrive after the first paint, so a slow or sleeping database never blanks the page. */
-  if (!DEMO) mergeDb().then(async () => { if (dbIds.size) { render(); await loadSocial(); render(); } });
+  if (!DEMO) mergeDb().then(async () => {
+    if (!dbIds.size) { await new Promise(r => setTimeout(r, 2500)); await mergeDb(12000); }  /* the free database can take a few seconds to wake */
+    if (dbIds.size) { render(); await loadSocial(); render(); }
+  });
 }
 
 document.addEventListener('click', e => {
@@ -645,10 +648,10 @@ const SB = (window.supabase && SITE.supabaseUrl && SITE.supabaseKey)
   : null;
 let me = null, isAdmin = false, isStaff = false, invites = [], dbIds = new Set(), owned = new Set(), ownerOf = new Set(), dbRows = {};
 const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
-async function mergeDb() {
+async function mergeDb(wait = 6000) {
   if (!SB) return;
   try {
-    const {data, error} = await withTimeout(SB.from('events').select('id,data,owner_name,owner_colour,verified_at').eq('site', SITE.site).eq('status', 'live'), 5000);
+    const {data, error} = await withTimeout(SB.from('events').select('id,data,owner_name,owner_colour,verified_at').eq('site', SITE.site).eq('status', 'live'), wait);
     if (error || !Array.isArray(data)) return;
     const byId = new Map(EVENTS.map((e, i) => [e.id, i]));
     for (const row of data) {
@@ -895,12 +898,12 @@ function editDialog(id) {
    listing's organiser or an admin before it shows. Votes are Like (1), Meh (0) or No (-1), one per person per item;
    only totals are public. The same vote routine works for any item type, for later prizes and resource decisions. */
 let POSTS = {}, TOTALS = {post: {}, event: {}}, MYVOTES = {}, SOCIAL = false;
-async function loadSocial() {
+async function loadSocial(retry = true) {
   if (!SB || !dbIds.size) return;
   try {
     const ids = [...dbIds];
-    const p = await withTimeout(SB.from('posts').select('id,event_id,url,caption,featured,created_at').eq('status', 'live').in('event_id', ids).order('created_at', {ascending: false}).limit(300), 5000);
-    SOCIAL = !p.error; if (!SOCIAL) return;
+    const p = await withTimeout(SB.from('posts').select('id,event_id,url,caption,featured,created_at').eq('status', 'live').in('event_id', ids).order('created_at', {ascending: false}).limit(300), retry ? 6000 : 12000);
+    SOCIAL = !p.error; if (!SOCIAL) { if (retry) { await new Promise(r => setTimeout(r, 2500)); return loadSocial(false); } return; }
     POSTS = {}; (p.data || []).forEach(x => (POSTS[x.event_id] = POSTS[x.event_id] || []).push(x));
     const postIds = (p.data || []).map(x => String(x.id));
     const [tp, te] = await Promise.all([postIds.length ? SB.rpc('vote_totals', {p_type: 'post', p_ids: postIds}) : {data: []}, SB.rpc('vote_totals', {p_type: 'event', p_ids: ids})]);
@@ -908,7 +911,7 @@ async function loadSocial() {
     (tp.data || []).forEach(t => TOTALS.post[t.target_id] = t); (te.data || []).forEach(t => TOTALS.event[t.target_id] = t);
     MYVOTES = {};
     if (me) { const v = await SB.from('votes').select('target_type,target_id,value'); (v.data || []).forEach(x => MYVOTES[x.target_type + ':' + x.target_id] = x.value); }
-  } catch (e) { /* social extras are optional */ }
+  } catch (e) { /* slow database (often waking up): try once more, then carry on without votes */ if (retry) { await new Promise(r => setTimeout(r, 2500)); return loadSocial(false); } }
 }
 function voteRow(type, id) {
   const t = TOTALS[type][String(id)] || {likes: 0, mehs: 0, nos: 0}, mine = MYVOTES[type + ':' + id];
