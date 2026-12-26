@@ -107,7 +107,8 @@ VTZ = ['BEGIN:VTIMEZONE', 'TZID:Europe/London', 'BEGIN:DAYLIGHT', 'TZOFFSETFROM:
        'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT', 'BEGIN:STANDARD', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0000', 'TZNAME:GMT',
        'DTSTART:19701025T020000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD', 'END:VTIMEZONE']
 def ics_text(t):
-    return str(t or '').replace('\\', '\\\\').replace(';', '\\;').replace(',', '\\,').replace('\r', '').replace('\n', '\\n')
+    t = re.sub(r'[\x00-\x08\x0b-\x1f\x7f]', ' ', str(t or ''))
+    return t.replace('\\', '\\\\').replace(';', '\\;').replace(',', '\\,').replace('\r', '').replace('\n', '\\n')
 def ics_fold(line):
     b = line.encode('utf-8'); out = []
     while len(b) > 74:
@@ -142,8 +143,11 @@ def ics_event(ev, stamp):
     elif ev.get('date'):
         try: d0 = dt.date.fromisoformat(ev['date'])
         except ValueError: return []
-        if d0 < today - dt.timedelta(days=1): return []
-        d1 = d0 + dt.timedelta(days=1)
+        try: d_last = dt.date.fromisoformat(ev['until']) if ev.get('until') else d0
+        except ValueError: d_last = d0
+        if d_last < d0: d_last = d0
+        if d_last < today - dt.timedelta(days=1): return []
+        d1 = d_last + dt.timedelta(days=1)
         L += [f'DTSTART;VALUE=DATE:{d0:%Y%m%d}', f'DTEND;VALUE=DATE:{d1:%Y%m%d}']
     else:
         return []
@@ -153,7 +157,7 @@ def ics_event(ev, stamp):
     desc.append(f"Listed on {NAME}: {BASE}/#ev-{ev['id']}")
     L += [ics_fold('SUMMARY:' + ics_text(ev.get('title'))), ics_fold('DESCRIPTION:' + ics_text('\n'.join(x for x in desc if x)))]
     if where: L.append(ics_fold('LOCATION:' + ics_text(where)))
-    if re.match(r'^https://', ev.get('link') or ''): L.append(ics_fold('URL:' + ev['link']))
+    if re.fullmatch(r'https://[^\s<>"]{4,300}', ev.get('link') or ''): L.append(ics_fold('URL:' + ev['link']))
     L.append('END:VEVENT'); return L
 def ics_calendar(evs, title):
     stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
@@ -286,6 +290,7 @@ for s, c in sorted(clubs.items()):
     bio = x.get('bio') or (f"{name} is a London {KIND} with {len(sessions)} regular {'session' if len(sessions) == 1 else 'sessions'} on Forefoot"
                            + (f": {', '.join(styles)}" if styles and SITE == 'dance' else '') + (f", in {', '.join(areas)}" if areas else '') + '.')
     desc = f"{name}: {bio} Times, places, prices and links, free on Forefoot."[:300]
+    links = {k: v for k, v in links.items() if isinstance(v, str) and re.fullmatch(r'https://[^\s<>"]{4,300}', v)}   # only https, no spaces or control characters
     btns = ''.join(f'<a class="linkbtn" href="{e(links[k])}" rel="noopener noreferrer" target="_blank">{e(lbl)}</a>' for k, lbl in LINK_LABELS if k in links)
     rows, upcoming, ld_events = [], [], []
     for ev in sessions:
@@ -370,7 +375,8 @@ open(os.path.join(ROOT, 'clubs', 'index.html'), 'w', encoding='utf-8').write(pag
 with open(os.path.join(ROOT, 'calendar.ics'), 'w', encoding='utf-8', newline='') as fh: fh.write(ics_calendar(events, NAME))
 week = []
 for ev in events:
-    for d in next_dates(ev, today, n=7, horizon=7): week.append((d, ev.get('start') or '99:99', ev))
+    for d in next_dates(ev, today, n=7, horizon=7):
+        if today <= d <= today + dt.timedelta(days=6): week.append((d, ev.get('start') or '99:99', ev))
 week.sort(key=lambda t: (t[0], t[1]))
 DAYNAME = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 msg_lines = [f'{NAME}: this week ({today.day} {today:%B} to {(today + dt.timedelta(days=6)).day} {(today + dt.timedelta(days=6)):%B})', '']
@@ -380,7 +386,8 @@ for wi, (d, _, ev) in enumerate(week):
         cur = d; label = f'{DAYNAME[d.weekday()]} {d.day} {d:%B}'
         msg_lines += ['', label]; html_days.append(f'<h2>{e(label)}</h2><ul class="clubdates">')
     t = ev.get('start') or ''
-    msg_lines.append(f"- {t + ' ' if t else ''}{ev.get('title')}{' (' + ev['organiser'] + ')' if ev.get('organiser') else ''}")
+    one = lambda v: re.sub(r'\s+', ' ', str(v or '')).strip()[:120]
+    msg_lines.append(f"- {one(t) + ' ' if t else ''}{one(ev.get('title'))}{' (' + one(ev['organiser']) + ')' if ev.get('organiser') else ''}")
     html_days.append(f"<li><b>{e(t)}</b> <a href=\"/#ev-{e(ev['id'])}\">{e(ev.get('title'))}</a>{' · ' + e(ev['organiser']) if ev.get('organiser') else ''}</li>")
     nxt = week[wi + 1][0] if wi + 1 < len(week) else None
     if nxt != d: html_days.append('</ul>')
