@@ -239,9 +239,21 @@ for ev in events:
     c = clubs.setdefault(slug(org), {'name': org, 'events': []})
     c['events'].append(ev)
 
+SHARE_ALT = ('Forefoot Run: run near you. Clubs, parkruns, social runs and races on one free map.' if SITE == 'run'
+             else 'Forefoot Dance: dance near you. Salsa, Cuban, bachata and more on one free map.')
 def page(title, desc, canonical, body, jsonld=None, image=None):
     ldtxt = json.dumps(jsonld, ensure_ascii=False).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e') if jsonld else ''
     ld = f'\n<script type="application/ld+json">{ldtxt}</script>' if jsonld else ''
+    # Share preview: a club's own logo gets a small square card; every other page gets the wide site card.
+    if image:
+        share = f'<meta property="og:image" content="{e(image)}">\n<meta name="twitter:card" content="summary">'
+    else:
+        share = f'''<meta property="og:image" content="{BASE}/logos/share-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(SHARE_ALT)}">
+<meta name="twitter:card" content="summary_large_image">'''
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -252,11 +264,12 @@ def page(title, desc, canonical, body, jsonld=None, image=None):
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{e(canonical)}">
+<meta property="og:site_name" content="{e(NAME)}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{e(canonical)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{e(image or BASE + '/logos/icon-512.png')}">
+{share}
 <link rel="icon" href="/logos/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/brand.css">
 <link rel="stylesheet" href="/core/style.css">{ld}
