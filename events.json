@@ -284,5 +284,295 @@
   ],
   "source": "Living360 guide",
   "kind": "series"
+ },
+ {
+  "id": "london-marathon-2027-sat",
+  "title": "TCS London Marathon 2027 (Saturday)",
+  "organiser": "London Marathon Events",
+  "styles": [
+   "race"
+  ],
+  "start": "",
+  "end": "",
+  "detail": "Held over two days in 2027 only: Saturday 24 and Sunday 25 April.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "London",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.londonmarathonevents.co.uk/london-marathon",
+  "checks": [
+   "entry by ballot or charity place: check the official site",
+   "start time and start area not on the page read",
+   "Date read from the official site through a summary on 26 Dec 2026: confirm there before booking travel or entry."
+  ],
+  "source": "Read londonmarathonevents.co.uk/london-marathon on 26 Dec 2026 (grade B)",
+  "date": "2027-04-24",
+  "kind": "race",
+  "country": "UK",
+  "distance": "",
+  "pace": ""
+ },
+ {
+  "id": "london-marathon-2027-sun",
+  "title": "TCS London Marathon 2027 (Sunday)",
+  "organiser": "London Marathon Events",
+  "styles": [
+   "race"
+  ],
+  "start": "",
+  "end": "",
+  "detail": "Held over two days in 2027 only: Saturday 24 and Sunday 25 April.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "London",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.londonmarathonevents.co.uk/london-marathon",
+  "checks": [
+   "entry by ballot or charity place: check the official site",
+   "start time and start area not on the page read",
+   "Date read from the official site through a summary on 26 Dec 2026: confirm there before booking travel or entry."
+  ],
+  "source": "Read londonmarathonevents.co.uk/london-marathon on 26 Dec 2026 (grade B)",
+  "date": "2027-04-25",
+  "kind": "race",
+  "country": "UK",
+  "distance": "",
+  "pace": ""
+ },
+ {
+  "id": "london-landmarks-half-2027",
+  "title": "London Landmarks Half Marathon 2027",
+  "organiser": "London Landmarks Half Marathon",
+  "styles": [
+   "race"
+  ],
+  "start": "",
+  "end": "",
+  "detail": "A central London half marathon.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "London",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.llhm.co.uk/",
+  "checks": [
+   "entry: check the official site",
+   "start point and time not on the page read",
+   "Date read from the official site through a summary on 26 Dec 2026: confirm there before booking travel or entry."
+  ],
+  "source": "Read llhm.co.uk (stored copy of 25 Dec) on 26 Dec 2026 (grade B)",
+  "date": "2027-04-04",
+  "kind": "race",
+  "country": "UK",
+  "distance": "",
+  "pace": ""
+ },
+ {
+  "id": "hackney-half-2027",
+  "title": "Hackney Half 2027",
+  "organiser": "Hackney Moves",
+  "styles": [
+   "race"
+  ],
+  "start": "",
+  "end": "",
+  "detail": "Part of the Hackney Moves weekend, 14 to 16 May 2027.",
+  "venue": "",
+  "address": "Hackney",
+  "postcode": "",
+  "city": "London",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.hackneymoves.com/half-marathon",
+  "checks": [
+   "2027 places: pre-register on the official site",
+   "start point and time not on the page read",
+   "Date read from the official site through a summary on 26 Dec 2026: confirm there before booking travel or entry."
+  ],
+  "source": "Read hackneymoves.com/half-marathon (stored copy of 25 Dec) on 26 Dec 2026 (grade B)",
+  "date": "2027-05-16",
+  "kind": "race",
+  "country": "UK",
+  "distance": "",
+  "pace": ""
+ },
+ {
+  "id": "royal-parks-half-2027",
+  "title": "Royal Parks Half Marathon 2027",
+  "organiser": "Royal Parks Half Marathon",
+  "styles": [
+   "race"
+  ],
+  "start": "",
+  "end": "",
+  "detail": "The 20th running of the race.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "London",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.royalparkshalf.com/",
+  "checks": [
+   "register interest for ballot and other places on the official site",
+   "Date read from the official site through a summary on 26 Dec 2026: confirm there before booking travel or entry."
+  ],
+  "source": "Read royalparkshalf.com (stored copy of 25 Dec) on 26 Dec 2026 (grade B)",
+  "date": "2027-10-10",
+  "kind": "race",
+  "country": "UK",
+  "distance": "",
+  "pace": ""
+ },
+ {
+  "id": "great-north-run-2027",
+  "title": "Great North Run 2027",
+  "organiser": "Great Run",
+  "styles": [
+   "race"
+  ],
+  "start": "10:50",
+  "end": "",
+  "detail": "Half marathon starting in Newcastle.",
+  "venue": "Central Motorway",
+  "address": "Central Motorway, Newcastle",
+  "postcode": "",
+  "city": "Newcastle",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.greatrun.org/events/great-north-run",
+  "checks": [
+   "entry by ballot (January ballot) or charity place: check the official site",
+   "Date read from the official site through a summary on 26 Dec 2026: confirm there before booking travel or entry."
+  ],
+  "source": "Read greatrun.org/events/great-north-run (stored copy of 26 Dec) on 26 Dec 2026 (grade B)",
+  "date": "2027-09-12",
+  "kind": "race",
+  "country": "UK",
+  "distance": "",
+  "pace": ""
+ },
+ {
+  "id": "tokyo-marathon-2027",
+  "title": "Tokyo Marathon 2027",
+  "organiser": "Tokyo Marathon Foundation",
+  "styles": [
+   "race",
+   "world"
+  ],
+  "start": "",
+  "end": "",
+  "detail": "An Abbott World Marathon Major.",
+  "venue": "Tokyo Metropolitan Government Building",
+  "address": "Shinjuku",
+  "postcode": "",
+  "city": "Tokyo",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.marathon.tokyo/en/",
+  "checks": [
+   "entry: check the official site",
+   "start place comes from a social caption shown on the page",
+   "Date read from the official site through a summary on 26 Dec 2026: confirm there before booking travel or entry."
+  ],
+  "source": "Read marathon.tokyo/en (stored copy of 25 Dec, first part of page) on 26 Dec 2026 (grade B)",
+  "date": "2027-03-07",
+  "kind": "race",
+  "country": "Japan",
+  "distance": "",
+  "pace": ""
+ },
+ {
+  "id": "boston-marathon-2027",
+  "title": "Boston Marathon 2027",
+  "organiser": "Boston Athletic Association",
+  "styles": [
+   "race",
+   "world"
+  ],
+  "start": "",
+  "end": "",
+  "detail": "The 131st Boston Marathon, held on Patriots' Day.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "Boston",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.baa.org/races/boston-marathon",
+  "checks": [
+   "qualifying time needed for qualifier entry: check the official site",
+   "Date read from the official site through a summary on 26 Dec 2026: confirm there before booking travel or entry."
+  ],
+  "source": "Read baa.org/races/boston-marathon on 26 Dec 2026 (grade B)",
+  "date": "2027-04-19",
+  "kind": "race",
+  "country": "USA",
+  "distance": "",
+  "pace": ""
+ },
+ {
+  "id": "berlin-marathon-2027",
+  "title": "Berlin Marathon 2027",
+  "organiser": "Generali Berlin Marathon",
+  "styles": [
+   "race",
+   "world"
+  ],
+  "start": "",
+  "end": "",
+  "detail": "An Abbott World Marathon Major.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "Berlin",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.bmw-berlin-marathon.com/en/",
+  "checks": [
+   "entry: check the official site",
+   "Date read from the official site through a summary on 26 Dec 2026: confirm there before booking travel or entry."
+  ],
+  "source": "Read bmw-berlin-marathon.com/en on 26 Dec 2026 (grade B)",
+  "date": "2027-09-26",
+  "kind": "race",
+  "country": "Germany",
+  "distance": "",
+  "pace": ""
+ },
+ {
+  "id": "chicago-marathon-2027",
+  "title": "Chicago Marathon 2027",
+  "organiser": "Bank of America Chicago Marathon",
+  "styles": [
+   "race",
+   "world"
+  ],
+  "start": "",
+  "end": "",
+  "detail": "An Abbott World Marathon Major.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "Chicago",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.chicagomarathon.com/",
+  "checks": [
+   "application window closed; charity and tour programmes only",
+   "page metadata still shows the 2026 date",
+   "Date read from the official site through a summary on 26 Dec 2026: confirm there before booking travel or entry."
+  ],
+  "source": "Read chicagomarathon.com (stored copy of 25 Dec) on 26 Dec 2026 (grade B)",
+  "date": "2027-10-10",
+  "kind": "race",
+  "country": "USA",
+  "distance": "",
+  "pace": ""
  }
 ]
