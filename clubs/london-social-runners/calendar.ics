@@ -1,0 +1,64 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:London Social Runners (Forefoot Run)
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:lsr-wednesday@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;TZID=Europe/London:20261230T190000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:London Social Runners\, Wednesday Run & Social Beer
+DESCRIPTION:7.5km loop along the river\, over Tower Bridge and back over W
+ aterloo Bridge\, then a drink at The Understudy. Keep at least 6 minutes 
+ per km. Sign up on Meetup or Strava.\nOrganiser: London Social Runners\nC
+ heck with the organiser before you go: details change. Book only through 
+ the organiser's own page.\nTo check: Read from the group's Meetup page (c
+ opy dated 20 Dec 2026)\; check the event there for holiday changes\nListe
+ d on Forefoot Run: https://run.forefoot.org/#ev-lsr-wednesday
+LOCATION:Outside the National Theatre main entrance (river side)\, South B
+ ank\, SE1 9PX\, London
+URL:https://www.meetup.com/londonsocialrunners/
+END:VEVENT
+BEGIN:VEVENT
+UID:lsr-saturday@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;TZID=Europe/London:20261226T100000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:London Social Runners\, Saturday Run & Social Brunch
+DESCRIPTION:One anticlockwise lap of Hyde Park\, about 6.5km\, at your own
+  pace\, then coffee and brunch at Whole Foods on Kensington High Street. 
+ They leave promptly.\nOrganiser: London Social Runners\nCheck with the or
+ ganiser before you go: details change. Book only through the organiser's 
+ own page.\nTo check: Read from the group's Meetup page (copy dated 20 Dec
+  2026)\; check the event there for holiday changes\; No postcode on the o
+ rganiser's page\, so not on the map\nListed on Forefoot Run: https://run.
+ forefoot.org/#ev-lsr-saturday
+LOCATION:Kings Arms Gate\, south-west corner of Kensington Gardens\, Near 
+ the Royal Garden Hotel\, 2-24 Kensington High Street\, London
+URL:https://www.meetup.com/londonsocialrunners/
+END:VEVENT
+END:VCALENDAR

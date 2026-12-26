@@ -1,0 +1,74 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Bermondsey Street Runners (Forefoot Run)
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:bsr-wednesday@run.forefoot.org
+DTSTAMP:20261226T112402Z
+DTSTART;TZID=Europe/London:20261230T190000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Bermondsey Street Runners\, Wednesday 5k or 10k
+DESCRIPTION:5k or 10k from Crol and Co on Tanner Street.\nOrganiser: Bermo
+ ndsey Street Runners\nCheck with the organiser before you go: details cha
+ nge. Book only through the organiser's own page.\nTo check: From the Livi
+ ng360 guide to free London run clubs (living360.uk)\, not the club's own 
+ page: check with the club before going\; Not on the map (no postcode in t
+ he source)\nListed on Forefoot Run: https://run.forefoot.org/#ev-bsr-wedn
+ esday
+LOCATION:Crol and Co\, Tanner Street\, Bermondsey\, London
+END:VEVENT
+BEGIN:VEVENT
+UID:bsr-friday@run.forefoot.org
+DTSTAMP:20261226T112402Z
+DTSTART;TZID=Europe/London:20270101T072000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Bermondsey Street Runners\, Friday early 5k
+DESCRIPTION:An early 5k from Tanner Street Park.\nOrganiser: Bermondsey St
+ reet Runners\nCheck with the organiser before you go: details change. Boo
+ k only through the organiser's own page.\nTo check: From the Living360 gu
+ ide to free London run clubs (living360.uk)\, not the club's own page: ch
+ eck with the club before going\; Not on the map (no postcode in the sourc
+ e)\nListed on Forefoot Run: https://run.forefoot.org/#ev-bsr-friday
+LOCATION:Tanner Street Park\, Tanner Street\, Bermondsey\, London
+END:VEVENT
+BEGIN:VEVENT
+UID:bsr-sunday@run.forefoot.org
+DTSTAMP:20261226T112402Z
+DTSTART;TZID=Europe/London:20261227T075000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Bermondsey Street Runners\, Sunday long run
+DESCRIPTION:9k to 21k from Chapter 72 on Bermondsey Street.\nOrganiser: Be
+ rmondsey Street Runners\nCheck with the organiser before you go: details 
+ change. Book only through the organiser's own page.\nTo check: From the L
+ iving360 guide to free London run clubs (living360.uk)\, not the club's o
+ wn page: check with the club before going\; Postcode from a GoodGym page 
+ for a joint run starting at Chapter 72\nListed on Forefoot Run: https://r
+ un.forefoot.org/#ev-bsr-sunday
+LOCATION:Chapter 72\, 72 Bermondsey Street\, SE1 3UD\, London
+END:VEVENT
+END:VCALENDAR

@@ -274,3 +274,5 @@ dialog#guide a{color:#1f6f78}
 /* Trust notes (v0.29) */
 .trustnote{font-size:13px;color:#1d1720;background:#f1eef8;border-left:4px solid #6b5ba8;padding:8px 10px;border-radius:6px;margin:6px 0}
 .claimflag{background:#fff4e5;color:#1d1720;border-left:4px solid #c63c20;padding:8px 10px;border-radius:6px;margin:6px 0;font-size:14px}
+/* This week page (v0.31) */
+.weekmsg{width:100%;font:14px/1.4 system-ui,sans-serif;padding:10px;border-radius:8px;border:1px solid #c9bfc4;background:#fff;color:#1d1720;box-sizing:border-box}

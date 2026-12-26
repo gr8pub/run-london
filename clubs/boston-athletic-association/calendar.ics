@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Boston Athletic Association (Forefoot Run)
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:boston-marathon-2027@run.forefoot.org
+DTSTAMP:20261226T112402Z
+DTSTART;VALUE=DATE:20270419
+DTEND;VALUE=DATE:20270420
+SUMMARY:Boston Marathon 2027
+DESCRIPTION:The 131st Boston Marathon\, held on Patriots' Day.\nOrganiser:
+  Boston Athletic Association\nCheck with the organiser before you go: det
+ ails change. Book only through the organiser's own page.\nTo check: quali
+ fying time needed for qualifier entry: check the official site\; Date rea
+ d from the official site through a summary on 26 Dec 2026: confirm there 
+ before booking travel or entry.\nListed on Forefoot Run: https://run.fore
+ foot.org/#ev-boston-marathon-2027
+LOCATION:Boston
+URL:https://www.baa.org/races/boston-marathon
+END:VEVENT
+END:VCALENDAR

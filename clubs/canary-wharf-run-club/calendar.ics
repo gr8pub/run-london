@@ -1,0 +1,65 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Canary Wharf Run Club (Forefoot Run)
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:cwrc-wednesday@run.forefoot.org
+DTSTAMP:20261226T112402Z
+DTSTART;TZID=Europe/London:20261230T190000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Canary Wharf Run Club\, Wednesday evening run
+DESCRIPTION:Social pace 5:30 to 7 min per km\, about 30 to 90 minutes\, ar
+ ound Canary Wharf docks\, the Thames path and parks.\nOrganiser: Canary W
+ harf Run Club\nCheck with the organiser before you go: details change. Bo
+ ok only through the organiser's own page.\nTo check: The club's Strava pa
+ ge gives no single meeting point: check the event there or on Instagram @
+ canarywharfrunclub\; Read from the club's Strava page (copy dated 18 Oct 
+ 2026)\; their Eventbrite page says nothing is planned right now\; Not on 
+ the map (no postcode)\nListed on Forefoot Run: https://run.forefoot.org/#
+ ev-cwrc-wednesday
+LOCATION:Canary Wharf (meeting point posted on the club's Strava and Insta
+ gram)\, Canary Wharf\, London
+URL:https://www.strava.com/clubs/CanaryWharfRunClub
+END:VEVENT
+BEGIN:VEVENT
+UID:cwrc-sunday@run.forefoot.org
+DTSTAMP:20261226T112402Z
+DTSTART;TZID=Europe/London:20261227T100000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Canary Wharf Run Club\, Sunday run and coffee
+DESCRIPTION:Social pace 5:30 to 7 min per km\, about 30 to 90 minutes\, th
+ en coffee.\nOrganiser: Canary Wharf Run Club\nCheck with the organiser be
+ fore you go: details change. Book only through the organiser's own page.\
+ nTo check: The club's Strava page gives no single meeting point: check th
+ e event there or on Instagram @canarywharfrunclub\; Read from the club's 
+ Strava page (copy dated 18 Oct 2026)\; Not on the map (no postcode)\nList
+ ed on Forefoot Run: https://run.forefoot.org/#ev-cwrc-sunday
+LOCATION:Canary Wharf (meeting point posted on the club's Strava and Insta
+ gram)\, Canary Wharf\, London
+URL:https://www.strava.com/clubs/CanaryWharfRunClub
+END:VEVENT
+END:VCALENDAR

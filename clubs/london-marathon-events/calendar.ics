@@ -1,0 +1,61 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:London Marathon Events (Forefoot Run)
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:london-marathon-2027-sat@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:TCS London Marathon 2027 (Saturday)
+DESCRIPTION:Held over two days in 2027 only: Saturday 24 and Sunday 25 Apr
+ il.\nOrganiser: London Marathon Events\nCheck with the organiser before y
+ ou go: details change. Book only through the organiser's own page.\nTo ch
+ eck: entry by ballot or charity place: check the official site\; start ti
+ me and start area not on the page read\; Date read from the official site
+  through a summary on 26 Dec 2026: confirm there before booking travel or
+  entry.\nListed on Forefoot Run: https://run.forefoot.org/#ev-london-mara
+ thon-2027-sat
+LOCATION:London
+URL:https://www.londonmarathonevents.co.uk/london-marathon
+END:VEVENT
+BEGIN:VEVENT
+UID:london-marathon-2027-sun@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:TCS London Marathon 2027 (Sunday)
+DESCRIPTION:Held over two days in 2027 only: Saturday 24 and Sunday 25 Apr
+ il.\nOrganiser: London Marathon Events\nCheck with the organiser before y
+ ou go: details change. Book only through the organiser's own page.\nTo ch
+ eck: entry by ballot or charity place: check the official site\; start ti
+ me and start area not on the page read\; Date read from the official site
+  through a summary on 26 Dec 2026: confirm there before booking travel or
+  entry.\nListed on Forefoot Run: https://run.forefoot.org/#ev-london-mara
+ thon-2027-sun
+LOCATION:London
+URL:https://www.londonmarathonevents.co.uk/london-marathon
+END:VEVENT
+END:VCALENDAR

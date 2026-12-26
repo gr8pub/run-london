@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:On and Friday Night Lights (Forefoot Run)
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:run-the-wharf@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;VALUE=DATE:20270902
+DTEND;VALUE=DATE:20270903
+SUMMARY:Run the Wharf 2027 (Friday Night Lights)
+DESCRIPTION:Early bird tickets sold out\; next release coming.\nOrganiser:
+  On and Friday Night Lights\nCheck with the organiser before you go: deta
+ ils change. Book only through the organiser's own page.\nTo check: Named 
+ Friday Night Lights but 2 Sep 2027 is a Thursday\nListed on Forefoot Run:
+  https://run.forefoot.org/#ev-run-the-wharf
+LOCATION:Canary Wharf\, London
+END:VEVENT
+END:VCALENDAR

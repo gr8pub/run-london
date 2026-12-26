@@ -1,4 +1,4 @@
-/* CORE v0.30 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.31 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 /* Refuse to run inside another site's frame (clickjacking). GitHub Pages cannot send a frame-ancestors header, so this guard does the job. */
 if (window.top !== window.self) { try { window.top.location.replace(window.location.href); } catch (e) { /* sandboxed */ } document.documentElement.textContent = ''; throw new Error('Forefoot will not run inside another site'); }
@@ -225,6 +225,13 @@ async function confirmChecked(id, btn) {
   const e = EVENTS.find(x => x.id === id); if (e) { e.checked = data; e.checked_by = owned.has(id) ? 'organiser' : 'team'; }
   render();
 }
+/* Invite a friend (v0.31): a ready-made message opened in WhatsApp (or any app on phones via the share sheet). Only the listing's public details; nothing about the sender. */
+function inviteText(e, d) {
+  const when = d ? d.toLocaleDateString(LOCALE, {weekday: 'long', day: 'numeric', month: 'long'}) : '';
+  const where = [e.venue, e.postcode].filter(Boolean).join(', ');
+  return [tr('invHi'), `${e.title}${e.organiser && !fold(e.title).includes(fold(e.organiser)) ? ' (' + e.organiser + ')' : ''}`, [when, e.start].filter(Boolean).join(', '), where,
+    `${location.origin}${location.pathname}#ev-${e.id}`, tr('invCheck')].filter(Boolean).join('\n');
+}
 function card(r) {
   const e = r.ev;
   const o = e.owner && e.owner.verified ? e.owner : null;
@@ -275,6 +282,7 @@ function card(r) {
       ${mail}
       ${SOCIAL && dbIds.has(e.id) ? `<button type="button" class="linkbtn" data-addpost="${esc(e.id)}">${esc(tr('pShare'))}</button>` : ''}
       ${wentBlock(e, r)}
+      <a class="linkbtn small" href="https://wa.me/?text=${encodeURIComponent(inviteText(e, r.d))}" target="_blank" rel="noopener noreferrer">${esc(tr('invBtn'))}</a>
       ${SB && dbIds.has(e.id) ? `<button type="button" class="linkbtn small safety" data-safety="${esc(e.id)}">${esc(tr('sfBtn'))}</button>` : ''}
       <button type="button" data-save="${esc(e.id)}" class="${saved.has(e.id) ? 'saved' : ''}" aria-pressed="${saved.has(e.id)}">${esc(saved.has(e.id) ? tr('saved') : tr('save'))}</button>
     </div>

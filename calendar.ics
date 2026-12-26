@@ -1,0 +1,356 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Forefoot Run
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:mile-end-parkrun@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;TZID=Europe/London:20261226T090000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Mile End parkrun
+DESCRIPTION:Weekly free 5k community event. Register before your first vis
+ it.\nOrganiser: parkrun\nCheck with the organiser before you go: details 
+ change. Book only through the organiser's own page.\nTo check: Start poin
+ t (in front of Mile End Stadium\, E3 4HL) taken from GoodGym and Friends 
+ of Mile End Park pages\; the parkrun course page could not be opened on 2
+ 4 Dec 2026\, so check it before you go\nListed on Forefoot Run: https://r
+ un.forefoot.org/#ev-mile-end-parkrun
+LOCATION:In front of Mile End Stadium\, Mile End Park\, Burdett Road\, E3 
+ 4HL\, London
+URL:https://www.parkrun.org.uk/mileend/
+END:VEVENT
+BEGIN:VEVENT
+UID:run-the-wharf@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;VALUE=DATE:20270902
+DTEND;VALUE=DATE:20270903
+SUMMARY:Run the Wharf 2027 (Friday Night Lights)
+DESCRIPTION:Early bird tickets sold out\; next release coming.\nOrganiser:
+  On and Friday Night Lights\nCheck with the organiser before you go: deta
+ ils change. Book only through the organiser's own page.\nTo check: Named 
+ Friday Night Lights but 2 Sep 2027 is a Thursday\nListed on Forefoot Run:
+  https://run.forefoot.org/#ev-run-the-wharf
+LOCATION:Canary Wharf\, London
+END:VEVENT
+BEGIN:VEVENT
+UID:lsr-wednesday@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;TZID=Europe/London:20261230T190000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:London Social Runners\, Wednesday Run & Social Beer
+DESCRIPTION:7.5km loop along the river\, over Tower Bridge and back over W
+ aterloo Bridge\, then a drink at The Understudy. Keep at least 6 minutes 
+ per km. Sign up on Meetup or Strava.\nOrganiser: London Social Runners\nC
+ heck with the organiser before you go: details change. Book only through 
+ the organiser's own page.\nTo check: Read from the group's Meetup page (c
+ opy dated 20 Dec 2026)\; check the event there for holiday changes\nListe
+ d on Forefoot Run: https://run.forefoot.org/#ev-lsr-wednesday
+LOCATION:Outside the National Theatre main entrance (river side)\, South B
+ ank\, SE1 9PX\, London
+URL:https://www.meetup.com/londonsocialrunners/
+END:VEVENT
+BEGIN:VEVENT
+UID:lsr-saturday@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;TZID=Europe/London:20261226T100000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:London Social Runners\, Saturday Run & Social Brunch
+DESCRIPTION:One anticlockwise lap of Hyde Park\, about 6.5km\, at your own
+  pace\, then coffee and brunch at Whole Foods on Kensington High Street. 
+ They leave promptly.\nOrganiser: London Social Runners\nCheck with the or
+ ganiser before you go: details change. Book only through the organiser's 
+ own page.\nTo check: Read from the group's Meetup page (copy dated 20 Dec
+  2026)\; check the event there for holiday changes\; No postcode on the o
+ rganiser's page\, so not on the map\nListed on Forefoot Run: https://run.
+ forefoot.org/#ev-lsr-saturday
+LOCATION:Kings Arms Gate\, south-west corner of Kensington Gardens\, Near 
+ the Royal Garden Hotel\, 2-24 Kensington High Street\, London
+URL:https://www.meetup.com/londonsocialrunners/
+END:VEVENT
+BEGIN:VEVENT
+UID:cwrc-wednesday@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;TZID=Europe/London:20261230T190000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Canary Wharf Run Club\, Wednesday evening run
+DESCRIPTION:Social pace 5:30 to 7 min per km\, about 30 to 90 minutes\, ar
+ ound Canary Wharf docks\, the Thames path and parks.\nOrganiser: Canary W
+ harf Run Club\nCheck with the organiser before you go: details change. Bo
+ ok only through the organiser's own page.\nTo check: The club's Strava pa
+ ge gives no single meeting point: check the event there or on Instagram @
+ canarywharfrunclub\; Read from the club's Strava page (copy dated 18 Oct 
+ 2026)\; their Eventbrite page says nothing is planned right now\; Not on 
+ the map (no postcode)\nListed on Forefoot Run: https://run.forefoot.org/#
+ ev-cwrc-wednesday
+LOCATION:Canary Wharf (meeting point posted on the club's Strava and Insta
+ gram)\, Canary Wharf\, London
+URL:https://www.strava.com/clubs/CanaryWharfRunClub
+END:VEVENT
+BEGIN:VEVENT
+UID:cwrc-sunday@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;TZID=Europe/London:20261227T100000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Canary Wharf Run Club\, Sunday run and coffee
+DESCRIPTION:Social pace 5:30 to 7 min per km\, about 30 to 90 minutes\, th
+ en coffee.\nOrganiser: Canary Wharf Run Club\nCheck with the organiser be
+ fore you go: details change. Book only through the organiser's own page.\
+ nTo check: The club's Strava page gives no single meeting point: check th
+ e event there or on Instagram @canarywharfrunclub\; Read from the club's 
+ Strava page (copy dated 18 Oct 2026)\; Not on the map (no postcode)\nList
+ ed on Forefoot Run: https://run.forefoot.org/#ev-cwrc-sunday
+LOCATION:Canary Wharf (meeting point posted on the club's Strava and Insta
+ gram)\, Canary Wharf\, London
+URL:https://www.strava.com/clubs/CanaryWharfRunClub
+END:VEVENT
+BEGIN:VEVENT
+UID:bsr-wednesday@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;TZID=Europe/London:20261230T190000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Bermondsey Street Runners\, Wednesday 5k or 10k
+DESCRIPTION:5k or 10k from Crol and Co on Tanner Street.\nOrganiser: Bermo
+ ndsey Street Runners\nCheck with the organiser before you go: details cha
+ nge. Book only through the organiser's own page.\nTo check: From the Livi
+ ng360 guide to free London run clubs (living360.uk)\, not the club's own 
+ page: check with the club before going\; Not on the map (no postcode in t
+ he source)\nListed on Forefoot Run: https://run.forefoot.org/#ev-bsr-wedn
+ esday
+LOCATION:Crol and Co\, Tanner Street\, Bermondsey\, London
+END:VEVENT
+BEGIN:VEVENT
+UID:bsr-friday@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;TZID=Europe/London:20270101T072000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Bermondsey Street Runners\, Friday early 5k
+DESCRIPTION:An early 5k from Tanner Street Park.\nOrganiser: Bermondsey St
+ reet Runners\nCheck with the organiser before you go: details change. Boo
+ k only through the organiser's own page.\nTo check: From the Living360 gu
+ ide to free London run clubs (living360.uk)\, not the club's own page: ch
+ eck with the club before going\; Not on the map (no postcode in the sourc
+ e)\nListed on Forefoot Run: https://run.forefoot.org/#ev-bsr-friday
+LOCATION:Tanner Street Park\, Tanner Street\, Bermondsey\, London
+END:VEVENT
+BEGIN:VEVENT
+UID:bsr-sunday@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;TZID=Europe/London:20261227T075000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Bermondsey Street Runners\, Sunday long run
+DESCRIPTION:9k to 21k from Chapter 72 on Bermondsey Street.\nOrganiser: Be
+ rmondsey Street Runners\nCheck with the organiser before you go: details 
+ change. Book only through the organiser's own page.\nTo check: From the L
+ iving360 guide to free London run clubs (living360.uk)\, not the club's o
+ wn page: check with the club before going\; Postcode from a GoodGym page 
+ for a joint run starting at Chapter 72\nListed on Forefoot Run: https://r
+ un.forefoot.org/#ev-bsr-sunday
+LOCATION:Chapter 72\, 72 Bermondsey Street\, SE1 3UD\, London
+END:VEVENT
+BEGIN:VEVENT
+UID:swifty-mondays@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;TZID=Europe/London:20261228T190000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Swifty Mondays\, 6k along the Thames
+DESCRIPTION:A free social run of about 6k along the Thames\, then a drink 
+ nearby.\nOrganiser: Swifty Mondays\nCheck with the organiser before you g
+ o: details change. Book only through the organiser's own page.\nTo check:
+  From the Living360 guide to free London run clubs (living360.uk)\, not t
+ he club's own page: check with the club before going\nListed on Forefoot 
+ Run: https://run.forefoot.org/#ev-swifty-mondays
+LOCATION:The Dean Swift\, 10 Gainsford Street\, SE1 2NE\, London
+END:VEVENT
+BEGIN:VEVENT
+UID:london-marathon-2027-sat@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:TCS London Marathon 2027 (Saturday)
+DESCRIPTION:Held over two days in 2027 only: Saturday 24 and Sunday 25 Apr
+ il.\nOrganiser: London Marathon Events\nCheck with the organiser before y
+ ou go: details change. Book only through the organiser's own page.\nTo ch
+ eck: entry by ballot or charity place: check the official site\; start ti
+ me and start area not on the page read\; Date read from the official site
+  through a summary on 26 Dec 2026: confirm there before booking travel or
+  entry.\nListed on Forefoot Run: https://run.forefoot.org/#ev-london-mara
+ thon-2027-sat
+LOCATION:London
+URL:https://www.londonmarathonevents.co.uk/london-marathon
+END:VEVENT
+BEGIN:VEVENT
+UID:london-marathon-2027-sun@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:TCS London Marathon 2027 (Sunday)
+DESCRIPTION:Held over two days in 2027 only: Saturday 24 and Sunday 25 Apr
+ il.\nOrganiser: London Marathon Events\nCheck with the organiser before y
+ ou go: details change. Book only through the organiser's own page.\nTo ch
+ eck: entry by ballot or charity place: check the official site\; start ti
+ me and start area not on the page read\; Date read from the official site
+  through a summary on 26 Dec 2026: confirm there before booking travel or
+  entry.\nListed on Forefoot Run: https://run.forefoot.org/#ev-london-mara
+ thon-2027-sun
+LOCATION:London
+URL:https://www.londonmarathonevents.co.uk/london-marathon
+END:VEVENT
+BEGIN:VEVENT
+UID:london-landmarks-half-2027@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:London Landmarks Half Marathon 2027
+DESCRIPTION:A central London half marathon.\nOrganiser: London Landmarks H
+ alf Marathon\nCheck with the organiser before you go: details change. Boo
+ k only through the organiser's own page.\nTo check: entry: check the offi
+ cial site\; start point and time not on the page read\; Date read from th
+ e official site through a summary on 26 Dec 2026: confirm there before bo
+ oking travel or entry.\nListed on Forefoot Run: https://run.forefoot.org/
+ #ev-london-landmarks-half-2027
+LOCATION:London
+URL:https://www.llhm.co.uk/
+END:VEVENT
+BEGIN:VEVENT
+UID:hackney-half-2027@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:Hackney Half 2027
+DESCRIPTION:Part of the Hackney Moves weekend\, 14 to 16 May 2027.\nOrgani
+ ser: Hackney Moves\nCheck with the organiser before you go: details chang
+ e. Book only through the organiser's own page.\nTo check: 2027 places: pr
+ e-register on the official site\; start point and time not on the page re
+ ad\; Date read from the official site through a summary on 26 Dec 2026: c
+ onfirm there before booking travel or entry.\nListed on Forefoot Run: htt
+ ps://run.forefoot.org/#ev-hackney-half-2027
+LOCATION:Hackney\, London
+URL:https://www.hackneymoves.com/half-marathon
+END:VEVENT
+BEGIN:VEVENT
+UID:royal-parks-half-2027@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;VALUE=DATE:20271010
+DTEND;VALUE=DATE:20271011
+SUMMARY:Royal Parks Half Marathon 2027
+DESCRIPTION:The 20th running of the race.\nOrganiser: Royal Parks Half Mar
+ athon\nCheck with the organiser before you go: details change. Book only 
+ through the organiser's own page.\nTo check: register interest for ballot
+  and other places on the official site\; Date read from the official site
+  through a summary on 26 Dec 2026: confirm there before booking travel or
+  entry.\nListed on Forefoot Run: https://run.forefoot.org/#ev-royal-parks
+ -half-2027
+LOCATION:London
+URL:https://www.royalparkshalf.com/
+END:VEVENT
+BEGIN:VEVENT
+UID:great-north-run-2027@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;VALUE=DATE:20270912
+DTEND;VALUE=DATE:20270913
+SUMMARY:Great North Run 2027
+DESCRIPTION:Half marathon starting in Newcastle.\nOrganiser: Great Run\nCh
+ eck with the organiser before you go: details change. Book only through t
+ he organiser's own page.\nTo check: entry by ballot (January ballot) or c
+ harity place: check the official site\; Date read from the official site 
+ through a summary on 26 Dec 2026: confirm there before booking travel or 
+ entry.\nListed on Forefoot Run: https://run.forefoot.org/#ev-great-north-
+ run-2027
+LOCATION:Central Motorway\, Central Motorway\, Newcastle\, Newcastle
+URL:https://www.greatrun.org/events/great-north-run
+END:VEVENT
+BEGIN:VEVENT
+UID:tokyo-marathon-2027@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:Tokyo Marathon 2027
+DESCRIPTION:An Abbott World Marathon Major.\nOrganiser: Tokyo Marathon Fou
+ ndation\nCheck with the organiser before you go: details change. Book onl
+ y through the organiser's own page.\nTo check: entry: check the official 
+ site\; start place comes from a social caption shown on the page\; Date r
+ ead from the official site through a summary on 26 Dec 2026: confirm ther
+ e before booking travel or entry.\nListed on Forefoot Run: https://run.fo
+ refoot.org/#ev-tokyo-marathon-2027
+LOCATION:Tokyo Metropolitan Government Building\, Shinjuku\, Tokyo
+URL:https://www.marathon.tokyo/en/
+END:VEVENT
+BEGIN:VEVENT
+UID:boston-marathon-2027@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;VALUE=DATE:20270419
+DTEND;VALUE=DATE:20270420
+SUMMARY:Boston Marathon 2027
+DESCRIPTION:The 131st Boston Marathon\, held on Patriots' Day.\nOrganiser:
+  Boston Athletic Association\nCheck with the organiser before you go: det
+ ails change. Book only through the organiser's own page.\nTo check: quali
+ fying time needed for qualifier entry: check the official site\; Date rea
+ d from the official site through a summary on 26 Dec 2026: confirm there 
+ before booking travel or entry.\nListed on Forefoot Run: https://run.fore
+ foot.org/#ev-boston-marathon-2027
+LOCATION:Boston
+URL:https://www.baa.org/races/boston-marathon
+END:VEVENT
+BEGIN:VEVENT
+UID:berlin-marathon-2027@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;VALUE=DATE:20270926
+DTEND;VALUE=DATE:20270927
+SUMMARY:Berlin Marathon 2027
+DESCRIPTION:An Abbott World Marathon Major.\nOrganiser: Generali Berlin Ma
+ rathon\nCheck with the organiser before you go: details change. Book only
+  through the organiser's own page.\nTo check: entry: check the official s
+ ite\; Date read from the official site through a summary on 26 Dec 2026: 
+ confirm there before booking travel or entry.\nListed on Forefoot Run: ht
+ tps://run.forefoot.org/#ev-berlin-marathon-2027
+LOCATION:Berlin
+URL:https://www.bmw-berlin-marathon.com/en/
+END:VEVENT
+BEGIN:VEVENT
+UID:chicago-marathon-2027@run.forefoot.org
+DTSTAMP:20261226T112403Z
+DTSTART;VALUE=DATE:20271010
+DTEND;VALUE=DATE:20271011
+SUMMARY:Chicago Marathon 2027
+DESCRIPTION:An Abbott World Marathon Major.\nOrganiser: Bank of America Ch
+ icago Marathon\nCheck with the organiser before you go: details change. B
+ ook only through the organiser's own page.\nTo check: application window 
+ closed\; charity and tour programmes only\; page metadata still shows the
+  2026 date\; Date read from the official site through a summary on 26 Dec
+  2026: confirm there before booking travel or entry.\nListed on Forefoot 
+ Run: https://run.forefoot.org/#ev-chicago-marathon-2027
+LOCATION:Chicago
+URL:https://www.chicagomarathon.com/
+END:VEVENT
+END:VCALENDAR

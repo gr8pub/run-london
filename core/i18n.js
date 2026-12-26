@@ -118,7 +118,7 @@ window.I18N = {
     vSocial: 'I will post a code on the official Instagram or social account', vWebsite: 'I will post a code on the official website',
     vDomain: 'I can reply from the event\'s official email address', vListed: 'I am named as organiser on the official page',
     kFix: 'A detail is wrong', kCancelled: 'A date is cancelled', kRemove: 'Please remove this listing', kSafety: 'Safety problem (unsafe, harassment, scam or fake)',
-    sfBtn: 'Report a safety problem', sfH: 'Report a safety problem: {x}',
+    sfBtn: 'Report a safety problem', invBtn: 'Invite a friend (WhatsApp)', invHi: 'Fancy coming to this with me?', invCheck: 'Check with the organiser before you go.', sfH: 'Report a safety problem: {x}',
     sfIntro: 'If anyone is in danger now, call 999. Tell us what happened, when, and who was involved if you know. Safety reports go to the top of the team\'s list; if there is a serious risk we hide the listing while we look into it. Your name is never shown publicly. You can also email clubs@forefoot.org.',
     ckByOrg: 'Details confirmed by the organiser on {x}', ckByTeam: 'Details checked by the Forefoot team on {x}', ckNot: 'Not confirmed in the last 90 days: check with the organiser before you go.', ckConfirm: 'Confirm these details are still right',
     titleCity: '{v} {c}', titleNear: '{v} near {c}', titleAny: '{v} near you',
