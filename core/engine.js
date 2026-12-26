@@ -1,4 +1,4 @@
-/* CORE v0.29 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.30 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 /* Refuse to run inside another site's frame (clickjacking). GitHub Pages cannot send a frame-ancestors header, so this guard does the job. */
 if (window.top !== window.self) { try { window.top.location.replace(window.location.href); } catch (e) { /* sandboxed */ } document.documentElement.textContent = ''; throw new Error('Forefoot will not run inside another site'); }
@@ -210,7 +210,8 @@ function mailFor(e, owned) {
 const FRESH_DAYS = 90;
 function freshLine(e) {
   const d = e.checked && /^\d{4}-\d{2}-\d{2}$/.test(e.checked) ? parseDay(e.checked) : null;
-  if (d && (Date.now() - d.getTime()) / DAYMS <= FRESH_DAYS) {
+  const age = d ? (today().getTime() - d.getTime()) / DAYMS : NaN;
+  if (d && !isNaN(age) && age >= 0 && age <= FRESH_DAYS) {   /* a future or impossible date never counts as checked */
     const when = d.toLocaleDateString(LOCALE, {day: 'numeric', month: 'short', year: 'numeric'});
     return `<p class="meta ckline ok">${esc(tr(e.checked_by === 'organiser' ? 'ckByOrg' : 'ckByTeam', {x: when}))}</p>`;
   }

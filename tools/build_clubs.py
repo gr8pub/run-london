@@ -81,8 +81,9 @@ for _ev in events:
 def fresh_text(ev):
     c = ev.get('checked') or ''
     if re.fullmatch(r'\d{4}-\d{2}-\d{2}', c):
-        d = dt.date.fromisoformat(c)
-        if (dt.date.today() - d).days <= 90:
+        try: d = dt.date.fromisoformat(c)
+        except ValueError: d = None
+        if d and 0 <= (dt.date.today() - d).days <= 90:
             who = 'the organiser' if ev.get('checked_by') == 'organiser' else 'the Forefoot team'
             return f'Details checked by {who} on {d.day} {d.strftime("%B %Y")}.'
     return 'Not confirmed in the last 90 days: check with the organiser before you go.'
