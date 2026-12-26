@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tokyo Marathon Foundation (Forefoot Run)
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:tokyo-marathon-2027@run.forefoot.org
+DTSTAMP:20261226T112758Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:Tokyo Marathon 2027
+DESCRIPTION:An Abbott World Marathon Major.\nOrganiser: Tokyo Marathon Fou
+ ndation\nCheck with the organiser before you go: details change. Book onl
+ y through the organiser's own page.\nTo check: entry: check the official 
+ site\; start place comes from a social caption shown on the page\; Date r
+ ead from the official site through a summary on 26 Dec 2026: confirm ther
+ e before booking travel or entry.\nListed on Forefoot Run: https://run.fo
+ refoot.org/#ev-tokyo-marathon-2027
+LOCATION:Tokyo Metropolitan Government Building\, Shinjuku\, Tokyo
+URL:https://www.marathon.tokyo/en/
+END:VEVENT
+END:VCALENDAR

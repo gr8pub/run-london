@@ -5,13 +5,24 @@
 Every listing says where its details came from and when they were checked. Always check with the organiser before you go.
 
 ## Clubs and organisers
+- [Bank of America Chicago Marathon](https://run.forefoot.org/clubs/bank-of-america-chicago-marathon/): 1 regular session
 - [Bermondsey Street Runners](https://run.forefoot.org/clubs/bermondsey-street-runners/): 3 regular sessions, 72 Bermondsey Street, Bermondsey
+- [Boston Athletic Association](https://run.forefoot.org/clubs/boston-athletic-association/): 1 regular session
 - [Canary Wharf Run Club](https://run.forefoot.org/clubs/canary-wharf-run-club/): 2 regular sessions, Canary Wharf
+- [Generali Berlin Marathon](https://run.forefoot.org/clubs/generali-berlin-marathon/): 1 regular session
+- [Great Run](https://run.forefoot.org/clubs/great-run/): 1 regular session, Newcastle
+- [Hackney Moves](https://run.forefoot.org/clubs/hackney-moves/): 1 regular session, Hackney
+- [London Landmarks Half Marathon](https://run.forefoot.org/clubs/london-landmarks-half-marathon/): 1 regular session
+- [London Marathon Events](https://run.forefoot.org/clubs/london-marathon-events/): 2 regular sessions
 - [London Social Runners](https://run.forefoot.org/clubs/london-social-runners/): 2 regular sessions, 2-24 Kensington High Street, South Bank
 - [On and Friday Night Lights](https://run.forefoot.org/clubs/on-and-friday-night-lights/): 1 regular session, Canary Wharf
 - [parkrun](https://run.forefoot.org/clubs/parkrun/): 1 regular session, Burdett Road
+- [Royal Parks Half Marathon](https://run.forefoot.org/clubs/royal-parks-half-marathon/): 1 regular session
 - [Swifty Mondays](https://run.forefoot.org/clubs/swifty-mondays/): 1 regular session, 10 Gainsford Street
+- [Tokyo Marathon Foundation](https://run.forefoot.org/clubs/tokyo-marathon-foundation/): 1 regular session, Shinjuku
 
 ## Data
 - [All listings as JSON](https://run.forefoot.org/events.json)
+- [Calendar feed (iCalendar)](https://run.forefoot.org/calendar.ics)
+- [This week](https://run.forefoot.org/this-week/)
 - [About, privacy and terms](https://run.forefoot.org/about.html)

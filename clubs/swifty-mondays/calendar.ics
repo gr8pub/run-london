@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Swifty Mondays (Forefoot Run)
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:swifty-mondays@run.forefoot.org
+DTSTAMP:20261226T112758Z
+DTSTART;TZID=Europe/London:20261228T190000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Swifty Mondays\, 6k along the Thames
+DESCRIPTION:A free social run of about 6k along the Thames\, then a drink 
+ nearby.\nOrganiser: Swifty Mondays\nCheck with the organiser before you g
+ o: details change. Book only through the organiser's own page.\nTo check:
+  From the Living360 guide to free London run clubs (living360.uk)\, not t
+ he club's own page: check with the club before going\nListed on Forefoot 
+ Run: https://run.forefoot.org/#ev-swifty-mondays
+LOCATION:The Dean Swift\, 10 Gainsford Street\, SE1 2NE\, London
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:London Landmarks Half Marathon (Forefoot Run)
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:london-landmarks-half-2027@run.forefoot.org
+DTSTAMP:20261226T112758Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:London Landmarks Half Marathon 2027
+DESCRIPTION:A central London half marathon.\nOrganiser: London Landmarks H
+ alf Marathon\nCheck with the organiser before you go: details change. Boo
+ k only through the organiser's own page.\nTo check: entry: check the offi
+ cial site\; start point and time not on the page read\; Date read from th
+ e official site through a summary on 26 Dec 2026: confirm there before bo
+ oking travel or entry.\nListed on Forefoot Run: https://run.forefoot.org/
+ #ev-london-landmarks-half-2027
+LOCATION:London
+URL:https://www.llhm.co.uk/
+END:VEVENT
+END:VCALENDAR

@@ -81,8 +81,9 @@ for _ev in events:
 def fresh_text(ev):
     c = ev.get('checked') or ''
     if re.fullmatch(r'\d{4}-\d{2}-\d{2}', c):
-        d = dt.date.fromisoformat(c)
-        if (dt.date.today() - d).days <= 90:
+        try: d = dt.date.fromisoformat(c)
+        except ValueError: d = None
+        if d and 0 <= (dt.date.today() - d).days <= 90:
             who = 'the organiser' if ev.get('checked_by') == 'organiser' else 'the Forefoot team'
             return f'Details checked by {who} on {d.day} {d.strftime("%B %Y")}.'
     return 'Not confirmed in the last 90 days: check with the organiser before you go.'
@@ -97,6 +98,73 @@ def post_kind(u):
     if re.match(r'^https://(www\.)?instagram\.com/(p|reel)/[\w-]{5,40}', u): return 'Instagram'
     if re.match(r'^https://(www\.)?tiktok\.com/@[\w.-]+/video/\d{8,25}', u): return 'TikTok'
     return None
+
+
+# Calendar feeds (v0.31): one for the whole site and one per club, so people can subscribe in Google, Apple or Outlook calendars.
+# Weekly sessions become a weekly repeat in London time; one-off races become all-day entries. Text is escaped and lines folded (RFC 5545).
+BYDAY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA']
+VTZ = ['BEGIN:VTIMEZONE', 'TZID:Europe/London', 'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0000', 'TZOFFSETTO:+0100', 'TZNAME:BST', 'DTSTART:19700329T010000',
+       'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT', 'BEGIN:STANDARD', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0000', 'TZNAME:GMT',
+       'DTSTART:19701025T020000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD', 'END:VTIMEZONE']
+def ics_text(t):
+    t = re.sub(r'[\x00-\x08\x0b-\x1f\x7f]', ' ', str(t or ''))
+    return t.replace('\\', '\\\\').replace(';', '\\;').replace(',', '\\,').replace('\r', '').replace('\n', '\\n')
+def ics_fold(line):
+    b = line.encode('utf-8'); out = []
+    while len(b) > 74:
+        cut = 74
+        while cut > 0 and (b[cut] & 0xC0) == 0x80: cut -= 1
+        out.append(b[:cut].decode('utf-8')); b = b' ' + b[cut:]
+    out.append(b.decode('utf-8')); return '\r\n'.join(out)
+def hm(t):
+    return re.fullmatch(r'([01]\d|2[0-3]):([0-5]\d)', t or '')
+def ics_event(ev, stamp):
+    L = ['BEGIN:VEVENT', f"UID:{ev['id']}@{SITE}.forefoot.org", f'DTSTAMP:{stamp}']
+    where = ', '.join(x for x in [ev.get('venue'), ev.get('address'), ev.get('postcode'), ev.get('city')] if x)
+    days = weekdays(ev)
+    if days:
+        first = next_dates(ev, today, n=1, horizon=400)
+        if not first: return []
+        d0 = first[0]; st = hm(ev.get('start'))
+        if st:
+            L.append(f"DTSTART;TZID=Europe/London:{d0:%Y%m%d}T{st.group(1)}{st.group(2)}00")
+            en = hm(ev.get('end'))
+            if en: L.append(f"DTEND;TZID=Europe/London:{d0:%Y%m%d}T{en.group(1)}{en.group(2)}00" if en.group(0) > st.group(0) else f"DURATION:PT{((int(en.group(1)) + 24) * 60 + int(en.group(2)) - int(st.group(1)) * 60 - int(st.group(2)))}M")
+            else: L.append('DURATION:PT1H')
+        else:
+            L.append(f'DTSTART;VALUE=DATE:{d0:%Y%m%d}')
+        rule = 'RRULE:FREQ=WEEKLY;BYDAY=' + ','.join(BYDAY[d] for d in days)
+        r = ev.get('rule') or {}
+        if r.get('until'): rule += ';UNTIL=' + r['until'].replace('-', '') + 'T235959Z'
+        L.append(rule)
+        for c in ev.get('cancelled') or []:
+            if re.fullmatch(r'\d{4}-\d{2}-\d{2}', c):
+                L.append(f"EXDATE;TZID=Europe/London:{c.replace('-', '')}T{st.group(1)}{st.group(2)}00" if st else f"EXDATE;VALUE=DATE:{c.replace('-', '')}")
+    elif ev.get('date'):
+        try: d0 = dt.date.fromisoformat(ev['date'])
+        except ValueError: return []
+        try: d_last = dt.date.fromisoformat(ev['until']) if ev.get('until') else d0
+        except ValueError: d_last = d0
+        if d_last < d0: d_last = d0
+        if d_last < today - dt.timedelta(days=1): return []
+        d1 = d_last + dt.timedelta(days=1)
+        L += [f'DTSTART;VALUE=DATE:{d0:%Y%m%d}', f'DTEND;VALUE=DATE:{d1:%Y%m%d}']
+    else:
+        return []
+    desc = [ev.get('detail') or '', 'Organiser: ' + (ev.get('organiser') or 'not confirmed'),
+            'Check with the organiser before you go: details change. Book only through the organiser\'s own page.']
+    if ev.get('checks'): desc.append('To check: ' + '; '.join(ev['checks']))
+    desc.append(f"Listed on {NAME}: {BASE}/#ev-{ev['id']}")
+    L += [ics_fold('SUMMARY:' + ics_text(ev.get('title'))), ics_fold('DESCRIPTION:' + ics_text('\n'.join(x for x in desc if x)))]
+    if where: L.append(ics_fold('LOCATION:' + ics_text(where)))
+    if re.fullmatch(r'https://[^\s<>"]{4,300}', ev.get('link') or ''): L.append(ics_fold('URL:' + ev['link']))
+    L.append('END:VEVENT'); return L
+def ics_calendar(evs, title):
+    stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+    L = ['BEGIN:VCALENDAR', 'VERSION:2.0', f'PRODID:-//Forefoot//{SITE} calendar//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+         ics_fold('X-WR-CALNAME:' + ics_text(title)), 'X-WR-TIMEZONE:Europe/London', 'REFRESH-INTERVAL;VALUE=DURATION:P1D', 'X-PUBLISHED-TTL:P1D'] + VTZ
+    for ev in evs: L += ics_event(ev, stamp)
+    L.append('END:VCALENDAR'); return '\r\n'.join(L) + '\r\n'
 
 for slug_, row in load_profiles().items():
     x = extra.setdefault(slug_, {})
@@ -222,6 +290,7 @@ for s, c in sorted(clubs.items()):
     bio = x.get('bio') or (f"{name} is a London {KIND} with {len(sessions)} regular {'session' if len(sessions) == 1 else 'sessions'} on Forefoot"
                            + (f": {', '.join(styles)}" if styles and SITE == 'dance' else '') + (f", in {', '.join(areas)}" if areas else '') + '.')
     desc = f"{name}: {bio} Times, places, prices and links, free on Forefoot."[:300]
+    links = {k: v for k, v in links.items() if isinstance(v, str) and re.fullmatch(r'https://[^\s<>"]{4,300}', v)}   # only https, no spaces or control characters
     btns = ''.join(f'<a class="linkbtn" href="{e(links[k])}" rel="noopener noreferrer" target="_blank">{e(lbl)}</a>' for k, lbl in LINK_LABELS if k in links)
     rows, upcoming, ld_events = [], [], []
     for ev in sessions:
@@ -260,11 +329,14 @@ for s, c in sorted(clubs.items()):
                 f'<a href="{e(p["url"])}" rel="nofollow ugc noopener noreferrer">Open on {e(k)}</a></li>')
     posts_html = (f'<ul class="clubposts">{"".join(post_li(p) for p in cposts[:6])}</ul>' if cposts else
                   f'<p>No posts yet. Been to a session? Share your Instagram, TikTok or YouTube post from the <a href="/#ev-{e(sessions[0]["id"])}">session card</a> and others can vote on it.</p>')
-    qr_html = ''
+    os.makedirs(os.path.join(ROOT, 'clubs', s), exist_ok=True)
+    with open(os.path.join(ROOT, 'clubs', s, 'calendar.ics'), 'w', encoding='utf-8', newline='') as fh: fh.write(ics_calendar(c['events'], f'{name} ({NAME})'))
+    qr_html = (f'<section><h2>Add to your calendar</h2><p><a class="linkbtn" href="calendar.ics" download="{e(s)}.ics">Download this club\'s sessions</a> '
+               f'To get updates automatically, subscribe in Google, Apple or Outlook Calendar using this address: <code>{e(BASE)}/clubs/{e(s)}/calendar.ics</code></p></section>')
     if segno:
         os.makedirs(os.path.join(ROOT, 'clubs', s), exist_ok=True)
         segno.make(f'{BASE}/clubs/{s}/', error='m').save(os.path.join(ROOT, 'clubs', s, 'qr.svg'), scale=8, border=4, dark='#1d1720', title=f'{name} on Forefoot')
-        qr_html = (f'<section><h2>Poster QR code</h2><div class="clubqr"><img src="qr.svg" alt="QR code linking to this page" width="140" height="140">'
+        qr_html += (f'<section><h2>Poster QR code</h2><div class="clubqr"><img src="qr.svg" alt="QR code linking to this page" width="140" height="140">'
                    f'<p>Put this on posters, flyers or your website: it opens this page. <a href="qr.svg" download="{e(s)}-forefoot-qr.svg">Download the QR code</a> (SVG, prints sharp at any size).</p></div></section>')
     body = header(name, bio, x.get('logo')) + f'''
 <main class="wrap clubmain">
@@ -298,8 +370,41 @@ os.makedirs(os.path.join(ROOT, 'clubs'), exist_ok=True)
 open(os.path.join(ROOT, 'clubs', 'index.html'), 'w', encoding='utf-8').write(page(f"All clubs · {NAME}", f"London {NOUN}: every club and organiser on {NAME}, with times, places and links.", f'{BASE}/clubs/', dir_body,
      {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'{BASE}/clubs/{s}/', 'name': n} for i, (s, n, *_ ) in enumerate(sorted(built, key=lambda t: t[1].lower()))]}))
 
+
+# Whole-site feed and a "this week" page with a ready-to-copy message for WhatsApp groups (no scripts on this page).
+with open(os.path.join(ROOT, 'calendar.ics'), 'w', encoding='utf-8', newline='') as fh: fh.write(ics_calendar(events, NAME))
+week = []
+for ev in events:
+    for d in next_dates(ev, today, n=7, horizon=7):
+        if today <= d <= today + dt.timedelta(days=6): week.append((d, ev.get('start') or '99:99', ev))
+week.sort(key=lambda t: (t[0], t[1]))
+DAYNAME = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+msg_lines = [f'{NAME}: this week ({today.day} {today:%B} to {(today + dt.timedelta(days=6)).day} {(today + dt.timedelta(days=6)):%B})', '']
+html_days = []; cur = None
+for wi, (d, _, ev) in enumerate(week):
+    if d != cur:
+        cur = d; label = f'{DAYNAME[d.weekday()]} {d.day} {d:%B}'
+        msg_lines += ['', label]; html_days.append(f'<h2>{e(label)}</h2><ul class="clubdates">')
+    t = ev.get('start') or ''
+    one = lambda v: re.sub(r'\s+', ' ', str(v or '')).strip()[:120]
+    msg_lines.append(f"- {one(t) + ' ' if t else ''}{one(ev.get('title'))}{' (' + one(ev['organiser']) + ')' if ev.get('organiser') else ''}")
+    html_days.append(f"<li><b>{e(t)}</b> <a href=\"/#ev-{e(ev['id'])}\">{e(ev.get('title'))}</a>{' · ' + e(ev['organiser']) if ev.get('organiser') else ''}</li>")
+    nxt = week[wi + 1][0] if wi + 1 < len(week) else None
+    if nxt != d: html_days.append('</ul>')
+msg_lines += ['', f'Details, maps and changes: {BASE}/', 'Always check with the organiser before you go.']
+msg = '\n'.join(msg_lines)
+week_body = header(f'This week on {NAME}', f'{len(week)} sessions in the next 7 days. Built each night from the calendar.') + f"""<main>
+<section><h2>Share with your group</h2><p>Copy this message into WhatsApp, Signal or an email. It contains no tracking.</p>
+<textarea class="weekmsg" readonly rows="12" aria-label="Message to copy">{e(msg)}</textarea></section>
+{''.join(html_days) if week else '<p>Nothing listed for the next 7 days.</p>'}
+<section><h2>Never miss a session</h2><p>Subscribe to the whole calendar: <code>{e(BASE)}/calendar.ics</code> (Google, Apple or Outlook Calendar: add by URL).</p></section>
+</main>
+{FOOT}"""
+os.makedirs(os.path.join(ROOT, 'this-week'), exist_ok=True)
+open(os.path.join(ROOT, 'this-week', 'index.html'), 'w', encoding='utf-8').write(page(f'This week · {NAME}', f'London {NOUN} in the next 7 days, ready to share.', f'{BASE}/this-week/', week_body))
+
 # sitemap, robots, llms.txt
-urls = ['/', '/clubs/', '/about.html', '/roles.html'] + [f'/clubs/{s}/' for s, *_ in built]
+urls = ['/', '/clubs/', '/this-week/', '/about.html', '/roles.html'] + [f'/clubs/{s}/' for s, *_ in built]
 open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{today.isoformat()}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /admin.html\n\nSitemap: {BASE}/sitemap.xml\n')
@@ -313,6 +418,8 @@ Every listing says where its details came from and when they were checked. Alway
 """ + ''.join(f"- [{n}]({BASE}/clubs/{s}/): {k} regular {'session' if k == 1 else 'sessions'}{', ' + ', '.join(a) if a else ''}\n" for s, n, k, st, a in sorted(built, key=lambda t: t[1].lower())) + f"""
 ## Data
 - [All listings as JSON]({BASE}/events.json)
+- [Calendar feed (iCalendar)]({BASE}/calendar.ics)
+- [This week]({BASE}/this-week/)
 - [About, privacy and terms]({BASE}/about.html)
 """)
 print(f'{SITE}: built {len(built)} club pages, directory, sitemap ({len(urls)} URLs), robots.txt, llms.txt')
