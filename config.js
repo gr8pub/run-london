@@ -15,7 +15,7 @@ window.SITE = {
   pin: '#1f6f78',
   styleWord: 'Run types',
   distances: true,
-  styles: {parkrun: 'parkrun', club: 'Club run', social: 'Social run', race: 'Race or event', track: 'Track session', trail: 'Trail'},
+  styles: {parkrun: 'parkrun', club: 'Club run', social: 'Social run', race: 'Race or event', world: 'Major race worldwide', track: 'Track session', trail: 'Trail'},
   keywords: {parkrun: 'parkrun', 'run club': 'club', 'social run': 'social', race: 'race', track: 'track', trail: 'trail', intervals: 'track'},
   defaultHours: 1,
   placeLabel: 'Meets at',
