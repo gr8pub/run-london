@@ -264,3 +264,13 @@ dialog#guide a{color:#1f6f78}
 .clubposts{list-style:none;padding:0;display:grid;gap:10px}
 .clubposts li{border:1px dashed var(--line);border-radius:10px;padding:10px}
 .wallpost .tag,.mpost .tag{justify-self:start}
+/* Freshness and safety (v0.27) */
+.ckline{font-size:13px;color:#5c4f55}
+.ckline.ok{color:#2f6b3a}
+.safetynote{background:#fff4e5;color:#1d1720;border-left:4px solid #c63c20;padding:10px 12px;border-radius:6px}
+.linkbtn.safety{color:#a3301a}
+.clubqr{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.clubqr img{width:140px;height:140px;background:#fff;padding:6px;border-radius:8px}
+/* Trust notes (v0.29) */
+.trustnote{font-size:13px;color:#1d1720;background:#f1eef8;border-left:4px solid #6b5ba8;padding:8px 10px;border-radius:6px;margin:6px 0}
+.claimflag{background:#fff4e5;color:#1d1720;border-left:4px solid #c63c20;padding:8px 10px;border-radius:6px;margin:6px 0;font-size:14px}
