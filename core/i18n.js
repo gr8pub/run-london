@@ -48,7 +48,7 @@ window.I18N = {
     cpSave: 'Save club page', cpWhen: 'Changes appear on your club page overnight.', cpView: 'See your club page', cpBadLink: 'The {x} link must start with https://',
     cpNotYours: 'Only the club\'s owner, co-hosts or a site admin can edit this page.',
     lgH: 'Club logo', lgFile: 'Choose a logo', lgHint: 'PNG, JPEG or WebP. We shrink it to 400 px and remove photo details such as location.',
-    showAll: 'Show all events', shareEv: 'Share this event', picBtn: 'Add a picture', picAlt: 'Picture for {x}', calPicture: 'Poster: {x}',
+    showAll: 'Show all events', shareEv: 'Share this event', shareView: 'Share {x}', thisPage: 'this page', picBtn: 'Add a picture', picAlt: 'Picture for {x}', calPicture: 'Poster: {x}',
     picH: 'Picture for {x}', picIntro: 'Premium feature, free to try for 30 days. Your poster or photo shows on the event, on its share link (updated overnight) and as a link in calendar entries. Some calendar apps do not show pictures at all.',
     picRights: 'We own this picture or have permission to use it, and the people in it agreed.', picUpload: 'Upload picture', picRemove: 'Remove picture', picHint: 'JPG, PNG or WebP. A wide picture looks best.',
     picSaved: 'Picture saved.', picRemoved: 'Picture removed.', picStats: '"Add to calendar" taps in the last 30 days: {n}. A tap is not proof it was saved.',

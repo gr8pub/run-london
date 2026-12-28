@@ -6,7 +6,7 @@ Reads config.js (site, name, domain), events.json and clubs.json (optional extra
 Pages are plain HTML with no scripts, so search engines and AI crawlers can read them as they are.
 A GitHub Action reruns this every night so the "next dates" stay current.
 """
-import datetime as dt, html, json, os, re, shutil
+import datetime as dt, html, json, os, re, shutil, urllib.parse
 from zoneinfo import ZoneInfo
 
 LON = ZoneInfo('Europe/London')
@@ -459,6 +459,19 @@ def load_pics():
         print('event pictures not loaded:', type(ex).__name__)
         return {}
 PICS = load_pics()
+# One small page per city, so a forwarded city link shows that city on its preview card, then opens the calendar on it.
+shutil.rmtree(os.path.join(ROOT, 'in'), ignore_errors=True)
+for city in sorted({ev.get('city') for ev in events if ev.get('city')}):
+    cs = slug(city)
+    if not cs: continue
+    to = '/?city=' + urllib.parse.quote(city)
+    title, desc = f'{NAME}: {city}', f'What is on in {city}: a free calendar and map. Check with the organiser before you go.'
+    body = header(f'{NAME}: {city}', desc) + f'''
+<main class="wrap clubmain"><p><a class="linkbtn" href="{e(to)}">Open the {e(city)} calendar</a></p></main>
+<script src="/core/go.js" data-to="{e(to)}"></script>
+{FOOT}'''
+    os.makedirs(os.path.join(ROOT, 'in', cs), exist_ok=True)
+    open(os.path.join(ROOT, 'in', cs, 'index.html'), 'w', encoding='utf-8').write(page(title, desc, f'{BASE}/in/{cs}/', body).replace("script-src 'none'", "script-src 'self'"))
 shutil.rmtree(os.path.join(ROOT, 'e'), ignore_errors=True)
 for ev in events:
     i = ev.get('id') or ''

@@ -619,6 +619,41 @@ async function loadPics() {
   try { const r = await withTimeout(SB.from('event_promo').select('event_id,image_at').eq('site', SITE.site), 8000); if (!r.error) PICS = Object.fromEntries(r.data.filter(x => x.image_at).map(x => [x.event_id, x.image_at])); } catch (e) { /* pictures are extras */ }
 }
 let renderSeq = 0, ALL_CITIES = false, CHOSEN = '';
+/* The address always carries the view on screen, so a copied or forwarded link opens the same city or area. */
+let LINKED = false, SAVED_PICKED = [], SAVED_ALL = false, CITY_PAGES = new Set();
+const citySlug = c => fold(c).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+function viewParams(base) {
+  const p = new URLSearchParams(base), city = $('city').value;
+  ['city', 'near', 'within', 'style'].forEach(k => p.delete(k));
+  if (city) p.set('city', city); else if (ALL_CITIES) p.set('city', 'all');
+  if (near && near.share) { p.set('near', near.share); if ($('radius')) p.set('within', $('radius').value); }
+  if (picked.size) p.set('style', [...picked].join(','));
+  return p;
+}
+function shareViewUrl() {
+  const p = viewParams(''), city = $('city').value, home = SITE.siteUrl || location.origin + location.pathname;
+  if (CITY_PAGES.has(city) && !p.has('near') && !p.has('style')) return `${home}in/${citySlug(city)}/`;
+  const q = p.toString(); return q ? `${home}?${q}` : home;
+}
+function syncView() {
+  const q = viewParams(location.search).toString(), want = location.pathname + (q ? '?' + q : '') + location.hash;
+  if (want !== location.pathname + location.search + location.hash) history.replaceState(null, '', want);
+  const b = document.getElementById('shareView');
+  if (b) b.textContent = tr('shareView', {x: $('city').value || tr('thisPage')});
+}
+function addShareView() {
+  const row = document.querySelector('.nearRow'); if (!row) return;
+  const b = document.createElement('button'); b.type = 'button'; b.id = 'shareView';
+  b.addEventListener('click', async () => {
+    const url = shareViewUrl();
+    try {
+      if (navigator.share && matchMedia('(max-width:860px)').matches) await navigator.share({title: document.title, url});
+      else { await navigator.clipboard.writeText(url); b.textContent = tr('copied'); setTimeout(syncView, 2000); }
+    } catch (err) { if (err && err.name !== 'AbortError') prompt(tr('thisPage'), url); }
+  });
+  row.append(b);
+}
+
 async function render() {
   const seq = ++renderSeq;
   const cal = VIEW === 'cal';
@@ -633,7 +668,8 @@ async function render() {
   renderPick(); renderWall();
   $('nearNote').textContent = near ? tr('nearNote', {x: near.label}) + (hidden ? ' ' + (hidden === 1 ? tr('nearHiddenOne') : tr('nearHidden', {n: hidden})) : '') : '';
   if (!$('mapPane').classList.contains('hide') || matchMedia('(min-width:861px)').matches) renderMap(rows).then(() => map && map.invalidateSize());
-  if (READY && !DEEP) store.set(SITE.key + '-ui', {when: $('when').value, pickCity: CHOSEN, allCities: ALL_CITIES, picked: [...picked], view: VIEW, vv: 2, calMode: CAL.mode});   /* never save before start() has read the saved choices */
+  if (READY && !DEEP) store.set(SITE.key + '-ui', {when: $('when').value, pickCity: CHOSEN, allCities: SAVED_ALL, picked: LINKED ? SAVED_PICKED : [...picked], view: VIEW, vv: 2, calMode: CAL.mode});   /* never save before start() has read the saved choices */
+  if (READY && !DEEP && !DEMO) syncView();
 }
 
 /* Paste reader: simple rules, a draft only. */
@@ -713,21 +749,32 @@ async function start() {
   if (ui.when) $('when').value = ui.when;
   CHOSEN = ui.pickCity || '';   /* only a city picked in the menu is remembered, not one opened from a link */
   if (CHOSEN && cities.includes(CHOSEN)) $('city').value = CHOSEN;
-  const qCity = new URLSearchParams(location.search).get('city');
-  if (qCity) {
+  const params = new URLSearchParams(location.search), qCity = params.get('city'), qNear = params.get('near');
+  if (qCity && qCity.toLowerCase() === 'all') $('city').value = '';
+  else if (qCity) {
     const hit = cities.find(c => c.toLowerCase() === qCity.trim().toLowerCase());
     if (hit) $('city').value = hit;
     else if ($('near')) { $('near').value = qCity.slice(0, 60); setTimeout(goNear, 0); }
   }
   /* Open on one city, London unless the device's time zone says otherwise (nothing is sent anywhere). "Everywhere" is kept only when the visitor picked it. */
-  ALL_CITIES = !!ui.allCities;
-  $('city').addEventListener('change', () => { CHOSEN = $('city').value; ALL_CITIES = !CHOSEN; }, true);
-  if (!CHOSEN && !ALL_CITIES && !qCity && !location.hash) {
+  ALL_CITIES = qCity && qCity.toLowerCase() === 'all' ? true : !!ui.allCities;
+  SAVED_ALL = !!ui.allCities;
+  $('city').addEventListener('change', () => { CHOSEN = $('city').value; ALL_CITIES = SAVED_ALL = !CHOSEN; }, true);
+  if (!CHOSEN && !ALL_CITIES && !qCity && !qNear && !location.hash) {
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const home = {'Europe/London': 'London', 'Europe/Paris': 'Paris', 'Asia/Hong_Kong': 'Hong Kong', 'Asia/Singapore': 'Singapore'}[zone] || SITE.homeCity;
     if (home && cities.includes(home)) $('city').value = home;
   }
-  (ui.picked || []).filter(s => used.includes(s)).forEach(s => picked.add(s));
+  /* A shared link shows the sharer's styles for this visit; the visitor's own saved styles are kept until they tap one. */
+  SAVED_PICKED = ui.picked || []; LINKED = !!(qCity || qNear || params.get('style'));
+  (LINKED ? (params.get('style') || '').split(',') : SAVED_PICKED).filter(s => used.includes(s)).forEach(s => picked.add(s));
+  CITY_PAGES = new Set(EVENTS.filter(e => STATIC_IDS.has(e.id)).map(e => e.city).filter(Boolean));
+  if (qNear && $('near')) {
+    $('near').value = qNear.slice(0, 60);
+    const w = params.get('within'); if (w && $('radius') && [...$('radius').options].some(o => o.value === w)) $('radius').value = w;
+    setTimeout(goNear, 0);
+  }
+  if (!DEMO) addShareView();
   document.querySelectorAll('[data-style]').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.style)));
   if (matchMedia('(max-width:860px)').matches) $('mapPane').classList.add('hide');
   VIEW = ((ui.view === 'list' && ui.vv === 2) || /^#ev-/.test(location.hash)) ? 'list' : 'cal';   /* month calendar is the default; only a List choice made by tapping List (vv 2, from v0.28) is kept, so visitors stuck in List by an old deep link start on the calendar again */
@@ -777,6 +824,7 @@ document.addEventListener('click', e => {
   if (b.dataset.style) {
     const s = b.dataset.style;
     picked.has(s) ? picked.delete(s) : picked.add(s);
+    LINKED = false;
     b.setAttribute('aria-pressed', picked.has(s));
     render();
   } else if (b.dataset.save) {
@@ -808,7 +856,9 @@ document.addEventListener('click', e => {
 async function goNear() {
   const q = $('near').value; if (!q.trim()) { clearNear(); return; }
   $('nearNote').textContent = tr('nearLooking');
-  try { const p = await resolvePlace(q); if (!p) { $('nearNote').textContent = tr('nearNotFound'); return; } near = p; $('nearClear').hidden = false; $('sortBy').value = 'near'; render(); }
+  try { const p = await resolvePlace(q); if (!p) { $('nearNote').textContent = tr('nearNotFound'); return; } near = p;
+    /* Only what was typed goes into the link, and a full postcode is cut to its district (E14), so a shared link never carries a home address. */
+    const full = q.replace(/\s+/g, '').toUpperCase().match(/^([A-Z]{1,2}\d[A-Z\d]?)\d[A-Z]{2}$/); near.share = full ? full[1] : q.trim(); $('nearClear').hidden = false; $('sortBy').value = 'near'; render(); }
   catch (e) { $('nearNote').textContent = tr('nearOffline'); }
 }
 function clearNear() { near = null; $('near').value = ''; $('nearClear').hidden = true; $('sortBy').value = 'date'; render(); }
