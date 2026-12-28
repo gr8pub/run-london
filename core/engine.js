@@ -600,7 +600,7 @@ function renderWall() {
   box.hidden = false;
 }
 
-let renderSeq = 0, ALL_CITIES = false;
+let renderSeq = 0, ALL_CITIES = false, CHOSEN = '';
 async function render() {
   const seq = ++renderSeq;
   const cal = VIEW === 'cal';
@@ -612,7 +612,7 @@ async function render() {
   renderPick(); renderWall();
   $('nearNote').textContent = near ? tr('nearNote', {x: near.label}) + (hidden ? ' ' + (hidden === 1 ? tr('nearHiddenOne') : tr('nearHidden', {n: hidden})) : '') : '';
   if (!$('mapPane').classList.contains('hide') || matchMedia('(min-width:861px)').matches) renderMap(rows).then(() => map && map.invalidateSize());
-  if (READY && !DEEP) store.set(SITE.key + '-ui', {when: $('when').value, city: $('city').value, allCities: ALL_CITIES, picked: [...picked], view: VIEW, vv: 2, calMode: CAL.mode});   /* never save before start() has read the saved choices */
+  if (READY && !DEEP) store.set(SITE.key + '-ui', {when: $('when').value, pickCity: CHOSEN, allCities: ALL_CITIES, picked: [...picked], view: VIEW, vv: 2, calMode: CAL.mode});   /* never save before start() has read the saved choices */
 }
 
 /* Paste reader: simple rules, a draft only. */
@@ -689,7 +689,8 @@ async function start() {
   const cities = [...new Set(EVENTS.flatMap(e => [e.city, ...(e.changes || []).map(c => c.city)]).filter(Boolean))].sort();
   $('city').innerHTML = '<option value="">Everywhere</option>' + cities.map(c => `<option>${esc(c)}</option>`).join('');
   if (ui.when) $('when').value = ui.when;
-  if (ui.city && cities.includes(ui.city)) $('city').value = ui.city;
+  CHOSEN = ui.pickCity || '';   /* only a city picked in the menu is remembered, not one opened from a link */
+  if (CHOSEN && cities.includes(CHOSEN)) $('city').value = CHOSEN;
   const qCity = new URLSearchParams(location.search).get('city');
   if (qCity) {
     const hit = cities.find(c => c.toLowerCase() === qCity.trim().toLowerCase());
@@ -698,8 +699,8 @@ async function start() {
   }
   /* Open on one city, London unless the device's time zone says otherwise (nothing is sent anywhere). "Everywhere" is kept only when the visitor picked it. */
   ALL_CITIES = !!ui.allCities;
-  $('city').addEventListener('change', () => { ALL_CITIES = !$('city').value; }, true);
-  if (!ui.city && !ALL_CITIES && !qCity && !location.hash) {
+  $('city').addEventListener('change', () => { CHOSEN = $('city').value; ALL_CITIES = !CHOSEN; }, true);
+  if (!CHOSEN && !ALL_CITIES && !qCity && !location.hash) {
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const home = {'Europe/London': 'London', 'Europe/Paris': 'Paris', 'Asia/Hong_Kong': 'Hong Kong', 'Asia/Singapore': 'Singapore'}[zone] || SITE.homeCity;
     if (home && cities.includes(home)) $('city').value = home;
