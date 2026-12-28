@@ -302,6 +302,22 @@ function renderList(rows) {
   $('list').innerHTML = html;
 }
 
+/* Times are always the local time of the city the session is in. */
+const CITY_INFO = {London: {ll: [51.509, -0.118]}, Manchester: {ll: [53.48, -2.244]}, Birmingham: {ll: [52.48, -1.9]}, Bristol: {ll: [51.455, -2.59]}, Edinburgh: {ll: [55.953, -3.19]},
+  Paris: {tz: 'Europe/Paris', ll: [48.857, 2.352]}, Berlin: {tz: 'Europe/Berlin', ll: [52.52, 13.405]}, Hamburg: {tz: 'Europe/Berlin', ll: [53.55, 9.99]}, Barcelona: {tz: 'Europe/Madrid', ll: [41.39, 2.17]},
+  Helsinki: {tz: 'Europe/Helsinki', ll: [60.17, 24.94]}, Poznan: {tz: 'Europe/Warsaw', ll: [52.41, 16.93]}, Yerevan: {tz: 'Asia/Yerevan', ll: [40.18, 44.51]},
+  'Hong Kong': {tz: 'Asia/Hong_Kong', ll: [22.302, 114.177]}, Singapore: {tz: 'Asia/Singapore', ll: [1.303, 103.835]}, Tokyo: {tz: 'Asia/Tokyo', ll: [35.68, 139.76]},
+  Toronto: {tz: 'America/Toronto', ll: [43.65, -79.38]}, Boston: {tz: 'America/New_York', ll: [42.36, -71.06]}, Miami: {tz: 'America/New_York', ll: [25.76, -80.19]},
+  Chicago: {tz: 'America/Chicago', ll: [41.88, -87.63]}, Austin: {tz: 'America/Chicago', ll: [30.27, -97.74]}, 'Los Angeles': {tz: 'America/Los_Angeles', ll: [34.05, -118.24]}};
+const tzOf = ev => ev.tz || (CITY_INFO[ev.city] || {}).tz || SITE.tz || 'Europe/London';
+/* "+08:00" for a wall-clock time in a zone, so calendars that need an offset get the right one. */
+function tzOffset(tz, d) {
+  try {
+    const p = new Intl.DateTimeFormat('en-US', {timeZone: tz, timeZoneName: 'longOffset'}).formatToParts(d).find(x => x.type === 'timeZoneName').value;
+    return p.replace('GMT', '') || '+00:00';
+  } catch (e) { return ''; }
+}
+
 /* Calendar links: Google, Outlook, and a file for Apple and every other calendar app. */
 const pad = n => String(n).padStart(2, '0');
 function times(ev, day) {
@@ -330,13 +346,13 @@ function calText(ev, t) { return calLines(ev, t).join('\n'); }
 const where = ev => [ev.venue, ev.address, ev.postcode, ev.city].filter(Boolean).join(', ');
 function googleUrl(ev, day, weekly) {
   const t = times(ev, day);
-  const q = new URLSearchParams({action: 'TEMPLATE', text: ev.title, dates: `${stamp(t.s, t.allDay)}/${stamp(t.e, t.allDay)}`, details: calText(ev, t), location: where(ev), ctz: SITE.tz || 'Europe/London'});
+  const q = new URLSearchParams({action: 'TEMPLATE', text: ev.title, dates: `${stamp(t.s, t.allDay)}/${stamp(t.e, t.allDay)}`, details: calText(ev, t), location: where(ev), ctz: tzOf(ev)});
   if (weekly) q.set('recur', 'RRULE:FREQ=WEEKLY' + (ev.rule && ev.rule.until ? ';UNTIL=' + ev.rule.until.replace(/-/g, '') : ''));
   return 'https://calendar.google.com/calendar/render?' + q.toString();
 }
 function outlookUrl(ev, day) {
   const t = times(ev, day);
-  const q = new URLSearchParams({path: '/calendar/action/compose', rru: 'addevent', subject: ev.title, startdt: t.allDay ? day : isoLocal(t.s), enddt: t.allDay ? ymd(t.e) : isoLocal(t.e), location: where(ev), body: calText(ev, t)});
+  const q = new URLSearchParams({path: '/calendar/action/compose', rru: 'addevent', subject: ev.title, startdt: t.allDay ? day : isoLocal(t.s) + tzOffset(tzOf(ev), t.s), enddt: t.allDay ? ymd(t.e) : isoLocal(t.e) + tzOffset(tzOf(ev), t.e), location: where(ev), body: calText(ev, t)});
   if (t.allDay) q.set('allday', 'true');
   return 'https://outlook.live.com/calendar/0/deeplink/compose?' + q.toString();
 }
@@ -356,11 +372,11 @@ function icsFor(ev, day, weekly) {
   const lines = ['BEGIN:VCALENDAR','VERSION:2.0',`PRODID:-//${SITE.name || 'Dance x Run'}//v0.7//EN`,'BEGIN:VEVENT',
     `UID:${ev.id}-${d}@dance-x-run`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`];
   if (ev.start) {
-    lines.push(`DTSTART;TZID=${SITE.tz || 'Europe/London'}:${d}T${t(ev.start)}`);
+    lines.push(`DTSTART;TZID=${tzOf(ev)}:${d}T${t(ev.start)}`);
     if (ev.end && ev.end !== ev.start) {
       /* Ends after midnight: the end falls on the next day. */
       const endDay = ev.end > ev.start ? d : new Date(Date.parse(day + 'T12:00:00Z') + DAYMS).toISOString().slice(0, 10).replace(/-/g, '');
-      lines.push(`DTEND;TZID=${SITE.tz || 'Europe/London'}:${endDay}T${t(ev.end)}`);
+      lines.push(`DTEND;TZID=${tzOf(ev)}:${endDay}T${t(ev.end)}`);
     }
   } else {
     lines.push(`DTSTART;VALUE=DATE:${d}`);
@@ -373,7 +389,7 @@ function icsFor(ev, day, weekly) {
     /* Stop the repeat on the listing's end date, and skip dates the organiser has cancelled. */
     const until = ev.rule && ev.rule.until ? ';UNTIL=' + ev.rule.until.replace(/-/g, '') + 'T235959Z' : '';
     lines.push('RRULE:FREQ=WEEKLY' + until);
-    const tz = SITE.tz || 'Europe/London';
+    const tz = tzOf(ev);
     (ev.changes || []).filter(c => c.cancelled && c.date >= day).forEach(c => {
       lines.push(ev.start ? `EXDATE;TZID=${tz}:${c.date.replace(/-/g, '')}T${t(ev.start)}` : `EXDATE;VALUE=DATE:${c.date.replace(/-/g, '')}`);
     });
@@ -416,6 +432,8 @@ async function renderMap(rows) {
   layer.clearLayers();
   const byEvent = new Map(); rows.filter(r => !r.cancelled).forEach(r => { const k = r.ev.id + '|' + (r.ev.postcode || '') + '|' + (r.ev.lat || '') + '|' + (r.ev.city || ''); if (!byEvent.has(k)) byEvent.set(k, r); });
   const evs = [...byEvent.values()].map(r => r.ev);
+  const pick = CITY_INFO[$('city').value];
+  if (pick && !near) map.setView(pick.ll, 11);   /* sessions with no map point still show the right city */
   const pcs = [...new Set(evs.filter(e => !(e.lat && e.lng)).map(e => e.postcode).filter(p => p && UKPC.test(p)))];
   const geo = await geocode(pcs);
   let shown = 0;
@@ -677,6 +695,12 @@ async function start() {
     const hit = cities.find(c => c.toLowerCase() === qCity.trim().toLowerCase());
     if (hit) $('city').value = hit;
     else if ($('near')) { $('near').value = qCity.slice(0, 60); setTimeout(goNear, 0); }
+  }
+  /* First visit: start in the visitor's own city, judged only from the device's time zone (nothing is sent anywhere). */
+  if (!('city' in ui) && !qCity && !location.hash) {
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const home = {'Europe/London': 'London', 'Europe/Paris': 'Paris', 'Asia/Hong_Kong': 'Hong Kong', 'Asia/Singapore': 'Singapore'}[zone];
+    if (home && cities.includes(home)) $('city').value = home;
   }
   (ui.picked || []).filter(s => used.includes(s)).forEach(s => picked.add(s));
   document.querySelectorAll('[data-style]').forEach(b => b.setAttribute('aria-pressed', picked.has(b.dataset.style)));

@@ -574,5 +574,531 @@
   "country": "USA",
   "distance": "",
   "pace": ""
- }
+ },
+{
+ "id": "heaton-parkrun",
+ "title": "Heaton parkrun",
+ "organiser": "parkrun",
+ "styles": [
+  "parkrun"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "09:00",
+ "end": "",
+ "detail": "Free weekly timed 5k. Walk, jog or run. Register once before your first visit and bring your barcode.",
+ "venue": "Heaton Park",
+ "address": "",
+ "postcode": "",
+ "city": "Manchester",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://www.parkrun.org.uk/heaton/",
+ "checks": [],
+ "source": "parkrun website, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "5k",
+ "pace": ""
+},
+{
+ "id": "cannon-hill-parkrun",
+ "title": "Cannon Hill parkrun",
+ "organiser": "parkrun",
+ "styles": [
+  "parkrun"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "09:00",
+ "end": "",
+ "detail": "Free weekly timed 5k. Walk, jog or run. Register once before your first visit and bring your barcode.",
+ "venue": "Cannon Hill Park",
+ "address": "",
+ "postcode": "",
+ "city": "Birmingham",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://www.parkrun.org.uk/cannonhill/",
+ "checks": [],
+ "source": "parkrun website, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "5k",
+ "pace": ""
+},
+{
+ "id": "ashton-court-parkrun",
+ "title": "Ashton Court parkrun",
+ "organiser": "parkrun",
+ "styles": [
+  "parkrun"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "09:00",
+ "end": "",
+ "detail": "Free weekly timed 5k. Walk, jog or run. Register once before your first visit and bring your barcode.",
+ "venue": "Ashton Court Estate",
+ "address": "",
+ "postcode": "",
+ "city": "Bristol",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://www.parkrun.org.uk/ashtoncourt/",
+ "checks": [],
+ "source": "parkrun website, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "5k",
+ "pace": ""
+},
+{
+ "id": "edinburgh-parkrun",
+ "title": "Edinburgh parkrun",
+ "organiser": "parkrun",
+ "styles": [
+  "parkrun"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "09:30",
+ "end": "",
+ "detail": "Free weekly timed 5k. Walk, jog or run. Register once before your first visit and bring your barcode.",
+ "venue": "Edinburgh promenade",
+ "address": "",
+ "postcode": "",
+ "city": "Edinburgh",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://www.parkrun.org.uk/edinburgh/",
+ "checks": [],
+ "source": "parkrun website, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "5k",
+ "pace": ""
+},
+{
+ "id": "east-coast-parkrun",
+ "title": "East Coast Park parkrun",
+ "organiser": "parkrun",
+ "styles": [
+  "parkrun"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "07:30",
+ "end": "",
+ "detail": "Free weekly timed 5k. Walk, jog or run. Register once before your first visit and bring your barcode.",
+ "venue": "East Coast Park, Car Park B1",
+ "address": "",
+ "postcode": "",
+ "city": "Singapore",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://www.parkrun.sg/eastcoastpark/",
+ "checks": [],
+ "source": "parkrun website, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "5k",
+ "pace": ""
+},
+{
+ "id": "frc-paris",
+ "title": "Founders Running Club Paris",
+ "organiser": "Founders Running Club",
+ "styles": [
+  "social"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "09:30",
+ "end": "",
+ "detail": "Free easy social run followed by coffee and networking.",
+ "venue": "Bassin Octogonal",
+ "address": "",
+ "postcode": "",
+ "city": "Paris",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://www.eventbrite.com/o/64888491003",
+ "checks": [],
+ "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "",
+ "pace": ""
+},
+{
+ "id": "frc-berlin",
+ "title": "Founders Running Club Berlin",
+ "organiser": "Founders Running Club",
+ "styles": [
+  "social"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "09:45",
+ "end": "",
+ "detail": "Free easy social run followed by coffee and networking.",
+ "venue": "Fit Cake Concept",
+ "address": "",
+ "postcode": "",
+ "city": "Berlin",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://www.eventbrite.com/o/64888491003",
+ "checks": [],
+ "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "",
+ "pace": ""
+},
+{
+ "id": "frc-hamburg",
+ "title": "Founders Running Club Hamburg",
+ "organiser": "Founders Running Club",
+ "styles": [
+  "social"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "09:30",
+ "end": "",
+ "detail": "Free easy social run followed by coffee and networking.",
+ "venue": "Sands Bar",
+ "address": "",
+ "postcode": "",
+ "city": "Hamburg",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://www.eventbrite.com/o/64888491003",
+ "checks": [],
+ "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "",
+ "pace": ""
+},
+{
+ "id": "frc-barcelona",
+ "title": "Founders Running Club Barcelona",
+ "organiser": "Founders Running Club",
+ "styles": [
+  "social"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "09:20",
+ "end": "",
+ "detail": "Free easy social run followed by coffee and networking.",
+ "venue": "FIKA Coffee Market",
+ "address": "",
+ "postcode": "",
+ "city": "Barcelona",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://www.eventbrite.com/o/64888491003",
+ "checks": [],
+ "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "",
+ "pace": ""
+},
+{
+ "id": "frc-helsinki",
+ "title": "Founders Running Club Helsinki",
+ "organiser": "Founders Running Club",
+ "styles": [
+  "social"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "10:00",
+ "end": "",
+ "detail": "Free easy social run followed by coffee and networking.",
+ "venue": "Eiranpuisto",
+ "address": "",
+ "postcode": "",
+ "city": "Helsinki",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://www.eventbrite.com/o/64888491003",
+ "checks": [],
+ "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "",
+ "pace": ""
+},
+{
+ "id": "frc-poznan",
+ "title": "Founders Running Club Poznan",
+ "organiser": "Founders Running Club",
+ "styles": [
+  "social"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "10:00",
+ "end": "",
+ "detail": "Free easy social run followed by coffee and networking.",
+ "venue": "Restauracja Dmuchawce",
+ "address": "",
+ "postcode": "",
+ "city": "Poznan",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://www.eventbrite.com/o/64888491003",
+ "checks": [],
+ "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "",
+ "pace": ""
+},
+{
+ "id": "frc-yerevan",
+ "title": "Founders Running Club Yerevan",
+ "organiser": "Founders Running Club",
+ "styles": [
+  "social"
+ ],
+ "rule": {
+  "weekly": 0
+ },
+ "start": "08:20",
+ "end": "",
+ "detail": "Free easy social run followed by coffee and networking.",
+ "venue": "The Green Bean Cascade",
+ "address": "",
+ "postcode": "",
+ "city": "Yerevan",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://www.eventbrite.com/o/64888491003",
+ "checks": [],
+ "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "",
+ "pace": ""
+},
+{
+ "id": "frc-toronto",
+ "title": "Founders Running Club Toronto",
+ "organiser": "Founders Running Club",
+ "styles": [
+  "social"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "09:30",
+ "end": "",
+ "detail": "Free easy social run followed by coffee and networking.",
+ "venue": "65 Front St W, by the bull statue",
+ "address": "",
+ "postcode": "",
+ "city": "Toronto",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://www.eventbrite.com/o/64888491003",
+ "checks": [],
+ "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "",
+ "pace": ""
+},
+{
+ "id": "frc-los-angeles",
+ "title": "Founders Running Club Los Angeles",
+ "organiser": "Founders Running Club",
+ "styles": [
+  "social"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "07:00",
+ "end": "",
+ "detail": "Free easy social run followed by coffee and networking.",
+ "venue": "Primo Passo Coffee Co",
+ "address": "",
+ "postcode": "",
+ "city": "Los Angeles",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://www.eventbrite.com/o/64888491003",
+ "checks": [],
+ "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "",
+ "pace": ""
+},
+{
+ "id": "frc-austin",
+ "title": "Founders Running Club Austin",
+ "organiser": "Founders Running Club",
+ "styles": [
+  "social"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "08:00",
+ "end": "",
+ "detail": "Free easy social run followed by coffee and networking.",
+ "venue": "Edward Rendon Park car park",
+ "address": "",
+ "postcode": "",
+ "city": "Austin",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://www.eventbrite.com/o/64888491003",
+ "checks": [],
+ "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "",
+ "pace": ""
+},
+{
+ "id": "frc-miami",
+ "title": "Founders Running Club Miami",
+ "organiser": "Founders Running Club",
+ "styles": [
+  "social"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "09:00",
+ "end": "",
+ "detail": "Free easy social run followed by coffee and networking.",
+ "venue": "Raccoon Coffee & Kitchen",
+ "address": "",
+ "postcode": "",
+ "city": "Miami",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://www.eventbrite.com/o/64888491003",
+ "checks": [],
+ "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "",
+ "pace": ""
+},
+{
+ "id": "frc-london",
+ "title": "Founders Running Club London",
+ "organiser": "Founders Running Club",
+ "styles": [
+  "social"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "09:30",
+ "end": "",
+ "detail": "Free easy social run followed by coffee and networking.",
+ "venue": "Inner Circle South Gate (bags at Regent's Bar and Kitchen from 9:15)",
+ "address": "The Regent's Park",
+ "postcode": "NW1 4NU",
+ "city": "London",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://luma.com/eia7vpcq",
+ "checks": [],
+ "source": "Organiser's Luma page, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "",
+ "pace": ""
+},
+{
+ "id": "frc-hong-kong",
+ "title": "Founders Running Club Hong Kong",
+ "organiser": "Founders Running Club",
+ "styles": [
+  "social"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "08:00",
+ "end": "",
+ "detail": "Free easy social run followed by coffee and networking. Harbour route towards Star Ferry and back.",
+ "venue": "Sun Yat Sen Memorial Park Swimming Pool",
+ "address": "16 Eastern Street North, Sai Ying Pun",
+ "postcode": "",
+ "city": "Hong Kong",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://luma.com/d07r8f5g",
+ "checks": [
+  "Page is marked as a past event; route information dated September 2025"
+ ],
+ "source": "Organiser's Luma page, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "",
+ "pace": ""
+},
+{
+ "id": "frc-singapore",
+ "title": "Founders Running Club Singapore",
+ "organiser": "Founders Running Club",
+ "styles": [
+  "social"
+ ],
+ "rule": {
+  "weekly": 6
+ },
+ "start": "08:00",
+ "end": "",
+ "detail": "Free easy social run followed by coffee and networking.",
+ "venue": "Open Sourced",
+ "address": "10A Perak Road",
+ "postcode": "208131",
+ "city": "Singapore",
+ "price": "Free",
+ "discounts": [],
+ "link": "https://luma.com/54jotko0",
+ "checks": [
+  "Start time not confirmed on the organiser's page"
+ ],
+ "source": "Venue from the organiser's Luma page; time from a listing site, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "",
+ "pace": ""
+},
+{
+ "id": "circle-run-club-paris",
+ "title": "Circle Run Club",
+ "organiser": "Circle",
+ "styles": [
+  "social"
+ ],
+ "rule": {
+  "weekly": 2
+ },
+ "start": "19:00",
+ "end": "",
+ "detail": "Weekly Tuesday run from the Circle shop.",
+ "venue": "Circle Shop",
+ "address": "1 rue de Marseille",
+ "postcode": "75010",
+ "city": "Paris",
+ "price": "Check with the organiser",
+ "discounts": [],
+ "link": "https://circlesportswear.com/pages/circle-run-club",
+ "checks": [
+  "The same page also mentions Wednesdays"
+ ],
+ "source": "Organiser's website, read 28 Dec 2026",
+ "kind": "series",
+ "distance": "",
+ "pace": ""
+}
 ]

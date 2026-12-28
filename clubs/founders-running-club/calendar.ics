@@ -1,0 +1,408 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Founders Running Club (Forefoot Run)
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:America/Chicago
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0600
+TZOFFSETTO:-0500
+TZNAME:CDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0600
+TZNAME:CST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VTIMEZONE
+TZID:America/Los_Angeles
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0800
+TZOFFSETTO:-0700
+TZNAME:PDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0700
+TZOFFSETTO:-0800
+TZNAME:PST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VTIMEZONE
+TZID:America/Toronto
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VTIMEZONE
+TZID:Asia/Hong_Kong
+BEGIN:STANDARD
+TZOFFSETFROM:+0800
+TZOFFSETTO:+0800
+TZNAME:HKT
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VTIMEZONE
+TZID:Asia/Singapore
+BEGIN:STANDARD
+TZOFFSETFROM:+0800
+TZOFFSETTO:+0800
+TZNAME:SGT
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VTIMEZONE
+TZID:Asia/Yerevan
+BEGIN:STANDARD
+TZOFFSETFROM:+0400
+TZOFFSETTO:+0400
+TZNAME:AMT
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VTIMEZONE
+TZID:Europe/Berlin
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VTIMEZONE
+TZID:Europe/Helsinki
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0300
+TZNAME:EEST
+DTSTART:19700329T030000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0300
+TZOFFSETTO:+0200
+TZNAME:EET
+DTSTART:19701025T040000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VTIMEZONE
+TZID:Europe/Madrid
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VTIMEZONE
+TZID:Europe/Paris
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VTIMEZONE
+TZID:Europe/Warsaw
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:frc-paris@run.forefoot.org
+DTSTAMP:20261228T090013Z
+DTSTART;TZID=Europe/Paris:20270102T093000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Founders Running Club Paris
+DESCRIPTION:Free easy social run followed by coffee and networking.\nOrgan
+ iser: Founders Running Club\nCheck with the organiser before you go: deta
+ ils change. Book only through the organiser's own page.\nListed on Forefo
+ ot Run: https://run.forefoot.org/#ev-frc-paris
+LOCATION:Bassin Octogonal\, Paris
+URL:https://www.eventbrite.com/o/64888491003
+END:VEVENT
+BEGIN:VEVENT
+UID:frc-berlin@run.forefoot.org
+DTSTAMP:20261228T090013Z
+DTSTART;TZID=Europe/Berlin:20270102T094500
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Founders Running Club Berlin
+DESCRIPTION:Free easy social run followed by coffee and networking.\nOrgan
+ iser: Founders Running Club\nCheck with the organiser before you go: deta
+ ils change. Book only through the organiser's own page.\nListed on Forefo
+ ot Run: https://run.forefoot.org/#ev-frc-berlin
+LOCATION:Fit Cake Concept\, Berlin
+URL:https://www.eventbrite.com/o/64888491003
+END:VEVENT
+BEGIN:VEVENT
+UID:frc-hamburg@run.forefoot.org
+DTSTAMP:20261228T090013Z
+DTSTART;TZID=Europe/Berlin:20270102T093000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Founders Running Club Hamburg
+DESCRIPTION:Free easy social run followed by coffee and networking.\nOrgan
+ iser: Founders Running Club\nCheck with the organiser before you go: deta
+ ils change. Book only through the organiser's own page.\nListed on Forefo
+ ot Run: https://run.forefoot.org/#ev-frc-hamburg
+LOCATION:Sands Bar\, Hamburg
+URL:https://www.eventbrite.com/o/64888491003
+END:VEVENT
+BEGIN:VEVENT
+UID:frc-barcelona@run.forefoot.org
+DTSTAMP:20261228T090013Z
+DTSTART;TZID=Europe/Madrid:20270102T092000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Founders Running Club Barcelona
+DESCRIPTION:Free easy social run followed by coffee and networking.\nOrgan
+ iser: Founders Running Club\nCheck with the organiser before you go: deta
+ ils change. Book only through the organiser's own page.\nListed on Forefo
+ ot Run: https://run.forefoot.org/#ev-frc-barcelona
+LOCATION:FIKA Coffee Market\, Barcelona
+URL:https://www.eventbrite.com/o/64888491003
+END:VEVENT
+BEGIN:VEVENT
+UID:frc-helsinki@run.forefoot.org
+DTSTAMP:20261228T090013Z
+DTSTART;TZID=Europe/Helsinki:20270102T100000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Founders Running Club Helsinki
+DESCRIPTION:Free easy social run followed by coffee and networking.\nOrgan
+ iser: Founders Running Club\nCheck with the organiser before you go: deta
+ ils change. Book only through the organiser's own page.\nListed on Forefo
+ ot Run: https://run.forefoot.org/#ev-frc-helsinki
+LOCATION:Eiranpuisto\, Helsinki
+URL:https://www.eventbrite.com/o/64888491003
+END:VEVENT
+BEGIN:VEVENT
+UID:frc-poznan@run.forefoot.org
+DTSTAMP:20261228T090013Z
+DTSTART;TZID=Europe/Warsaw:20270102T100000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Founders Running Club Poznan
+DESCRIPTION:Free easy social run followed by coffee and networking.\nOrgan
+ iser: Founders Running Club\nCheck with the organiser before you go: deta
+ ils change. Book only through the organiser's own page.\nListed on Forefo
+ ot Run: https://run.forefoot.org/#ev-frc-poznan
+LOCATION:Restauracja Dmuchawce\, Poznan
+URL:https://www.eventbrite.com/o/64888491003
+END:VEVENT
+BEGIN:VEVENT
+UID:frc-yerevan@run.forefoot.org
+DTSTAMP:20261228T090013Z
+DTSTART;TZID=Asia/Yerevan:20270103T082000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Founders Running Club Yerevan
+DESCRIPTION:Free easy social run followed by coffee and networking.\nOrgan
+ iser: Founders Running Club\nCheck with the organiser before you go: deta
+ ils change. Book only through the organiser's own page.\nListed on Forefo
+ ot Run: https://run.forefoot.org/#ev-frc-yerevan
+LOCATION:The Green Bean Cascade\, Yerevan
+URL:https://www.eventbrite.com/o/64888491003
+END:VEVENT
+BEGIN:VEVENT
+UID:frc-toronto@run.forefoot.org
+DTSTAMP:20261228T090013Z
+DTSTART;TZID=America/Toronto:20270102T093000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Founders Running Club Toronto
+DESCRIPTION:Free easy social run followed by coffee and networking.\nOrgan
+ iser: Founders Running Club\nCheck with the organiser before you go: deta
+ ils change. Book only through the organiser's own page.\nListed on Forefo
+ ot Run: https://run.forefoot.org/#ev-frc-toronto
+LOCATION:65 Front St W\, by the bull statue\, Toronto
+URL:https://www.eventbrite.com/o/64888491003
+END:VEVENT
+BEGIN:VEVENT
+UID:frc-los-angeles@run.forefoot.org
+DTSTAMP:20261228T090013Z
+DTSTART;TZID=America/Los_Angeles:20270102T070000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Founders Running Club Los Angeles
+DESCRIPTION:Free easy social run followed by coffee and networking.\nOrgan
+ iser: Founders Running Club\nCheck with the organiser before you go: deta
+ ils change. Book only through the organiser's own page.\nListed on Forefo
+ ot Run: https://run.forefoot.org/#ev-frc-los-angeles
+LOCATION:Primo Passo Coffee Co\, Los Angeles
+URL:https://www.eventbrite.com/o/64888491003
+END:VEVENT
+BEGIN:VEVENT
+UID:frc-austin@run.forefoot.org
+DTSTAMP:20261228T090013Z
+DTSTART;TZID=America/Chicago:20270102T080000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Founders Running Club Austin
+DESCRIPTION:Free easy social run followed by coffee and networking.\nOrgan
+ iser: Founders Running Club\nCheck with the organiser before you go: deta
+ ils change. Book only through the organiser's own page.\nListed on Forefo
+ ot Run: https://run.forefoot.org/#ev-frc-austin
+LOCATION:Edward Rendon Park car park\, Austin
+URL:https://www.eventbrite.com/o/64888491003
+END:VEVENT
+BEGIN:VEVENT
+UID:frc-miami@run.forefoot.org
+DTSTAMP:20261228T090013Z
+DTSTART;TZID=America/New_York:20270102T090000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Founders Running Club Miami
+DESCRIPTION:Free easy social run followed by coffee and networking.\nOrgan
+ iser: Founders Running Club\nCheck with the organiser before you go: deta
+ ils change. Book only through the organiser's own page.\nListed on Forefo
+ ot Run: https://run.forefoot.org/#ev-frc-miami
+LOCATION:Raccoon Coffee & Kitchen\, Miami
+URL:https://www.eventbrite.com/o/64888491003
+END:VEVENT
+BEGIN:VEVENT
+UID:frc-london@run.forefoot.org
+DTSTAMP:20261228T090013Z
+DTSTART;TZID=Europe/London:20270102T093000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Founders Running Club London
+DESCRIPTION:Free easy social run followed by coffee and networking.\nOrgan
+ iser: Founders Running Club\nCheck with the organiser before you go: deta
+ ils change. Book only through the organiser's own page.\nListed on Forefo
+ ot Run: https://run.forefoot.org/#ev-frc-london
+LOCATION:Inner Circle South Gate (bags at Regent's Bar and Kitchen from 9:
+ 15)\, The Regent's Park\, NW1 4NU\, London
+URL:https://luma.com/eia7vpcq
+END:VEVENT
+BEGIN:VEVENT
+UID:frc-hong-kong@run.forefoot.org
+DTSTAMP:20261228T090013Z
+DTSTART;TZID=Asia/Hong_Kong:20270102T080000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Founders Running Club Hong Kong
+DESCRIPTION:Free easy social run followed by coffee and networking. Harbou
+ r route towards Star Ferry and back.\nOrganiser: Founders Running Club\nC
+ heck with the organiser before you go: details change. Book only through 
+ the organiser's own page.\nTo check: Page is marked as a past event\; rou
+ te information dated September 2025\nListed on Forefoot Run: https://run.
+ forefoot.org/#ev-frc-hong-kong
+LOCATION:Sun Yat Sen Memorial Park Swimming Pool\, 16 Eastern Street North
+ \, Sai Ying Pun\, Hong Kong
+URL:https://luma.com/d07r8f5g
+END:VEVENT
+BEGIN:VEVENT
+UID:frc-singapore@run.forefoot.org
+DTSTAMP:20261228T090013Z
+DTSTART;TZID=Asia/Singapore:20270102T080000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Founders Running Club Singapore
+DESCRIPTION:Free easy social run followed by coffee and networking.\nOrgan
+ iser: Founders Running Club\nCheck with the organiser before you go: deta
+ ils change. Book only through the organiser's own page.\nTo check: Start 
+ time not confirmed on the organiser's page\nListed on Forefoot Run: https
+ ://run.forefoot.org/#ev-frc-singapore
+LOCATION:Open Sourced\, 10A Perak Road\, 208131\, Singapore
+URL:https://luma.com/54jotko0
+END:VEVENT
+END:VCALENDAR

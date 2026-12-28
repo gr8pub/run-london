@@ -10,6 +10,13 @@ import datetime as dt, html, json, os, re
 from zoneinfo import ZoneInfo
 
 LON = ZoneInfo('Europe/London')
+# city -> (time zone, country code, currency). Cities not named here are in the UK.
+CITY = {'Paris': ('Europe/Paris', 'FR', 'EUR'), 'Berlin': ('Europe/Berlin', 'DE', 'EUR'), 'Hamburg': ('Europe/Berlin', 'DE', 'EUR'), 'Barcelona': ('Europe/Madrid', 'ES', 'EUR'),
+        'Helsinki': ('Europe/Helsinki', 'FI', 'EUR'), 'Poznan': ('Europe/Warsaw', 'PL', 'PLN'), 'Yerevan': ('Asia/Yerevan', 'AM', 'AMD'), 'Hong Kong': ('Asia/Hong_Kong', 'HK', 'HKD'),
+        'Singapore': ('Asia/Singapore', 'SG', 'SGD'), 'Tokyo': ('Asia/Tokyo', 'JP', 'JPY'), 'Toronto': ('America/Toronto', 'CA', 'CAD'), 'Boston': ('America/New_York', 'US', 'USD'),
+        'Miami': ('America/New_York', 'US', 'USD'), 'Chicago': ('America/Chicago', 'US', 'USD'), 'Austin': ('America/Chicago', 'US', 'USD'), 'Los Angeles': ('America/Los_Angeles', 'US', 'USD')}
+def city_info(ev): return CITY.get(ev.get('city') or 'London', ('Europe/London', 'GB', 'GBP'))
+def tz_of(ev): return ev.get('tz') or city_info(ev)[0]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cfg = open(os.path.join(ROOT, 'config.js'), encoding='utf-8').read()
 SITE = re.search(r"site:\s*'([a-z]+)'", cfg).group(1)
@@ -103,9 +110,22 @@ def post_kind(u):
 # Calendar feeds (v0.31): one for the whole site and one per club, so people can subscribe in Google, Apple or Outlook calendars.
 # Weekly sessions become a weekly repeat in London time; one-off races become all-day entries. Text is escaped and lines folded (RFC 5545).
 BYDAY = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA']
-VTZ = ['BEGIN:VTIMEZONE', 'TZID:Europe/London', 'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0000', 'TZOFFSETTO:+0100', 'TZNAME:BST', 'DTSTART:19700329T010000',
-       'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT', 'BEGIN:STANDARD', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0000', 'TZNAME:GMT',
-       'DTSTART:19701025T020000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD', 'END:VTIMEZONE']
+def vtimezone(tz):
+    def rules(std, summer, a, b, start, end):
+        return ['BEGIN:VTIMEZONE', f'TZID:{tz}', 'BEGIN:DAYLIGHT', f'TZOFFSETFROM:{std}', f'TZOFFSETTO:{summer}', f'TZNAME:{b}', f'DTSTART:{start[0]}', f'RRULE:FREQ=YEARLY;{start[1]}', 'END:DAYLIGHT',
+                'BEGIN:STANDARD', f'TZOFFSETFROM:{summer}', f'TZOFFSETTO:{std}', f'TZNAME:{a}', f'DTSTART:{end[0]}', f'RRULE:FREQ=YEARLY;{end[1]}', 'END:STANDARD', 'END:VTIMEZONE']
+    def eu(up, down): return (f'19700329T{up}0000', 'BYMONTH=3;BYDAY=-1SU'), (f'19701025T{down}0000', 'BYMONTH=10;BYDAY=-1SU')
+    us = (('19700308T020000', 'BYMONTH=3;BYDAY=2SU'), ('19701101T020000', 'BYMONTH=11;BYDAY=1SU'))
+    if tz == 'Europe/London': return rules('+0000', '+0100', 'GMT', 'BST', *eu('01', '02'))
+    if tz in ('Europe/Paris', 'Europe/Berlin', 'Europe/Madrid', 'Europe/Warsaw'): return rules('+0100', '+0200', 'CET', 'CEST', *eu('02', '03'))
+    if tz == 'Europe/Helsinki': return rules('+0200', '+0300', 'EET', 'EEST', *eu('03', '04'))
+    if tz in ('America/New_York', 'America/Toronto'): return rules('-0500', '-0400', 'EST', 'EDT', *us)
+    if tz == 'America/Chicago': return rules('-0600', '-0500', 'CST', 'CDT', *us)
+    if tz == 'America/Los_Angeles': return rules('-0800', '-0700', 'PST', 'PDT', *us)
+    fixed = {'Asia/Hong_Kong': ('+0800', 'HKT'), 'Asia/Singapore': ('+0800', 'SGT'), 'Asia/Tokyo': ('+0900', 'JST'), 'Asia/Yerevan': ('+0400', 'AMT')}
+    if tz not in fixed: return []
+    off, n = fixed[tz]
+    return ['BEGIN:VTIMEZONE', f'TZID:{tz}', 'BEGIN:STANDARD', f'TZOFFSETFROM:{off}', f'TZOFFSETTO:{off}', f'TZNAME:{n}', 'DTSTART:19700101T000000', 'END:STANDARD', 'END:VTIMEZONE']
 def ics_text(t):
     t = re.sub(r'[\x00-\x08\x0b-\x1f\x7f]', ' ', str(t or ''))
     return t.replace('\\', '\\\\').replace(';', '\\;').replace(',', '\\,').replace('\r', '').replace('\n', '\\n')
@@ -127,9 +147,9 @@ def ics_event(ev, stamp):
         if not first: return []
         d0 = first[0]; st = hm(ev.get('start'))
         if st:
-            L.append(f"DTSTART;TZID=Europe/London:{d0:%Y%m%d}T{st.group(1)}{st.group(2)}00")
+            L.append(f"DTSTART;TZID={tz_of(ev)}:{d0:%Y%m%d}T{st.group(1)}{st.group(2)}00")
             en = hm(ev.get('end'))
-            if en: L.append(f"DTEND;TZID=Europe/London:{d0:%Y%m%d}T{en.group(1)}{en.group(2)}00" if en.group(0) > st.group(0) else f"DURATION:PT{((int(en.group(1)) + 24) * 60 + int(en.group(2)) - int(st.group(1)) * 60 - int(st.group(2)))}M")
+            if en: L.append(f"DTEND;TZID={tz_of(ev)}:{d0:%Y%m%d}T{en.group(1)}{en.group(2)}00" if en.group(0) > st.group(0) else f"DURATION:PT{((int(en.group(1)) + 24) * 60 + int(en.group(2)) - int(st.group(1)) * 60 - int(st.group(2)))}M")
             else: L.append('DURATION:PT1H')
         else:
             L.append(f'DTSTART;VALUE=DATE:{d0:%Y%m%d}')
@@ -139,7 +159,7 @@ def ics_event(ev, stamp):
         L.append(rule)
         for c in ev.get('cancelled') or []:
             if re.fullmatch(r'\d{4}-\d{2}-\d{2}', c):
-                L.append(f"EXDATE;TZID=Europe/London:{c.replace('-', '')}T{st.group(1)}{st.group(2)}00" if st else f"EXDATE;VALUE=DATE:{c.replace('-', '')}")
+                L.append(f"EXDATE;TZID={tz_of(ev)}:{c.replace('-', '')}T{st.group(1)}{st.group(2)}00" if st else f"EXDATE;VALUE=DATE:{c.replace('-', '')}")
     elif ev.get('date'):
         try: d0 = dt.date.fromisoformat(ev['date'])
         except ValueError: return []
@@ -162,7 +182,8 @@ def ics_event(ev, stamp):
 def ics_calendar(evs, title):
     stamp = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     L = ['BEGIN:VCALENDAR', 'VERSION:2.0', f'PRODID:-//Forefoot//{SITE} calendar//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-         ics_fold('X-WR-CALNAME:' + ics_text(title)), 'X-WR-TIMEZONE:Europe/London', 'REFRESH-INTERVAL;VALUE=DURATION:P1D', 'X-PUBLISHED-TTL:P1D'] + VTZ
+         ics_fold('X-WR-CALNAME:' + ics_text(title)), 'X-WR-TIMEZONE:' + (tz_of(evs[0]) if evs and len({tz_of(x) for x in evs}) == 1 else 'Europe/London'), 'REFRESH-INTERVAL;VALUE=DURATION:P1D', 'X-PUBLISHED-TTL:P1D']
+    for z in sorted({tz_of(ev) for ev in evs} | {'Europe/London'}): L += vtimezone(z)
     for ev in evs: L += ics_event(ev, stamp)
     L.append('END:VCALENDAR'); return '\r\n'.join(L) + '\r\n'
 
@@ -216,10 +237,10 @@ def when_text(ev):
 def place(ev):
     return ', '.join(x for x in [ev.get('venue'), ev.get('address'), ev.get('postcode')] if x)
 
-def iso(d, hm):
+def iso(d, hm, tz=LON):
     if not hm or not re.match(r'^\d{1,2}:\d{2}$', hm): return d.isoformat()
     h, m = map(int, hm.split(':'))
-    return dt.datetime(d.year, d.month, d.day, h % 24, m, tzinfo=LON).isoformat()
+    return dt.datetime(d.year, d.month, d.day, h % 24, m, tzinfo=tz).isoformat()
 
 LINK_LABELS = [('website', 'Website'), ('instagram', 'Instagram'), ('strava', 'Strava'), ('meetup', 'Meetup'),
                ('eventbrite', 'Eventbrite'), ('facebook', 'Facebook'), ('tiktok', 'TikTok'), ('whatsapp', 'WhatsApp group'), ('youtube', 'YouTube'), ('tickets', 'Tickets')]
@@ -298,9 +319,11 @@ for s, c in sorted(clubs.items()):
         if ev.get('link'): links.setdefault(guess_kind(ev['link']), ev['link'])
     links.update({k: v for k, v in (x.get('links') or {}).items() if v})
     styles = sorted({STYLES.get(st, st) for ev in c['events'] for st in ev.get('styles', [])})
+    cities = sorted({ev.get('city') or 'London' for ev in c['events']})
     areas = sorted({(ev.get('address') or '').split(',')[-1].strip() for ev in c['events'] if ev.get('address')} - {''})
     sessions = sorted(c['events'], key=lambda ev: (min(weekdays(ev) or [9]) if weekdays(ev) else 9, ev.get('start') or ''))
-    bio = x.get('bio') or (f"{name} is a London {KIND} with {len(sessions)} regular {'session' if len(sessions) == 1 else 'sessions'} on Forefoot"
+    where_now = f"a {' and '.join(cities)} {KIND}" if len(cities) < 3 else f"an international {KIND} ({', '.join(cities)})"
+    bio = x.get('bio') or (f"{name} is {where_now} with {len(sessions)} regular {'session' if len(sessions) == 1 else 'sessions'} on Forefoot"
                            + (f": {', '.join(styles)}" if styles and SITE == 'dance' else '') + (f", in {', '.join(areas)}" if areas else '') + '.')
     desc = f"{name}: {bio} Times, places, prices and links, free on Forefoot."[:300]
     links = {k: v for k, v in links.items() if isinstance(v, str) and re.fullmatch(r'https://[^\s<>"]{4,300}', v)}   # only https, no spaces or control characters
@@ -316,21 +339,21 @@ for s, c in sorted(clubs.items()):
             upcoming.append((d, ev))
             loc = {'@type': 'Place', 'name': ev.get('venue') or name,
                    'address': {'@type': 'PostalAddress', 'streetAddress': ev.get('address') or '', 'addressLocality': ev.get('city') or 'London',
-                               'postalCode': ev.get('postcode') or '', 'addressCountry': 'GB'}}
-            item = {'@type': 'Event', 'name': ev.get('title'), 'startDate': iso(d, ev.get('start')),
+                               'postalCode': ev.get('postcode') or '', 'addressCountry': city_info(ev)[1]}}
+            item = {'@type': 'Event', 'name': ev.get('title'), 'startDate': iso(d, ev.get('start'), ZoneInfo(tz_of(ev))),
                     'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode', 'eventStatus': 'https://schema.org/EventScheduled',
                     'location': loc, 'organizer': {'@type': 'Organization', 'name': name, 'url': f'{BASE}/clubs/{s}/'},
                     'url': f'{BASE}/clubs/{s}/', 'description': (ev.get('detail') or '')[:300]}
-            if ev.get('end'): item['endDate'] = iso(d, ev['end'])
+            if ev.get('end'): item['endDate'] = iso(d, ev['end'], ZoneInfo(tz_of(ev)))
             if (ev.get('price') or '').lower().startswith('free'):
                 item['isAccessibleForFree'] = True
-                item['offers'] = {'@type': 'Offer', 'price': '0', 'priceCurrency': 'GBP', 'url': ev.get('link') or f'{BASE}/clubs/{s}/'}
+                item['offers'] = {'@type': 'Offer', 'price': '0', 'priceCurrency': city_info(ev)[2], 'url': ev.get('link') or f'{BASE}/clubs/{s}/'}
             ld_events.append(item)
     upcoming.sort(key=lambda t: (t[0], t[1].get('start') or ''))
     up_html = ''.join(f'<li><b>{e(d.strftime("%a %-d %b"))}</b> {e(ev.get("start") or "")} · {e(ev.get("title"))}</li>' for d, ev in upcoming[:8]) or '<li>No dates in the next few weeks.</li>'
     jsonld = {'@context': 'https://schema.org', '@type': 'SportsOrganization' if SITE == 'run' else 'Organization', 'name': name,
               'url': f'{BASE}/clubs/{s}/', 'description': bio, 'sameAs': [links[k] for k, _ in LINK_LABELS if k in links], **({'logo': x['logo']} if x.get('logo') else {}),
-              'areaServed': 'London', 'event': ld_events[:12]}
+              'areaServed': cities if len(cities) > 1 else cities[0], 'event': ld_events[:12]}
     ev_ids = {ev['id'] for ev in c['events']}
     cposts = [p for p in POSTS if p.get('event_id') in ev_ids and post_kind(p.get('url') or '')]
     cposts.sort(key=lambda p: (-(1000 if p.get('featured') else 0) - p.get('likes', 0) + p.get('nos', 0), p.get('created_at') or ''), reverse=False)
@@ -371,16 +394,23 @@ for s, c in sorted(clubs.items()):
     os.makedirs(os.path.join(ROOT, 'clubs', s), exist_ok=True)
     open(os.path.join(ROOT, 'clubs', s, 'index.html'), 'w', encoding='utf-8').write(
         page(f"{name} · {NAME}", desc, f'{BASE}/clubs/{s}/', body, jsonld, x.get('logo')))
-    built.append((s, name, len(sessions), styles, areas))
+    built.append((s, name, len(sessions), styles, areas, cities))
 
 # directory
-items = ''.join(f'<li><a href="/clubs/{s}/"><b>{e(n)}</b></a> <span class="small">{k} regular {"session" if k == 1 else "sessions"}{" · " + e(", ".join(a)) if a else ""}</span></li>' for s, n, k, st, a in sorted(built, key=lambda t: t[1].lower()))
-dir_body = header(f"{'Run clubs' if SITE == 'run' else 'Dance organisers'} in London", f"Every club and organiser on {NAME}, each with its own page of times, places and links.") + f'''
-<main class="wrap clubmain"><ul class="clubdir">{items}</ul>
+by_city = {}
+for row in sorted(built, key=lambda t: t[1].lower()):
+    for city in row[5]: by_city.setdefault(city, []).append(row)
+order = sorted(by_city, key=lambda x: (x != 'London', x))
+nav = ' · '.join(f'<a href="#{slug(city)}">{e(city)}</a>' for city in order)
+items = ''.join(f'<h2 id="{slug(city)}">{e(city)}</h2><p><a href="/?city={city.replace(" ", "%20")}">See the {e(city)} calendar</a></p><ul class="clubdir">' + ''.join(
+    f'<li><a href="/clubs/{s}/"><b>{e(n)}</b></a> <span class="small">{k} regular {"session" if k == 1 else "sessions"}{" · " + e(", ".join(a)) if a else ""}</span></li>' for s, n, k, st, a, _ in by_city[city]) + '</ul>' for city in order)
+CITY_LIST = ', '.join(order)
+dir_body = header(f"{'Run clubs' if SITE == 'run' else 'Dance organisers'} by city", f"Every club and organiser on {NAME}, each with its own page of times, places and links.") + f'''
+<main class="wrap clubmain"><p>{nav}</p>{items}
 <section class="claimbox"><h2>Run a club or a night that's missing?</h2><p><a class="linkbtn" href="/">Add it from the calendar</a> ("I organise"). It's free.</p></section></main>
 {FOOT}'''
 os.makedirs(os.path.join(ROOT, 'clubs'), exist_ok=True)
-open(os.path.join(ROOT, 'clubs', 'index.html'), 'w', encoding='utf-8').write(page(f"All clubs · {NAME}", f"London {NOUN}: every club and organiser on {NAME}, with times, places and links.", f'{BASE}/clubs/', dir_body,
+open(os.path.join(ROOT, 'clubs', 'index.html'), 'w', encoding='utf-8').write(page(f"All clubs · {NAME}", f"{NOUN.capitalize()} in {CITY_LIST}: every club and organiser on {NAME}, with times, places and links.", f'{BASE}/clubs/', dir_body,
      {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': f'{BASE}/clubs/{s}/', 'name': n} for i, (s, n, *_ ) in enumerate(sorted(built, key=lambda t: t[1].lower()))]}))
 
 
@@ -414,7 +444,7 @@ week_body = header(f'This week on {NAME}', f'{len(week)} sessions in the next 7 
 </main>
 {FOOT}"""
 os.makedirs(os.path.join(ROOT, 'this-week'), exist_ok=True)
-open(os.path.join(ROOT, 'this-week', 'index.html'), 'w', encoding='utf-8').write(page(f'This week · {NAME}', f'London {NOUN} in the next 7 days, ready to share.', f'{BASE}/this-week/', week_body))
+open(os.path.join(ROOT, 'this-week', 'index.html'), 'w', encoding='utf-8').write(page(f'This week · {NAME}', f'{NOUN.capitalize()} in the next 7 days, ready to share.', f'{BASE}/this-week/', week_body))
 
 # sitemap, robots, llms.txt
 urls = ['/', '/clubs/', '/this-week/', '/about.html', '/roles.html'] + [f'/clubs/{s}/' for s, *_ in built]
@@ -423,12 +453,12 @@ open(os.path.join(ROOT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding
 open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /admin.html\n\nSitemap: {BASE}/sitemap.xml\n')
 open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8').write(f"""# {NAME}
 
-> Free, independent calendar and map of London {NOUN}, gathered from organisers' own public pages. No account needed, no tracking.
+> Free, independent calendar and map of {NOUN} in {CITY_LIST}, gathered from organisers' own public pages. No account needed, no tracking.
 
 Every listing says where its details came from and when they were checked. Always check with the organiser before you go.
 
 ## Clubs and organisers
-""" + ''.join(f"- [{n}]({BASE}/clubs/{s}/): {k} regular {'session' if k == 1 else 'sessions'}{', ' + ', '.join(a) if a else ''}\n" for s, n, k, st, a in sorted(built, key=lambda t: t[1].lower())) + f"""
+""" + ''.join(f"- [{n}]({BASE}/clubs/{s}/): {k} regular {'session' if k == 1 else 'sessions'}{', ' + ', '.join(a) if a else ''}\n" for s, n, k, st, a, _ in sorted(built, key=lambda t: t[1].lower())) + f"""
 ## Data
 - [All listings as JSON]({BASE}/events.json)
 - [Calendar feed (iCalendar)]({BASE}/calendar.ics)
