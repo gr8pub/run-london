@@ -2,7 +2,7 @@
 
 A free calendar and map of London runs: parkruns, club runs, social runs and races, built from organisers' own public posters, posts and websites.
 
-No account is needed to browse. No ads, no analytics, no tracking cookies. Saved events, "I went" logs and streaks stay in the visitor's browser. Booking always happens on the organiser's own page.
+No account is needed to browse. No ads, no advertising trackers, no tracking cookies. Saved events, "I went" logs and streaks stay in the visitor's browser. Booking always happens on the organiser's own page.
 
 ## What runs where (read this before judging security)
 Older versions (up to 0.3) were a pure static site with no server. Since 0.15 that is no longer true:

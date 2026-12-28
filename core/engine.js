@@ -230,7 +230,7 @@ function inviteText(e, d) {
   const when = d ? d.toLocaleDateString(LOCALE, {weekday: 'long', day: 'numeric', month: 'long'}) : '';
   const where = [e.venue, e.postcode].filter(Boolean).join(', ');
   return [tr('invHi'), `${e.title}${e.organiser && !fold(e.title).includes(fold(e.organiser)) ? ' (' + e.organiser + ')' : ''}`, [when, e.start].filter(Boolean).join(', '), where,
-    `${location.origin}${location.pathname}#ev-${e.id}`, tr('invCheck')].filter(Boolean).join('\n');
+    shareUrl(e.id), tr('invCheck')].filter(Boolean).join('\n');
 }
 function card(r) {
   const e = r.ev;
@@ -257,6 +257,7 @@ function card(r) {
   const kind = e.kind && (SITE.kinds || {})[e.kind] ? `<span class="tag kind">${esc(SITE.kinds[e.kind])}</span>` : '';
   const anchor = r.first ? ` id="ev-${esc(e.id)}"` : '';
   return `<article${anchor} class="ev${o ? ' claimed own-' + colour : ''}${r.cancelled ? ' cancelled' : ''}">
+    ${PICS[e.id] && r.first ? `<img class="evpic" src="${esc(picUrl(e.id))}" alt="${esc(tr('picAlt', {x: e.title}))}" loading="lazy">` : ''}
     <h3>${esc(e.title)}</h3>
     ${changeLine}
     ${dist}
@@ -284,6 +285,8 @@ function card(r) {
       ${wentBlock(e, r)}
       <a class="linkbtn small" href="https://wa.me/?text=${encodeURIComponent(inviteText(e, r.d))}" target="_blank" rel="noopener noreferrer">${esc(tr('invBtn'))}</a>
       ${SB && dbIds.has(e.id) ? `<button type="button" class="linkbtn small safety" data-safety="${esc(e.id)}">${esc(tr('sfBtn'))}</button>` : ''}
+      <button type="button" class="linkbtn small" data-copylink="${esc(e.id)}">${esc(tr('shareEv'))}</button>
+      ${canConfirm || (SB && dbIds.has(e.id) && isAdmin) ? `<button type="button" class="linkbtn small" data-picture="${esc(e.id)}">${esc(tr('picBtn'))}</button>` : ''}
       <button type="button" data-save="${esc(e.id)}" class="${saved.has(e.id) ? 'saved' : ''}" aria-pressed="${saved.has(e.id)}">${esc(saved.has(e.id) ? tr('saved') : tr('save'))}</button>
     </div>
   </article>`;
@@ -339,6 +342,7 @@ function calLines(ev, t) {
   return [ev.detail, ev.price, t && t.guessedEnd ? tr('endNotGiven') : '',
     ev.link ? tr('calOrganiser', {x: ev.link}) : '',
     tr('calListing', {x: listingUrl(ev)}),
+    PICS[ev.id] ? tr('calPicture', {x: picUrl(ev.id)}) : '',
     tr('calAll', {x: siteUrl()}),
     tr('checkTravel')].filter(Boolean);
 }
@@ -395,6 +399,12 @@ function icsFor(ev, day, weekly) {
     });
   }
   lines.push(`URL:${listingUrl(ev)}`);
+  if (PICS[ev.id]) {
+    /* Calendar apps differ: some show these, many only show the picture's link in the notes. */
+    const u = picUrl(ev.id), h = esc(calLines(ev, times(ev, day)).join('\n')).replace(/\n/g, '<br>');
+    lines.push(`ATTACH;FMTTYPE=image/jpeg:${u}`, `IMAGE;VALUE=URI;DISPLAY=BADGE;FMTTYPE=image/jpeg:${u}`,
+      `X-ALT-DESC;FMTTYPE=text/html:<html><body><img src="${u}" width="320"><br>${h}</body></html>`);
+  }
   lines.push('END:VEVENT', 'END:VCALENDAR');
   return lines.join('\r\n');
 }
@@ -538,7 +548,7 @@ function renderCal(rows) {
   $('cal').innerHTML = html;
 }
 function setView(v) {
-  DEEP = false;
+  DEEP = false; ONLY = '';
   const mapOnly = v === 'map';
   if (!mapOnly) VIEW = v === 'cal' ? 'cal' : 'list';
   const mapShown = mapOnly && matchMedia('(max-width:860px)').matches;
@@ -600,15 +610,26 @@ function renderWall() {
   box.hidden = false;
 }
 
+/* Event pictures (organiser uploads) and the address to share for one event. */
+let PICS = {}, STATIC_IDS = new Set(), ONLY = '';
+const picUrl = id => PICS[id] ? `${SITE.supabaseUrl}/storage/v1/object/public/event-pictures/${SITE.site}/${id}?v=${Date.parse(PICS[id]) || 0}` : '';
+const shareUrl = id => STATIC_IDS.has(id) ? siteUrl() + 'e/' + id + '/' : siteUrl() + '#ev-' + id;
+async function loadPics() {
+  if (!SB) return;
+  try { const r = await withTimeout(SB.from('event_promo').select('event_id,image_at').eq('site', SITE.site), 8000); if (!r.error) PICS = Object.fromEntries(r.data.filter(x => x.image_at).map(x => [x.event_id, x.image_at])); } catch (e) { /* pictures are extras */ }
+}
 let renderSeq = 0, ALL_CITIES = false, CHOSEN = '';
 async function render() {
   const seq = ++renderSeq;
   const cal = VIEW === 'cal';
   let rows = filtered(cal ? calRange() : null), hidden = 0;
   if (near) { const n = await applyNear(rows); if (seq !== renderSeq) return; rows = n.rows; hidden = n.hidden; }
+  const only = DEEP && ONLY;
+  if (only) rows = rows.filter(r => r.ev.id === ONLY).slice(0, 6);
   setTitle();
   $('cal').hidden = !cal; $('list').hidden = cal; $('count').hidden = cal; $('when').disabled = cal;
   if (cal) renderCal(rows); else renderList(rows);
+  if (only && !cal && rows.length) $('list').insertAdjacentHTML('afterbegin', `<p><button type="button" class="linkbtn" data-showall="1">${esc(tr('showAll'))}</button></p>`);
   renderPick(); renderWall();
   $('nearNote').textContent = near ? tr('nearNote', {x: near.label}) + (hidden ? ' ' + (hidden === 1 ? tr('nearHiddenOne') : tr('nearHidden', {n: hidden})) : '') : '';
   if (!$('mapPane').classList.contains('hide') || matchMedia('(min-width:861px)').matches) renderMap(rows).then(() => map && map.invalidateSize());
@@ -664,7 +685,7 @@ function focusHash() {
   if (!ev) { $('count').textContent = tr('gone'); return; }
   picked.clear(); document.querySelectorAll('[data-style]').forEach(b => b.setAttribute('aria-pressed', 'false'));
   $('city').value = ''; $('savedOnly').checked = false; $('when').value = '365';
-  DEEP = true;
+  DEEP = true; ONLY = ev.id;
   $('listPane').classList.remove('hide'); if (VIEW !== 'list') { VIEW = 'list'; $('viewList').setAttribute('aria-pressed', 'true'); $('viewCal').setAttribute('aria-pressed', 'false'); }
   render();
   const el = document.getElementById('ev-' + m[1]);
@@ -677,6 +698,7 @@ async function start() {
     DEMO = location.hash === '#demo';
     const r = await fetch(DEMO ? 'demo-events.json' : 'events.json', {cache: 'no-cache'});
     EVENTS = await r.json();
+    STATIC_IDS = new Set(EVENTS.map(e => e.id));
   } catch (e) {
     $('count').textContent = tr('loadFail');
     return;
@@ -716,11 +738,39 @@ async function start() {
   focusHash();
   /* Database extras (owners, owner edits) arrive after the first paint, so a slow or sleeping database never blanks the page. */
   if (!DEMO) mergeDb().then(async () => {
+    await loadPics();
     if (!dbIds.size) { await new Promise(r => setTimeout(r, 2500)); await mergeDb(12000); }  /* the free database can take a few seconds to wake */
-    if (dbIds.size) { render(); await loadSocial(); await loadPick(); render(); }
+    if (dbIds.size) {
+      await loadPics(); render(); await loadSocial(); await loadPick(); render();
+      if (DEEP || /^#ev-/.test(location.hash)) focusHash();   /* cards grow as extras arrive, so land on the event again */
+    }
   });
 }
 
+/* Count "add to calendar" taps: one per event per browser per day, nothing about the person. */
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('.calrow a, .calrow button[data-ics]');
+  if (!t || !SB || DEMO) return;
+  const art = t.closest('article'), btn = t.parentElement.querySelector('[data-ics]');
+  const id = btn && btn.dataset.ics; if (!id || !art || !dbIds.has(id)) return;
+  const kind = t.dataset.ics ? 'file' : /google\./.test(t.href) ? 'google' : 'outlook';
+  const key = SITE.key + '-tap', day = ymd(today()), seen = store.get(key, {});
+  if (seen[id] === day) return;
+  seen[id] = day; store.set(key, seen);
+  SB.rpc('cal_tap', {p_event: id, p_kind: kind}).then(() => {}, () => {});
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest && e.target.closest('[data-copylink],[data-picture],[data-showall]');
+  if (!b) return;
+  if (b.dataset.showall) { DEEP = false; ONLY = ''; history.replaceState(null, '', location.pathname); $('when').value = '30'; render(); return; }
+  if (b.dataset.picture) { pictureDialog(b.dataset.picture); return; }
+  const ev = EVENTS.find(x => x.id === b.dataset.copylink); if (!ev) return;
+  const url = shareUrl(ev.id);
+  try {
+    if (navigator.share && matchMedia('(max-width:860px)').matches) await navigator.share({title: ev.title, url});
+    else { await navigator.clipboard.writeText(url); b.textContent = tr('copied'); setTimeout(() => { b.textContent = tr('shareEv'); }, 2000); }
+  } catch (err) { if (err && err.name !== 'AbortError') prompt(tr('shareEv'), url); }
+});
 document.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
@@ -975,6 +1025,54 @@ function logoSection(slug, cur) {
   });
   box.append(el('h3', '', tr('lgH')), pic, field(tr('lgFile'), file, tr('lgHint')), rl, up, rm, msg);
   return box;
+}
+/* A picture for one event: the organiser's poster or photo. Saved as JPEG so link previews and calendar apps can read it. */
+async function pictureDialog(id) {
+  const ev = EVENTS.find(x => x.id === id); if (!ev) return;
+  const path = `${SITE.site}/${id}`, box = el('div', 'logobox');
+  const pic = el('img', 'evpic'); pic.alt = ''; pic.hidden = !PICS[id]; if (PICS[id]) pic.src = picUrl(id);
+  const file = el('input'); file.type = 'file'; file.accept = 'image/png,image/jpeg,image/webp';
+  const rights = el('input'); rights.type = 'checkbox'; rights.id = 'picRights';
+  const rl = el('label', 'small'); rl.htmlFor = 'picRights'; rl.append(rights, ' ' + tr('picRights'));
+  const up = el('button', 'gbtn', tr('picUpload')); up.type = 'button';
+  const rm = el('button', 'linkish', tr('picRemove')); rm.type = 'button'; rm.hidden = !PICS[id];
+  const msg = el('p', 'small'); msg.setAttribute('role', 'status');
+  const stats = el('p', 'small');
+  SB.rpc('cal_stats', {p_event: id}).then(r => {
+    if (r.error) return;
+    const n = (r.data || []).reduce((a, x) => a + Number(x.n), 0);
+    stats.textContent = tr('picStats', {n});
+  }, () => {});
+  up.addEventListener('click', async () => {
+    const f = file.files && file.files[0];
+    if (!f || !/^image\/(png|jpeg|webp)$/.test(f.type) || f.size > 15 * 1024 * 1024) { msg.textContent = tr('lgPick'); return; }
+    if (!rights.checked) { msg.textContent = tr('lgTick'); return; }
+    up.disabled = true; msg.textContent = tr('lgWorking');
+    try {
+      const img = await createImageBitmap(f, {imageOrientation: 'from-image'});
+      const k = Math.min(1, 1200 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      let blob = await canvasBlob(c, 'image/jpeg', 0.82);
+      if (blob && blob.size > 400 * 1024) blob = await canvasBlob(c, 'image/jpeg', 0.6);
+      if (!blob || blob.size > 400 * 1024) throw new Error('too big');
+      const r = await SB.storage.from('event-pictures').upload(path, blob, {upsert: true, contentType: 'image/jpeg', cacheControl: '300'});
+      if (r.error) throw r.error;
+      const s = await SB.rpc('set_event_picture', {p_event: id, p_has: true});
+      if (s.error) throw s.error;
+      PICS[id] = new Date().toISOString(); pic.src = URL.createObjectURL(blob); pic.hidden = false; rm.hidden = false; file.value = '';
+      msg.textContent = tr('picSaved'); render();
+    } catch (e) { msg.textContent = tr('lgFail'); }
+    up.disabled = false;
+  });
+  rm.addEventListener('click', async () => {
+    const r = await SB.storage.from('event-pictures').remove([path]);
+    const s = r.error ? r : await SB.rpc('set_event_picture', {p_event: id, p_has: false});
+    if (s.error) { msg.textContent = tr('lgFail'); return; }
+    delete PICS[id]; pic.hidden = true; rm.hidden = true; msg.textContent = tr('picRemoved'); render();
+  });
+  box.append(el('h2', '', tr('picH', {x: ev.title})), el('p', 'small', tr('picIntro')), pic, field(tr('lgFile'), file, tr('picHint')), rl, up, rm, msg, stats);
+  showDialog([box]);
 }
 async function clubProfileDialog(name) {
   const slug = clubSlug(name);

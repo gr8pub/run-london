@@ -6,7 +6,7 @@ Reads config.js (site, name, domain), events.json and clubs.json (optional extra
 Pages are plain HTML with no scripts, so search engines and AI crawlers can read them as they are.
 A GitHub Action reruns this every night so the "next dates" stay current.
 """
-import datetime as dt, html, json, os, re
+import datetime as dt, html, json, os, re, shutil
 from zoneinfo import ZoneInfo
 
 LON = ZoneInfo('Europe/London')
@@ -445,6 +445,41 @@ week_body = header(f'This week on {NAME}', f'{len(week)} sessions in the next 7 
 {FOOT}"""
 os.makedirs(os.path.join(ROOT, 'this-week'), exist_ok=True)
 open(os.path.join(ROOT, 'this-week', 'index.html'), 'w', encoding='utf-8').write(page(f'This week · {NAME}', f'{NOUN.capitalize()} in the next 7 days, ready to share.', f'{BASE}/this-week/', week_body))
+
+# One small page per event, so a shared link shows that event's own title, time, place and picture, then opens it in the calendar.
+def load_pics():
+    import urllib.request
+    try:
+        url = re.search(r"supabaseUrl:\s*'([^']+)'", cfg).group(1)
+        key = re.search(r"supabaseKey:\s*'([^']+)'", cfg).group(1)
+        req = urllib.request.Request(f"{url}/rest/v1/event_promo?select=event_id,image_at&site=eq.{SITE}&image_at=not.is.null", headers={'apikey': key, 'Authorization': f'Bearer {key}'})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return {x['event_id']: f"{url}/storage/v1/object/public/event-pictures/{SITE}/{x['event_id']}?v={re.sub(r'[^0-9]', '', x['image_at'])[:14]}" for x in json.load(r)}
+    except Exception as ex:
+        print('event pictures not loaded:', type(ex).__name__)
+        return {}
+PICS = load_pics()
+shutil.rmtree(os.path.join(ROOT, 'e'), ignore_errors=True)
+for ev in events:
+    i = ev.get('id') or ''
+    if not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', i): continue
+    org = (ev.get('organiser') or '').strip()
+    pic = PICS.get(i)
+    share_img = pic or extra.get(slug(org), {}).get('logo')
+    when = when_text(ev)
+    if weekdays(ev) and (ev.get('rule') or {}).get('from'):
+        d = dt.date.fromisoformat(ev['rule']['from'])
+        if d > today: when += f' from {d.day} {d:%B %Y}'
+    desc = ' · '.join(x for x in [when, ev.get('venue'), ev.get('city') or 'London', ev.get('price')] if x)[:200]
+    body = header(ev.get('title'), desc) + f'''
+<main class="wrap clubmain">{f'<p><img class="evpic" src="{e(pic)}" alt="{e(ev.get("title"))}"></p>' if pic else ''}
+<p><a class="linkbtn" href="/#ev-{e(i)}">Open in the calendar</a></p></main>
+<script src="/core/go.js" data-to="/#ev-{e(i)}"></script>
+{FOOT}'''
+    out = page(f"{ev.get('title')} · {NAME}", desc, f'{BASE}/e/{i}/', body, None, share_img).replace("script-src 'none'", "script-src 'self'")
+    if pic: out = out.replace('content="summary">', 'content="summary_large_image">')
+    os.makedirs(os.path.join(ROOT, 'e', i), exist_ok=True)
+    open(os.path.join(ROOT, 'e', i, 'index.html'), 'w', encoding='utf-8').write(out)
 
 # sitemap, robots, llms.txt
 urls = ['/', '/clubs/', '/this-week/', '/about.html', '/roles.html'] + [f'/clubs/{s}/' for s, *_ in built]
