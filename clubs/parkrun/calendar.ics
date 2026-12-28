@@ -8,6 +8,15 @@ X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
 BEGIN:VTIMEZONE
+TZID:Asia/Singapore
+BEGIN:STANDARD
+TZOFFSETFROM:+0800
+TZOFFSETTO:+0800
+TZNAME:SGT
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VTIMEZONE
 TZID:Europe/London
 BEGIN:DAYLIGHT
 TZOFFSETFROM:+0000
@@ -26,7 +35,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:mile-end-parkrun@run.forefoot.org
-DTSTAMP:20261228T042032Z
+DTSTAMP:20261228T090424Z
 DTSTART;TZID=Europe/London:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -41,5 +50,80 @@ DESCRIPTION:Weekly free 5k community event. Register before your first vis
 LOCATION:In front of Mile End Stadium\, Mile End Park\, Burdett Road\, E3 
  4HL\, London
 URL:https://www.parkrun.org.uk/mileend/
+END:VEVENT
+BEGIN:VEVENT
+UID:heaton-parkrun@run.forefoot.org
+DTSTAMP:20261228T090424Z
+DTSTART;TZID=Europe/London:20270102T090000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Heaton parkrun
+DESCRIPTION:Free weekly timed 5k. Walk\, jog or run. Register once before 
+ your first visit and bring your barcode.\nOrganiser: parkrun\nCheck with 
+ the organiser before you go: details change. Book only through the organi
+ ser's own page.\nListed on Forefoot Run: https://run.forefoot.org/#ev-hea
+ ton-parkrun
+LOCATION:Heaton Park\, Manchester
+URL:https://www.parkrun.org.uk/heaton/
+END:VEVENT
+BEGIN:VEVENT
+UID:cannon-hill-parkrun@run.forefoot.org
+DTSTAMP:20261228T090424Z
+DTSTART;TZID=Europe/London:20270102T090000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Cannon Hill parkrun
+DESCRIPTION:Free weekly timed 5k. Walk\, jog or run. Register once before 
+ your first visit and bring your barcode.\nOrganiser: parkrun\nCheck with 
+ the organiser before you go: details change. Book only through the organi
+ ser's own page.\nListed on Forefoot Run: https://run.forefoot.org/#ev-can
+ non-hill-parkrun
+LOCATION:Cannon Hill Park\, Birmingham
+URL:https://www.parkrun.org.uk/cannonhill/
+END:VEVENT
+BEGIN:VEVENT
+UID:ashton-court-parkrun@run.forefoot.org
+DTSTAMP:20261228T090424Z
+DTSTART;TZID=Europe/London:20270102T090000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Ashton Court parkrun
+DESCRIPTION:Free weekly timed 5k. Walk\, jog or run. Register once before 
+ your first visit and bring your barcode.\nOrganiser: parkrun\nCheck with 
+ the organiser before you go: details change. Book only through the organi
+ ser's own page.\nListed on Forefoot Run: https://run.forefoot.org/#ev-ash
+ ton-court-parkrun
+LOCATION:Ashton Court Estate\, Bristol
+URL:https://www.parkrun.org.uk/ashtoncourt/
+END:VEVENT
+BEGIN:VEVENT
+UID:edinburgh-parkrun@run.forefoot.org
+DTSTAMP:20261228T090424Z
+DTSTART;TZID=Europe/London:20270102T093000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Edinburgh parkrun
+DESCRIPTION:Free weekly timed 5k. Walk\, jog or run. Register once before 
+ your first visit and bring your barcode.\nOrganiser: parkrun\nCheck with 
+ the organiser before you go: details change. Book only through the organi
+ ser's own page.\nListed on Forefoot Run: https://run.forefoot.org/#ev-edi
+ nburgh-parkrun
+LOCATION:Edinburgh promenade\, Edinburgh
+URL:https://www.parkrun.org.uk/edinburgh/
+END:VEVENT
+BEGIN:VEVENT
+UID:east-coast-parkrun@run.forefoot.org
+DTSTAMP:20261228T090424Z
+DTSTART;TZID=Asia/Singapore:20270102T073000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:East Coast Park parkrun
+DESCRIPTION:Free weekly timed 5k. Walk\, jog or run. Register once before 
+ your first visit and bring your barcode.\nOrganiser: parkrun\nCheck with 
+ the organiser before you go: details change. Book only through the organi
+ ser's own page.\nListed on Forefoot Run: https://run.forefoot.org/#ev-eas
+ t-coast-parkrun
+LOCATION:East Coast Park\, Car Park B1\, Singapore
+URL:https://www.parkrun.sg/eastcoastpark/
 END:VEVENT
 END:VCALENDAR
