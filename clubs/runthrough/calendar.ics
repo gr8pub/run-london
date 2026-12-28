@@ -1,0 +1,174 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:RunThrough (Forefoot Run)
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:runthrough-aintree-jan-2027@run.forefoot.org
+DTSTAMP:20261228T091248Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Run Aintree Half\, 10K and 5K
+DESCRIPTION:Half 10:00\, 10K 10:45\, 5K 10:55.\nOrganiser: RunThrough\nChe
+ ck with the organiser before you go: details change. Book only through th
+ e organiser's own page.\nListed on Forefoot Run: https://run.forefoot.org
+ /#ev-runthrough-aintree-jan-2027
+LOCATION:Aintree Racecourse\, Ormskirk Road\, L9 5AS\, Liverpool
+URL:https://www.runthrough.co.uk/event/run-aintree-half-marathon-10k-5k-ja
+ nuary-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:runthrough-battersea-jan-2027@run.forefoot.org
+DTSTAMP:20261228T091248Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Battersea Park Half\, 10K and 5K
+DESCRIPTION:5K 10:15\, half 10:40\, 10K 11:25.\nOrganiser: RunThrough\nChe
+ ck with the organiser before you go: details change. Book only through th
+ e organiser's own page.\nListed on Forefoot Run: https://run.forefoot.org
+ /#ev-runthrough-battersea-jan-2027
+LOCATION:Millennium Arena\, Battersea Park\, SW11 4NJ\, London
+URL:https://www.runthrough.co.uk/event/battersea-park-5k-10k-half-marathon
+ -january-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:runthrough-victoria-park-jan-2027@run.forefoot.org
+DTSTAMP:20261228T091248Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Victoria Park Half\, 10K and 5K
+DESCRIPTION:Half 09:30\, 10K 10:00\, 5K 11:15.\nOrganiser: RunThrough\nChe
+ ck with the organiser before you go: details change. Book only through th
+ e organiser's own page.\nListed on Forefoot Run: https://run.forefoot.org
+ /#ev-runthrough-victoria-park-jan-2027
+LOCATION:Victoria Park\, St Marks Gate\, Old Ford\, E9 5HT\, London
+URL:https://www.runthrough.co.uk/event/victoria-park-half-marathon-10k-5k-
+ january-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:runthrough-olympic-park-jan-2027@run.forefoot.org
+DTSTAMP:20261228T091248Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Queen Elizabeth Olympic Park 5K and 10K
+DESCRIPTION:Organiser: RunThrough\nCheck with the organiser before you go:
+  details change. Book only through the organiser's own page.\nListed on F
+ orefoot Run: https://run.forefoot.org/#ev-runthrough-olympic-park-jan-202
+ 7
+LOCATION:Olympic North Park\, 1A Honour Lea Avenue\, E20 1DY\, London
+URL:https://www.runthrough.co.uk/event/queen-elizabeth-olympic-park-5k-10k
+ -january-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:runthrough-regents-jan-2027@run.forefoot.org
+DTSTAMP:20261228T091248Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Regent's Park 5K and 10K
+DESCRIPTION:Organiser: RunThrough\nCheck with the organiser before you go:
+  details change. Book only through the organiser's own page.\nListed on F
+ orefoot Run: https://run.forefoot.org/#ev-runthrough-regents-jan-2027
+LOCATION:Regent's Park\, The Broad Walk\, NW1 4NR\, London
+URL:https://www.runthrough.co.uk/event/regents-park-5k-10k-january-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:runthrough-heaton-jan-2027@run.forefoot.org
+DTSTAMP:20261228T091248Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Heaton Park Half\, 10K\, 5K and juniors
+DESCRIPTION:Half 09:30\, 10K 10:00\, 5K 10:10\, juniors 12:00.\nOrganiser:
+  RunThrough\nCheck with the organiser before you go: details change. Book
+  only through the organiser's own page.\nListed on Forefoot Run: https://
+ run.forefoot.org/#ev-runthrough-heaton-jan-2027
+LOCATION:Heaton Park\, Middleton Road\, M25 2SW\, Manchester
+URL:https://www.runthrough.co.uk/event/run-heaton-park-5k-10k-half-maratho
+ n-junior-race-january-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:runthrough-newcastle-10k-2027@run.forefoot.org
+DTSTAMP:20261228T091248Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Newcastle 10K
+DESCRIPTION:Sub-40 wave 09:00\, main wave 09:20.\nOrganiser: RunThrough\nC
+ heck with the organiser before you go: details change. Book only through 
+ the organiser's own page.\nTo check: The page also shows 17 January and a
+  second postcode\, NE1 3DE\nListed on Forefoot Run: https://run.forefoot.
+ org/#ev-runthrough-newcastle-10k-2027
+LOCATION:Quayside\, NE1 3DX\, Newcastle
+URL:https://www.runthrough.co.uk/event/newcastle-10k-january-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:runthrough-night-battersea-2027-01@run.forefoot.org
+DTSTAMP:20261228T091248Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Battersea Park free training night
+DESCRIPTION:Organiser: RunThrough\nCheck with the organiser before you go:
+  details change. Book only through the organiser's own page.\nListed on F
+ orefoot Run: https://run.forefoot.org/#ev-runthrough-night-battersea-2027
+ -01
+LOCATION:Battersea Park Millennium Arena\, London
+URL:https://www.runthroughcoach.com/track-nights
+END:VEVENT
+BEGIN:VEVENT
+UID:runthrough-night-birmingham-2027-01@run.forefoot.org
+DTSTAMP:20261228T091248Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Birmingham free training night
+DESCRIPTION:Organiser: RunThrough\nCheck with the organiser before you go:
+  details change. Book only through the organiser's own page.\nListed on F
+ orefoot Run: https://run.forefoot.org/#ev-runthrough-night-birmingham-202
+ 7-01
+LOCATION:Alexander Stadium\, Birmingham
+URL:https://www.runthroughcoach.com/track-nights
+END:VEVENT
+BEGIN:VEVENT
+UID:runthrough-night-manchester-2027-01@run.forefoot.org
+DTSTAMP:20261228T091248Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Manchester free training night
+DESCRIPTION:Organiser: RunThrough\nCheck with the organiser before you go:
+  details change. Book only through the organiser's own page.\nTo check: S
+ essions move around the city\nListed on Forefoot Run: https://run.forefoo
+ t.org/#ev-runthrough-night-manchester-2027-01
+LOCATION:Longford Park\, Manchester
+URL:https://www.runthroughcoach.com/track-nights
+END:VEVENT
+BEGIN:VEVENT
+UID:runthrough-night-leeds-2027-01@run.forefoot.org
+DTSTAMP:20261228T091248Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Leeds free training night
+DESCRIPTION:Organiser: RunThrough\nCheck with the organiser before you go:
+  details change. Book only through the organiser's own page.\nListed on F
+ orefoot Run: https://run.forefoot.org/#ev-runthrough-night-leeds-2027-01
+LOCATION:John Charles Centre\, Leeds
+URL:https://www.runthroughcoach.com/track-nights
+END:VEVENT
+END:VCALENDAR

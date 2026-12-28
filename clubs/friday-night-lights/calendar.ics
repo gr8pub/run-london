@@ -1,0 +1,69 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Friday Night Lights (Forefoot Run)
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:fnl-light-up-run-2027@run.forefoot.org
+DTSTAMP:20261228T091247Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:The Light Up Run
+DESCRIPTION:Powered by British Gas.\nOrganiser: Friday Night Lights\nCheck
+  with the organiser before you go: details change. Book only through the 
+ organiser's own page.\nListed on Forefoot Run: https://run.forefoot.org/#
+ ev-fnl-light-up-run-2027
+LOCATION:Burgess Park\, Albany Road\, SE5 0AL\, London
+URL:https://www.fridaynightlights.run/event-details-registration/the-light
+ -up-run
+END:VEVENT
+BEGIN:VEVENT
+UID:fnl-janmaxxing-cardiff-2027@run.forefoot.org
+DTSTAMP:20261228T091247Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Janmaxxing Cardiff
+DESCRIPTION:Presented by Beefeater 0.0.\nOrganiser: Friday Night Lights\nC
+ heck with the organiser before you go: details change. Book only through 
+ the organiser's own page.\nListed on Forefoot Run: https://run.forefoot.o
+ rg/#ev-fnl-janmaxxing-cardiff-2027
+LOCATION:The Glassworks\, 4 Wharton Street\, CF10 1AG\, Cardiff
+URL:https://www.fridaynightlights.run/event-details-registration/beefeater
+ -0-0-presents-janmaxxing-cardiff
+END:VEVENT
+BEGIN:VEVENT
+UID:fnl-janmaxxing-london-2027@run.forefoot.org
+DTSTAMP:20261228T091247Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Janmaxxing London
+DESCRIPTION:Presented by Beefeater 0.0.\nOrganiser: Friday Night Lights\nC
+ heck with the organiser before you go: details change. Book only through 
+ the organiser's own page.\nListed on Forefoot Run: https://run.forefoot.o
+ rg/#ev-fnl-janmaxxing-london-2027
+LOCATION:Kings Head\, 84 Upper Tooting Road\, SW17 7PB\, London
+URL:https://www.fridaynightlights.run/event-details-registration/beefeater
+ -0-0-presents-janmaxxing-london
+END:VEVENT
+END:VCALENDAR

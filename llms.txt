@@ -1,6 +1,6 @@
 # Forefoot Run
 
-> Free, independent calendar and map of runs in London, Austin, Barcelona, Berlin, Birmingham, Boston, Bristol, Chicago, Edinburgh, Hamburg, Helsinki, Hong Kong, Los Angeles, Manchester, Miami, Newcastle, Paris, Poznan, Singapore, Tokyo, Toronto, Yerevan, gathered from organisers' own public pages. No account needed, no tracking.
+> Free, independent calendar and map of runs in London, Austin, Barcelona, Berlin, Birmingham, Boston, Bristol, Cardiff, Chicago, Edinburgh, Hamburg, Helsinki, Hong Kong, Leeds, Liverpool, Los Angeles, Manchester, Miami, Newcastle, Paris, Poznan, Singapore, Tokyo, Toronto, Yerevan, gathered from organisers' own public pages. No account needed, no tracking.
 
 Every listing says where its details came from and when they were checked. Always check with the organiser before you go.
 
@@ -11,15 +11,17 @@ Every listing says where its details came from and when they were checked. Alway
 - [Canary Wharf Run Club](https://run.forefoot.org/clubs/canary-wharf-run-club/): 2 regular sessions, Canary Wharf
 - [Circle](https://run.forefoot.org/clubs/circle/): 1 regular session, 1 rue de Marseille
 - [Founders Running Club](https://run.forefoot.org/clubs/founders-running-club/): 14 regular sessions, 10A Perak Road, Sai Ying Pun, The Regent's Park
+- [Friday Night Lights](https://run.forefoot.org/clubs/friday-night-lights/): 3 regular sessions, 4 Wharton Street, 84 Upper Tooting Road, Albany Road
 - [Generali Berlin Marathon](https://run.forefoot.org/clubs/generali-berlin-marathon/): 1 regular session
 - [Great Run](https://run.forefoot.org/clubs/great-run/): 1 regular session, Newcastle
-- [Hackney Moves](https://run.forefoot.org/clubs/hackney-moves/): 1 regular session, Hackney
+- [Hackney Moves](https://run.forefoot.org/clubs/hackney-moves/): 3 regular sessions, Hackney
 - [London Landmarks Half Marathon](https://run.forefoot.org/clubs/london-landmarks-half-marathon/): 1 regular session
 - [London Marathon Events](https://run.forefoot.org/clubs/london-marathon-events/): 2 regular sessions
 - [London Social Runners](https://run.forefoot.org/clubs/london-social-runners/): 2 regular sessions, 2-24 Kensington High Street, South Bank
 - [On and Friday Night Lights](https://run.forefoot.org/clubs/on-and-friday-night-lights/): 1 regular session, Canary Wharf
 - [parkrun](https://run.forefoot.org/clubs/parkrun/): 6 regular sessions, Burdett Road
 - [Royal Parks Half Marathon](https://run.forefoot.org/clubs/royal-parks-half-marathon/): 1 regular session
+- [RunThrough](https://run.forefoot.org/clubs/runthrough/): 11 regular sessions, 1A Honour Lea Avenue, Middleton Road, Old Ford, Ormskirk Road, The Broad Walk
 - [Swifty Mondays](https://run.forefoot.org/clubs/swifty-mondays/): 1 regular session, 10 Gainsford Street
 - [Tokyo Marathon Foundation](https://run.forefoot.org/clubs/tokyo-marathon-foundation/): 1 regular session, Shinjuku
 

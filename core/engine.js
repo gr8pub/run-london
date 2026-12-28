@@ -303,7 +303,7 @@ function renderList(rows) {
 }
 
 /* Times are always the local time of the city the session is in. */
-const CITY_INFO = {London: {ll: [51.509, -0.118]}, Manchester: {ll: [53.48, -2.244]}, Birmingham: {ll: [52.48, -1.9]}, Bristol: {ll: [51.455, -2.59]}, Edinburgh: {ll: [55.953, -3.19]},
+const CITY_INFO = {London: {ll: [51.509, -0.118]}, Manchester: {ll: [53.48, -2.244]}, Birmingham: {ll: [52.48, -1.9]}, Bristol: {ll: [51.455, -2.59]}, Cardiff: {ll: [51.481, -3.179]}, Liverpool: {ll: [53.408, -2.991]}, Leeds: {ll: [53.8, -1.549]}, Newcastle: {ll: [54.978, -1.617]}, Edinburgh: {ll: [55.953, -3.19]},
   Paris: {tz: 'Europe/Paris', ll: [48.857, 2.352]}, Berlin: {tz: 'Europe/Berlin', ll: [52.52, 13.405]}, Hamburg: {tz: 'Europe/Berlin', ll: [53.55, 9.99]}, Barcelona: {tz: 'Europe/Madrid', ll: [41.39, 2.17]},
   Helsinki: {tz: 'Europe/Helsinki', ll: [60.17, 24.94]}, Poznan: {tz: 'Europe/Warsaw', ll: [52.41, 16.93]}, Yerevan: {tz: 'Asia/Yerevan', ll: [40.18, 44.51]},
   'Hong Kong': {tz: 'Asia/Hong_Kong', ll: [22.302, 114.177]}, Singapore: {tz: 'Asia/Singapore', ll: [1.303, 103.835]}, Tokyo: {tz: 'Asia/Tokyo', ll: [35.68, 139.76]},
