@@ -1,0 +1,55 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Brighton Running Girls (Forefoot Run)
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:brighton-running-girls-wed@run.forefoot.org
+DTSTAMP:20261228T091430Z
+DTSTART;TZID=Europe/London:20261230T183000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Brighton Running Girls\, Wednesday
+DESCRIPTION:Social run with pacers\, about 6 to 6:30 per km.\nOrganiser: B
+ righton Running Girls\nCheck with the organiser before you go: details ch
+ ange. Book only through the organiser's own page.\nListed on Forefoot Run
+ : https://run.forefoot.org/#ev-brighton-running-girls-wed
+LOCATION:SPRO Coffee Co\, 47 Norfolk Square\, BN1 2PA\, Brighton
+URL:https://www.eventbrite.co.uk/e/brgs-weekly-runs-tickets-1096283797349
+END:VEVENT
+BEGIN:VEVENT
+UID:brighton-running-girls-sun@run.forefoot.org
+DTSTAMP:20261228T091430Z
+DTSTART;TZID=Europe/London:20270103T090000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Brighton Running Girls\, Sunday
+DESCRIPTION:Social run with pacers\, about 6 to 6:30 per km.\nOrganiser: B
+ righton Running Girls\nCheck with the organiser before you go: details ch
+ ange. Book only through the organiser's own page.\nListed on Forefoot Run
+ : https://run.forefoot.org/#ev-brighton-running-girls-sun
+LOCATION:SPRO Coffee Co\, 47 Norfolk Square\, BN1 2PA\, Brighton
+URL:https://www.eventbrite.co.uk/e/brgs-weekly-runs-tickets-1096283797349
+END:VEVENT
+END:VCALENDAR

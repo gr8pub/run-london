@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Angry Pablo (Forefoot Run)
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:angry-pablo-fri@run.forefoot.org
+DTSTAMP:20261228T091430Z
+DTSTART;TZID=Europe/London:20270101T070000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Angry Pablo Social Run Club
+DESCRIPTION:Relaxed 5k\, then coffee.\nOrganiser: Angry Pablo\nCheck with 
+ the organiser before you go: details change. Book only through the organi
+ ser's own page.\nTo check: Details from a February 2026 article: confirm 
+ with the club\nListed on Forefoot Run: https://run.forefoot.org/#ev-angry
+ -pablo-fri
+LOCATION:FIKA at Sea Lanes\, Brighton
+URL:https://www.londonmarathonevents.co.uk/brighton-marathon-weekend/artic
+ le/where-find-your-people-running-communities-brighton-hove
+END:VEVENT
+END:VCALENDAR
