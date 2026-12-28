@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:hackney-half-2027@run.forefoot.org
-DTSTAMP:20261228T090424Z
+DTSTAMP:20261228T091318Z
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270517
 SUMMARY:Hackney Half 2027
@@ -39,5 +39,32 @@ DESCRIPTION:Part of the Hackney Moves weekend\, 14 to 16 May 2027.\nOrgani
  ps://run.forefoot.org/#ev-hackney-half-2027
 LOCATION:Hackney\, London
 URL:https://www.hackneymoves.com/half-marathon
+END:VEVENT
+BEGIN:VEVENT
+UID:hackney-10k-2027@run.forefoot.org
+DTSTAMP:20261228T091318Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270515
+SUMMARY:HOKA Hackney 10K night run
+DESCRIPTION:Closed roads\, after-party. Register your interest: entries no
+ t yet open.\nOrganiser: Hackney Moves\nCheck with the organiser before yo
+ u go: details change. Book only through the organiser's own page.\nListed
+  on Forefoot Run: https://run.forefoot.org/#ev-hackney-10k-2027
+LOCATION:Queen Elizabeth Olympic Park\, London
+URL:https://www.hackneymoves.com/hackney-10k
+END:VEVENT
+BEGIN:VEVENT
+UID:hackney-5k-2027@run.forefoot.org
+DTSTAMP:20261228T091318Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:HOKA Hackney 5K
+DESCRIPTION:Beginner friendly: run\, jog or walk. Sign-up coming soon.\nOr
+ ganiser: Hackney Moves\nCheck with the organiser before you go: details c
+ hange. Book only through the organiser's own page.\nTo check: Start time 
+ and venue not yet published\nListed on Forefoot Run: https://run.forefoot
+ .org/#ev-hackney-5k-2027
+LOCATION:London
+URL:https://www.hackneymoves.com/5k
 END:VEVENT
 END:VCALENDAR

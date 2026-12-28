@@ -26,15 +26,15 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:run-the-wharf@run.forefoot.org
-DTSTAMP:20261228T090424Z
+DTSTAMP:20261228T091318Z
 DTSTART;VALUE=DATE:20270902
 DTEND;VALUE=DATE:20270903
 SUMMARY:Run the Wharf 2027 (Friday Night Lights)
 DESCRIPTION:Early bird tickets sold out\; next release coming.\nOrganiser:
   On and Friday Night Lights\nCheck with the organiser before you go: deta
- ils change. Book only through the organiser's own page.\nTo check: Named 
- Friday Night Lights but 2 Sep 2027 is a Thursday\nListed on Forefoot Run:
-  https://run.forefoot.org/#ev-run-the-wharf
+ ils change. Book only through the organiser's own page.\nListed on Forefo
+ ot Run: https://run.forefoot.org/#ev-run-the-wharf
 LOCATION:Canary Wharf\, London
+URL:https://www.fridaynightlights.run/
 END:VEVENT
 END:VCALENDAR
