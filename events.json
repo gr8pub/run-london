@@ -3578,7 +3578,7 @@
   "date": "2027-01-17",
   "start": "09:30",
   "end": "12:30",
-  "detail": "Beginner-friendly 5k, then a daytime reggaeton coffee rave. The run is optional. Part of the Dry Jan series.",
+  "detail": "Bag drop from 9:00, beginner-friendly 5k from the cafe at 9:30, then the rave 10:30 to 12:30. The run is optional. Part of the Dry Jan series.",
   "venue": "SAND coffee, City Road (Old Street)",
   "address": "205 City Road",
   "postcode": "EC1V 1JN",
@@ -3589,9 +3589,8 @@
   "distance": "5k",
   "pace": "",
   "checks": [
-   "Date, time, price and venue read from the organiser's Cliq ticket page on 29 Dec 2026",
-   "Street address from SAND's own website",
-   "Meeting time for the run is not stated separately: check the ticket page"
+   "Date, times, price and venue read from the organiser's Cliq ticket page on 29 Dec 2026",
+   "Street address from SAND's own website"
   ],
   "source": "Coffee Culture's Cliq ticket page. Read 29 Dec 2026.",
   "kind": "series",
@@ -3610,7 +3609,7 @@
   "date": "2027-01-24",
   "start": "09:30",
   "end": "12:30",
-  "detail": "Beginner-friendly 5k, then a daytime Afrobeats and Afro house coffee rave. The run is optional. Part of the Dry Jan series.",
+  "detail": "Bag drop from 9:00, beginner-friendly 5k from the cafe at 9:30, then the rave 10:30 to 12:30. The run is optional. Part of the Dry Jan series.",
   "venue": "SAND coffee, City Road (Old Street)",
   "address": "205 City Road",
   "postcode": "EC1V 1JN",
@@ -3621,9 +3620,8 @@
   "distance": "5k",
   "pace": "",
   "checks": [
-   "Date, time, price and venue read from the organiser's Cliq ticket page on 29 Dec 2026",
-   "Street address from SAND's own website",
-   "Meeting time for the run is not stated separately: check the ticket page"
+   "Date, times, price and venue read from the organiser's Cliq ticket page on 29 Dec 2026",
+   "Street address from SAND's own website"
   ],
   "source": "Coffee Culture's Cliq ticket page. Read 29 Dec 2026.",
   "kind": "series",
@@ -3642,7 +3640,7 @@
   "date": "2027-01-31",
   "start": "09:30",
   "end": "12:30",
-  "detail": "Beginner-friendly 5k, then a daytime Punjabi coffee rave. The run is optional. Part of the Dry Jan series.",
+  "detail": "Bag drop from 9:00, beginner-friendly 5k from the cafe at 9:30, then the rave 10:30 to 12:30. The run is optional. Part of the Dry Jan series.",
   "venue": "SAND coffee, City Road (Old Street)",
   "address": "205 City Road",
   "postcode": "EC1V 1JN",
@@ -3653,9 +3651,8 @@
   "distance": "5k",
   "pace": "",
   "checks": [
-   "Date, time, price and venue read from the organiser's Cliq ticket page on 29 Dec 2026",
-   "Street address from SAND's own website",
-   "Meeting time for the run is not stated separately: check the ticket page"
+   "Date, times, price and venue read from the organiser's Cliq ticket page on 29 Dec 2026",
+   "Street address from SAND's own website"
   ],
   "source": "Coffee Culture's Cliq ticket page. Read 29 Dec 2026.",
   "kind": "series",
@@ -3691,6 +3688,37 @@
   ],
   "source": "Coffee Culture's Luma page. Read 29 Dec 2026.",
   "kind": "series",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "commonldn-bollywood-2027-01-09",
+  "title": "Common LDN x Coffee Culture, Bollywood run to coffee rave",
+  "organiser": "Common LDN",
+  "styles": [
+   "social"
+  ],
+  "date": "2027-01-09",
+  "start": "11:00",
+  "end": "13:30",
+  "detail": "Community run from 11:00, optional, all abilities, then an alcohol-free Bollywood coffee rave 12:00 to 13:30.",
+  "venue": "SAND coffee, City Road (Old Street)",
+  "address": "205 City Road",
+  "postcode": "EC1V 1JN",
+  "city": "London",
+  "price": "£12.50 to £17.50",
+  "discounts": [],
+  "link": "https://common-ldn.thecliq.app/event/bollywoodn-to-rave-27",
+  "pace": "",
+  "checks": [
+   "The ticket page header says 10:30, its description says 11:00: check before you go",
+   "Distance not stated on the ticket page",
+   "Street address from SAND's own website"
+  ],
+  "source": "https://common-ldn.thecliq.app/event/bollywoodn-to-rave-27, 29 Dec 2026",
+  "kind": "series",
+  "lat": 51.528252,
+  "lng": -0.091069,
   "checked": "2026-12-29",
   "checked_by": "source"
  }
