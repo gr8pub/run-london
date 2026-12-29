@@ -1,32 +1,70 @@
 # Forefoot Run
 
-> Free, independent calendar and map of runs in London, Austin, Barcelona, Berlin, Birmingham, Boston, Brighton, Bristol, Cardiff, Chicago, Edinburgh, Hamburg, Helsinki, Hong Kong, Leeds, Liverpool, Los Angeles, Manchester, Miami, Newcastle, Paris, Poznan, Singapore, Tokyo, Toronto, Yerevan, gathered from organisers' own public pages. No account needed, no tracking.
+> Free, independent calendar and map of runs in London, Amsterdam, Austin, Barcelona, Berlin, Birmingham, Boston, Brighton, Bristol, Cape Town, Cardiff, Chicago, Copenhagen, Dubai, Dublin, Edinburgh, Glasgow, Hamburg, Helsinki, Hong Kong, Leeds, Lisbon, Liverpool, Los Angeles, Madrid, Manchester, Melbourne, Miami, Milan, New York, Newcastle, Paris, Poznan, Rome, Singapore, Stockholm, Sydney, Tokyo, Toronto, Vienna, Yerevan, gathered from organisers' own public pages. No account needed, no tracking.
 
 Every listing says where its details came from and when they were checked. Always check with the organiser before you go.
 
 ## Clubs and organisers
+- [20 km de Paris](https://run.forefoot.org/clubs/20-km-de-paris/): 1 regular session
 - [Angry Pablo](https://run.forefoot.org/clubs/angry-pablo/): 1 regular session
 - [Bank of America Chicago Marathon](https://run.forefoot.org/clubs/bank-of-america-chicago-marathon/): 1 regular session
 - [Bermondsey Street Runners](https://run.forefoot.org/clubs/bermondsey-street-runners/): 3 regular sessions, 72 Bermondsey Street, Bermondsey
 - [Boston Athletic Association](https://run.forefoot.org/clubs/boston-athletic-association/): 1 regular session
 - [Brighton Running Girls](https://run.forefoot.org/clubs/brighton-running-girls/): 2 regular sessions, 47 Norfolk Square
+- [BTR Liverpool](https://run.forefoot.org/clubs/btr-liverpool/): 1 regular session
 - [Canary Wharf Run Club](https://run.forefoot.org/clubs/canary-wharf-run-club/): 2 regular sessions, Canary Wharf
+- [Cape Town Marathon](https://run.forefoot.org/clubs/cape-town-marathon/): 1 regular session
+- [Cardiff Half Marathon](https://run.forefoot.org/clubs/cardiff-half-marathon/): 1 regular session
 - [Circle](https://run.forefoot.org/clubs/circle/): 1 regular session, 1 rue de Marseille
-- [Founders Running Club](https://run.forefoot.org/clubs/founders-running-club/): 14 regular sessions, 10A Perak Road, Sai Ying Pun, The Regent's Park
+- [Copenhagen Marathon](https://run.forefoot.org/clubs/copenhagen-marathon/): 1 regular session
+- [Correr Lisboa](https://run.forefoot.org/clubs/correr-lisboa/): 2 regular sessions, Av. Professor Gama Pinto
+- [Dubai Marathon](https://run.forefoot.org/clubs/dubai-marathon/): 1 regular session
+- [Dublin Marathon](https://run.forefoot.org/clubs/dublin-marathon/): 1 regular session
+- [Edinburgh Marathon Festival](https://run.forefoot.org/clubs/edinburgh-marathon-festival/): 1 regular session
+- [Founders Running Club](https://run.forefoot.org/clubs/founders-running-club/): 17 regular sessions, 10A Perak Road, Højbro Plads 8, Sai Ying Pun, The Regent's Park, Zocherstraat 10
 - [Friday Night Lights](https://run.forefoot.org/clubs/friday-night-lights/): 3 regular sessions, 4 Wharton Street, 84 Upper Tooting Road, Albany Road
+- [Frontrunners Toronto at The 519](https://run.forefoot.org/clubs/frontrunners-toronto-at-the-519/): 2 regular sessions, 519 Church Street
 - [Generali Berlin Marathon](https://run.forefoot.org/clubs/generali-berlin-marathon/): 1 regular session
-- [Great Run](https://run.forefoot.org/clubs/great-run/): 1 regular session, Newcastle
+- [Generali Berliner Halbmarathon](https://run.forefoot.org/clubs/generali-berliner-halbmarathon/): 1 regular session
+- [Glasgow Frontrunners](https://run.forefoot.org/clubs/glasgow-frontrunners/): 2 regular sessions, Cowcaddens Road
+- [GoodGym](https://run.forefoot.org/clubs/goodgym/): 4 regular sessions
+- [Great Run](https://run.forefoot.org/clubs/great-run/): 4 regular sessions, Newcastle
 - [Hackney Moves](https://run.forefoot.org/clubs/hackney-moves/): 3 regular sessions, Hackney
+- [Leeds Dock Running Club](https://run.forefoot.org/clubs/leeds-dock-running-club/): 1 regular session, Armouries Way
 - [London Landmarks Half Marathon](https://run.forefoot.org/clubs/london-landmarks-half-marathon/): 1 regular session
 - [London Marathon Events](https://run.forefoot.org/clubs/london-marathon-events/): 2 regular sessions
 - [London Social Runners](https://run.forefoot.org/clubs/london-social-runners/): 2 regular sessions, 2-24 Kensington High Street, South Bank
+- [Los Angeles Frontrunners](https://run.forefoot.org/clubs/los-angeles-frontrunners/): 2 regular sessions
+- [Manchester Marathon](https://run.forefoot.org/clubs/manchester-marathon/): 1 regular session
+- [Maratona Clube de Portugal](https://run.forefoot.org/clubs/maratona-clube-de-portugal/): 1 regular session
+- [Melbourne Marathon](https://run.forefoot.org/clubs/melbourne-marathon/): 1 regular session
+- [Milano Marathon](https://run.forefoot.org/clubs/milano-marathon/): 1 regular session
+- [Namban Rengo](https://run.forefoot.org/clubs/namban-rengo/): 1 regular session
+- [New York Road Runners](https://run.forefoot.org/clubs/new-york-road-runners/): 1 regular session
+- [North Brooklyn Runners](https://run.forefoot.org/clubs/north-brooklyn-runners/): 1 regular session
 - [On and Friday Night Lights](https://run.forefoot.org/clubs/on-and-friday-night-lights/): 1 regular session, Canary Wharf
-- [parkrun](https://run.forefoot.org/clubs/parkrun/): 8 regular sessions, Burdett Road, Kingsway, Preston Park
+- [parkrun](https://run.forefoot.org/clubs/parkrun/): 20 regular sessions, 1380 Ang Mo Kio Avenue 1, Burdett Road, Kingsway, Preston Park, Templestowe, West Coast Highway
+- [PB Running Club](https://run.forefoot.org/clubs/pb-running-club/): 1 regular session, Carrer del Dos de Maig 182
+- [Prospect Park Track Club](https://run.forefoot.org/clubs/prospect-park-track-club/): 1 regular session
+- [Rock 'n' Roll Running Series Madrid](https://run.forefoot.org/clubs/rock-n-roll-running-series-madrid/): 1 regular session
 - [Royal Parks Half Marathon](https://run.forefoot.org/clubs/royal-parks-half-marathon/): 1 regular session
+- [Run For All](https://run.forefoot.org/clubs/run-for-all/): 1 regular session
+- [Run Rome The Marathon](https://run.forefoot.org/clubs/run-rome-the-marathon/): 1 regular session
 - [Run The Lanes](https://run.forefoot.org/clubs/run-the-lanes/): 1 regular session
+- [RunOurCity Foundation](https://run.forefoot.org/clubs/runourcity-foundation/): 1 regular session
 - [RunThrough](https://run.forefoot.org/clubs/runthrough/): 11 regular sessions, 1A Honour Lea Avenue, Middleton Road, Old Ford, Ormskirk Road, The Broad Walk
+- [Standard Chartered Hong Kong Marathon](https://run.forefoot.org/clubs/standard-chartered-hong-kong-marathon/): 1 regular session
+- [Stockholm Marathon](https://run.forefoot.org/clubs/stockholm-marathon/): 1 regular session
+- [Stramilano](https://run.forefoot.org/clubs/stramilano/): 1 regular session, End of Via Cancano
 - [Swifty Mondays](https://run.forefoot.org/clubs/swifty-mondays/): 1 regular session, 10 Gainsford Street
+- [TCS Amsterdam Marathon](https://run.forefoot.org/clubs/tcs-amsterdam-marathon/): 1 regular session
+- [TCS Sydney Marathon](https://run.forefoot.org/clubs/tcs-sydney-marathon/): 1 regular session
+- [TCS Toronto Waterfront Marathon](https://run.forefoot.org/clubs/tcs-toronto-waterfront-marathon/): 1 regular session
+- [The McCourt Foundation](https://run.forefoot.org/clubs/the-mccourt-foundation/): 1 regular session
 - [Tokyo Marathon Foundation](https://run.forefoot.org/clubs/tokyo-marathon-foundation/): 1 regular session, Shinjuku
+- [Vienna City Marathon](https://run.forefoot.org/clubs/vienna-city-marathon/): 1 regular session
+- [Ville de Paris](https://run.forefoot.org/clubs/ville-de-paris/): 1 regular session, 19 rue du Docteur Bourneville
+- [Zurich Marató Barcelona](https://run.forefoot.org/clubs/zurich-marat-barcelona/): 1 regular session
 
 ## Data
 - [All listings as JSON](https://run.forefoot.org/events.json)

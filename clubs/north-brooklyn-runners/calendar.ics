@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:North Brooklyn Runners (Forefoot Run)
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:nyc-north-brooklyn-beginner@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=America/New_York:20261230T190000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:North Brooklyn Runners\, Wednesday beginner run
+DESCRIPTION:Weekly beginner run of 2 to 3 miles.\nOrganiser: North Brookly
+ n Runners\nCheck with the organiser before you go: details change. Book o
+ nly through the organiser's own page.\nTo check: Cost and membership rule
+ s not stated\; No dates on the schedule page\; confirm it is still runnin
+ g\nListed on Forefoot Run: https://run.forefoot.org/#ev-nyc-north-brookly
+ n-beginner
+LOCATION:McCarren Park\, Brooklyn\, New York
+URL:https://northbrooklynrunners.squarespace.com/nbr-schedule
+END:VEVENT
+END:VCALENDAR

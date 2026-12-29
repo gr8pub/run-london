@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Run Rome The Marathon (Forefoot Run)
+X-WR-TIMEZONE:Europe/Rome
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:rome-marathon-2027@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Run Rome The Marathon 2027
+DESCRIPTION:Rome marathon on Sunday 14 March 2027\, with a fun run the day
+  before.\nOrganiser: Run Rome The Marathon\nCheck with the organiser befo
+ re you go: details change. Book only through the organiser's own page.\nT
+ o check: 2027 start times and entry price not listed\nListed on Forefoot 
+ Run: https://run.forefoot.org/#ev-rome-marathon-2027
+LOCATION:Fori Imperiali\, Rome
+URL:https://www.runromethemarathon.com/
+END:VEVENT
+END:VCALENDAR

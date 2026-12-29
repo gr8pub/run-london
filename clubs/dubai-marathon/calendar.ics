@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Dubai Marathon (Forefoot Run)
+X-WR-TIMEZONE:Asia/Dubai
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:dubai-marathon-2027@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Dubai Marathon 2027
+DESCRIPTION:Marathon\, with a 10k and a 4k fun run.\nOrganiser: Dubai Mara
+ thon\nCheck with the organiser before you go: details change. Book only t
+ hrough the organiser's own page.\nTo check: Start time and fees read from
+  the site's general-info and entry-fees pages\; Check entries are still o
+ pen\nListed on Forefoot Run: https://run.forefoot.org/#ev-dubai-marathon-
+ 2027
+LOCATION:Umm Suqeim Road\, Dubai
+URL:https://www.dubaimarathon.org/
+END:VEVENT
+END:VCALENDAR

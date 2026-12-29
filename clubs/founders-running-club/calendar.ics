@@ -206,7 +206,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:frc-paris@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Europe/Paris:20270102T093000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -220,7 +220,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-berlin@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Europe/Berlin:20270102T094500
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -234,7 +234,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-hamburg@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Europe/Berlin:20270102T093000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -248,7 +248,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-barcelona@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Europe/Madrid:20270102T092000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -262,7 +262,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-helsinki@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Europe/Helsinki:20270102T100000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -276,7 +276,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-poznan@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Europe/Warsaw:20270102T100000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -290,7 +290,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-yerevan@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Asia/Yerevan:20270103T082000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SU
@@ -304,7 +304,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-toronto@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=America/Toronto:20270102T093000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -318,7 +318,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-los-angeles@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=America/Los_Angeles:20270102T070000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -332,7 +332,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-austin@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=America/Chicago:20270102T080000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -346,7 +346,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-miami@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=America/New_York:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -360,7 +360,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-london@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Europe/London:20270102T093000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -375,7 +375,7 @@ URL:https://luma.com/eia7vpcq
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-hong-kong@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Asia/Hong_Kong:20270102T080000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -392,7 +392,7 @@ URL:https://luma.com/d07r8f5g
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-singapore@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Asia/Singapore:20270102T080000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -404,5 +404,51 @@ DESCRIPTION:Free easy social run followed by coffee and networking.\nOrgan
  ://run.forefoot.org/#ev-frc-singapore
 LOCATION:Open Sourced\, 10A Perak Road\, 208131\, Singapore
 URL:https://luma.com/54jotko0
+END:VEVENT
+BEGIN:VEVENT
+UID:frc-amsterdam-saturday@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=Europe/Amsterdam:20270102T100000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Founders Running Club Amsterdam
+DESCRIPTION:Weekly Saturday easy run with networking for founders and othe
+ rs in startups.\nOrganiser: Founders Running Club\nCheck with the organis
+ er before you go: details change. Book only through the organiser's own p
+ age.\nTo check: Price not listed\; The club's Luma page gives Vondelpavil
+ joen\, Vondelpark as the meeting point instead\nListed on Forefoot Run: h
+ ttps://run.forefoot.org/#ev-frc-amsterdam-saturday
+LOCATION:Café Conrad\, Zocherstraat 10\, Amsterdam
+URL:https://www.meetup.com/founders-running-club-amsterdam/
+END:VEVENT
+BEGIN:VEVENT
+UID:frc-lisbon-saturday@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=Europe/Lisbon:20270102T093000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Founders Running Club Lisbon
+DESCRIPTION:Saturday morning run and networking for founders and others in
+  startups.\nOrganiser: Founders Running Club\nCheck with the organiser be
+ fore you go: details change. Book only through the organiser's own page.\
+ nTo check: Price not listed\nListed on Forefoot Run: https://run.forefoot
+ .org/#ev-frc-lisbon-saturday
+LOCATION:Praça do Comércio\, Lisbon
+URL:https://www.meetup.com/founders-running-club-lisbon/
+END:VEVENT
+BEGIN:VEVENT
+UID:frc-copenhagen-saturday@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=Europe/Copenhagen:20270109T103000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Founders Running Club Copenhagen
+DESCRIPTION:Saturday easy run and networking\, meeting by Gammel Strand me
+ tro.\nOrganiser: Founders Running Club\nCheck with the organiser before y
+ ou go: details change. Book only through the organiser's own page.\nTo ch
+ eck: Price not listed\nListed on Forefoot Run: https://run.forefoot.org/#
+ ev-frc-copenhagen-saturday
+LOCATION:Gammel Strand Metro station\, Højbro Plads 8\, Copenhagen
+URL:https://www.meetup.com/founders-running-club-copenhagen/
 END:VEVENT
 END:VCALENDAR

@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:BTR Liverpool (Forefoot Run)
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:liverpool-half-marathon-2027@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Liverpool Half Marathon 2027
+DESCRIPTION:Starts at Everton's waterfront stadium and finishes at Pier He
+ ad. The organiser expects it to sell out.\nOrganiser: BTR Liverpool\nChec
+ k with the organiser before you go: details change. Book only through the
+  organiser's own page.\nTo check: Start time and price not stated\; Check
+  places are still available\nListed on Forefoot Run: https://run.forefoot
+ .org/#ev-liverpool-half-marathon-2027
+LOCATION:Hill Dickinson Stadium\, Liverpool
+URL:https://www.btrliverpool.com/news/news/date-now-confirmed-for-iconic-l
+ iverpool-half-marathon-2027/
+END:VEVENT
+END:VCALENDAR

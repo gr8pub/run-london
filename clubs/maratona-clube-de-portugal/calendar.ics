@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Maratona Clube de Portugal (Forefoot Run)
+X-WR-TIMEZONE:Europe/Lisbon
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:lisbon-half-marathon-2027@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
+SUMMARY:EDP Lisbon Half Marathon 2027
+DESCRIPTION:Half marathon on 7 March 2027 from the 25 de Abril bridge to B
+ elém\, with a 3 hour limit.\nOrganiser: Maratona Clube de Portugal\nChec
+ k with the organiser before you go: details change. Book only through the
+  organiser's own page.\nTo check: Price not in rules\; Entry is by draw a
+ ccording to press reports\, check availability\nListed on Forefoot Run: h
+ ttps://run.forefoot.org/#ev-lisbon-half-marathon-2027
+LOCATION:Ponte 25 de Abril\, Almada side\; finish at Praça do Império\, 
+ Belém\, Lisbon
+URL:https://maratonaclubedeportugal.com/wp-content/uploads/REGULAMENTO_EDP
+ _MEIA-_MARATONA_DE-LISBOA_2027_PT-.docx.pdf
+END:VEVENT
+END:VCALENDAR

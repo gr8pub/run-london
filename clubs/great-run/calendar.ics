@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:great-north-run-2027@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;VALUE=DATE:20270912
 DTEND;VALUE=DATE:20270913
 SUMMARY:Great North Run 2027
@@ -39,5 +39,44 @@ DESCRIPTION:Half marathon starting in Newcastle.\nOrganiser: Great Run\nCh
  run-2027
 LOCATION:Central Motorway\, Central Motorway\, Newcastle\, Newcastle
 URL:https://www.greatrun.org/events/great-north-run
+END:VEVENT
+BEGIN:VEVENT
+UID:glasgow-great-scottish-run-2027@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+SUMMARY:Great Scottish Run 2027
+DESCRIPTION:10k starts 08:30 and half marathon 10:10.\nOrganiser: Great Ru
+ n\nCheck with the organiser before you go: details change. Book only thro
+ ugh the organiser's own page.\nListed on Forefoot Run: https://run.forefo
+ ot.org/#ev-glasgow-great-scottish-run-2027
+LOCATION:St Vincent Street\, Glasgow
+URL:https://www.greatrun.org/events/great-scottish-run/
+END:VEVENT
+BEGIN:VEVENT
+UID:birmingham-great-birmingham-run-2027@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Great Birmingham Run 2027
+DESCRIPTION:10k starts 08:30 and half marathon 09:15.\nOrganiser: Great Ru
+ n\nCheck with the organiser before you go: details change. Book only thro
+ ugh the organiser's own page.\nListed on Forefoot Run: https://run.forefo
+ ot.org/#ev-birmingham-great-birmingham-run-2027
+LOCATION:Centenary Square\, Birmingham
+URL:https://www.greatrun.org/events/great-birmingham-run/
+END:VEVENT
+BEGIN:VEVENT
+UID:bristol-great-bristol-run-2027@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:Great Bristol Run 2027
+DESCRIPTION:Half marathon starts 08:30 and 10k 10:40.\nOrganiser: Great Ru
+ n\nCheck with the organiser before you go: details change. Book only thro
+ ugh the organiser's own page.\nListed on Forefoot Run: https://run.forefo
+ ot.org/#ev-bristol-great-bristol-run-2027
+LOCATION:Rupert Street\, Bristol
+URL:https://www.greatrun.org/events/great-bristol-run/
 END:VEVENT
 END:VCALENDAR

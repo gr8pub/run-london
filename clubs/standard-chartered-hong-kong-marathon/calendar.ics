@@ -1,0 +1,52 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Standard Chartered Hong Kong Marathon (Forefoot Run)
+X-WR-TIMEZONE:Asia/Hong_Kong
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Asia/Hong_Kong
+BEGIN:STANDARD
+TZOFFSETFROM:+0800
+TZOFFSETTO:+0800
+TZNAME:HKT
+DTSTART:19700101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:hk-marathon-2027@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Standard Chartered Hong Kong Marathon 2027
+DESCRIPTION:Marathon\, half marathon\, 10k and wheelchair races\, with a y
+ outh run the day before.\nOrganiser: Standard Chartered Hong Kong Maratho
+ n\nCheck with the organiser before you go: details change. Book only thro
+ ugh the organiser's own page.\nTo check: Public entry windows were in Sep
+ tember 2026\, so entry is likely closed\; Start times\, venues\, fees and
+  organiser name need checking\nListed on Forefoot Run: https://run.forefo
+ ot.org/#ev-hk-marathon-2027
+LOCATION:Hong Kong\, Hong Kong
+URL:https://www.hkmarathon.com/important-dates
+END:VEVENT
+END:VCALENDAR

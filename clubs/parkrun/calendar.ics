@@ -35,7 +35,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:mile-end-parkrun@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Europe/London:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -53,7 +53,7 @@ URL:https://www.parkrun.org.uk/mileend/
 END:VEVENT
 BEGIN:VEVENT
 UID:heaton-parkrun@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Europe/London:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -68,7 +68,7 @@ URL:https://www.parkrun.org.uk/heaton/
 END:VEVENT
 BEGIN:VEVENT
 UID:cannon-hill-parkrun@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Europe/London:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -83,7 +83,7 @@ URL:https://www.parkrun.org.uk/cannonhill/
 END:VEVENT
 BEGIN:VEVENT
 UID:ashton-court-parkrun@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Europe/London:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -98,7 +98,7 @@ URL:https://www.parkrun.org.uk/ashtoncourt/
 END:VEVENT
 BEGIN:VEVENT
 UID:edinburgh-parkrun@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Europe/London:20270102T093000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -113,7 +113,7 @@ URL:https://www.parkrun.org.uk/edinburgh/
 END:VEVENT
 BEGIN:VEVENT
 UID:east-coast-parkrun@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Asia/Singapore:20270102T073000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -128,7 +128,7 @@ URL:https://www.parkrun.sg/eastcoastpark/
 END:VEVENT
 BEGIN:VEVENT
 UID:hove-promenade-parkrun@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Europe/London:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -142,7 +142,7 @@ URL:https://www.parkrun.org.uk/hovepromenade/course/
 END:VEVENT
 BEGIN:VEVENT
 UID:preston-park-parkrun@run.forefoot.org
-DTSTAMP:20261229T111602Z
+DTSTAMP:20261229T115304Z
 DTSTART;TZID=Europe/London:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -154,5 +154,196 @@ DESCRIPTION:Weekly free 5k. Register before your first visit.\nOrganiser:
 LOCATION:Preston Park\, near the Chalet Café\, Preston Park\, BN1 6LA\, B
  righton
 URL:https://www.parkrun.org.uk/prestonpark/course/
+END:VEVENT
+BEGIN:VEVENT
+UID:glasgow-pollok-parkrun@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=Europe/London:20270102T093000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Pollok parkrun
+DESCRIPTION:Free weekly Saturday 5k. Walking and jogging are welcome at pa
+ rkrun\; register once before your first visit.\nOrganiser: parkrun\nCheck
+  with the organiser before you go: details change. Book only through the 
+ organiser's own page.\nTo check: No recent event date on the page read\; 
+ check for cancellations before going\nListed on Forefoot Run: https://run
+ .forefoot.org/#ev-glasgow-pollok-parkrun
+LOCATION:Pollok Country Park\, Glasgow
+URL:https://www.parkrun.org.uk/pollok/
+END:VEVENT
+BEGIN:VEVENT
+UID:cardiff-grangemoor-parkrun@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=Europe/London:20270102T090000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Grangemoor parkrun
+DESCRIPTION:Free weekly Saturday 5k. Walking and jogging are welcome at pa
+ rkrun\; register once before your first visit.\nOrganiser: parkrun\nCheck
+  with the organiser before you go: details change. Book only through the 
+ organiser's own page.\nTo check: No recent event date on the page read\; 
+ check for cancellations before going\nListed on Forefoot Run: https://run
+ .forefoot.org/#ev-cardiff-grangemoor-parkrun
+LOCATION:Grangetown\, CF11 0SR\, Cardiff
+URL:https://www.parkrun.org.uk/grangemoor/
+END:VEVENT
+BEGIN:VEVENT
+UID:leeds-woodhouse-moor-parkrun@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=Europe/London:20270102T090000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Woodhouse Moor parkrun
+DESCRIPTION:Free weekly Saturday 5k. Walking and jogging are welcome at pa
+ rkrun\; register once before your first visit.\nOrganiser: parkrun\nCheck
+  with the organiser before you go: details change. Book only through the 
+ organiser's own page.\nTo check: No recent event date on the page read\; 
+ check for cancellations before going\nListed on Forefoot Run: https://run
+ .forefoot.org/#ev-leeds-woodhouse-moor-parkrun
+LOCATION:Woodhouse Moor\, Leeds
+URL:https://www.parkrun.org.uk/woodhousemoor/
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-princes-parkrun@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=Europe/London:20270102T090000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Princes parkrun
+DESCRIPTION:Free weekly Saturday 5k. Walking and jogging are welcome at pa
+ rkrun\; register once before your first visit.\nOrganiser: parkrun\nCheck
+  with the organiser before you go: details change. Book only through the 
+ organiser's own page.\nTo check: No recent event date on the page read\; 
+ check for cancellations before going\nListed on Forefoot Run: https://run
+ .forefoot.org/#ev-liverpool-princes-parkrun
+LOCATION:Princes Park\, L8 3SB\, Liverpool
+URL:https://www.parkrun.org.uk/princes/
+END:VEVENT
+BEGIN:VEVENT
+UID:newcastle-town-moor-parkrun@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=Europe/London:20270102T090000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Town Moor parkrun
+DESCRIPTION:Free weekly Saturday 5k. Walking and jogging are welcome at pa
+ rkrun\; register once before your first visit.\nOrganiser: parkrun\nCheck
+  with the organiser before you go: details change. Book only through the 
+ organiser's own page.\nTo check: No recent event date on the page read\; 
+ check for cancellations before going\nListed on Forefoot Run: https://run
+ .forefoot.org/#ev-newcastle-town-moor-parkrun
+LOCATION:Town Moor\, Newcastle
+URL:https://www.parkrun.org.uk/townmoor/
+END:VEVENT
+BEGIN:VEVENT
+UID:dublin-marlay-parkrun@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=Europe/Dublin:20270102T093000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Marlay parkrun
+DESCRIPTION:Free weekly Saturday 5k. Walking and jogging are welcome at pa
+ rkrun\; register once before your first visit.\nOrganiser: parkrun\nCheck
+  with the organiser before you go: details change. Book only through the 
+ organiser's own page.\nTo check: No recent event date on the page read\; 
+ check for cancellations before going\nListed on Forefoot Run: https://run
+ .forefoot.org/#ev-dublin-marlay-parkrun
+LOCATION:Marlay Park\, Grange Road\, Rathfarnham\, Dublin
+URL:https://www.parkrun.ie/marlay/
+END:VEVENT
+BEGIN:VEVENT
+UID:singapore-bishan-parkrun@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=Asia/Singapore:20270102T073000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Bishan parkrun
+DESCRIPTION:Free timed 5k every Saturday. Walk\, jog or run.\nOrganiser: p
+ arkrun\nCheck with the organiser before you go: details change. Book only
+  through the organiser's own page.\nTo check: Register once with parkrun 
+ before your first visit\; Check the event page for cancellations\nListed 
+ on Forefoot Run: https://run.forefoot.org/#ev-singapore-bishan-parkrun
+LOCATION:Bishan-Ang Mo Kio Park\, 1380 Ang Mo Kio Avenue 1\, 569931\, Sing
+ apore
+URL:https://www.parkrun.sg/bishan/
+END:VEVENT
+BEGIN:VEVENT
+UID:singapore-west-coast-parkrun@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=Asia/Singapore:20270102T073000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:West Coast Park parkrun
+DESCRIPTION:Free timed 5k every Saturday. Walk\, jog or run.\nOrganiser: p
+ arkrun\nCheck with the organiser before you go: details change. Book only
+  through the organiser's own page.\nTo check: Register once with parkrun 
+ before your first visit\; Check the event page for cancellations\; Stored
+  copy of the page may be old\nListed on Forefoot Run: https://run.forefoo
+ t.org/#ev-singapore-west-coast-parkrun
+LOCATION:West Coast Park\, West Coast Highway\, 126844\, Singapore
+URL:https://www.parkrun.sg/westcoastpark/
+END:VEVENT
+BEGIN:VEVENT
+UID:sydney-st-peters-parkrun@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=Australia/Sydney:20270102T080000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:St Peters parkrun
+DESCRIPTION:Free timed 5k every Saturday. Walk\, jog or run.\nOrganiser: p
+ arkrun\nCheck with the organiser before you go: details change. Book only
+  through the organiser's own page.\nTo check: Register once with parkrun 
+ before your first visit\; Check the event page for cancellations\nListed 
+ on Forefoot Run: https://run.forefoot.org/#ev-sydney-st-peters-parkrun
+LOCATION:Sydney Park\, St Peters\, Sydney
+URL:https://www.parkrun.com.au/stpeters/
+END:VEVENT
+BEGIN:VEVENT
+UID:melbourne-albert-parkrun@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=Australia/Melbourne:20270102T080000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Albert parkrun
+DESCRIPTION:Free timed 5k every Saturday. Walk\, jog or run.\nOrganiser: p
+ arkrun\nCheck with the organiser before you go: details change. Book only
+  through the organiser's own page.\nTo check: Register once with parkrun 
+ before your first visit\; Check the event page for cancellations\nListed 
+ on Forefoot Run: https://run.forefoot.org/#ev-melbourne-albert-parkrun
+LOCATION:Albert Park\, Melbourne
+URL:https://www.parkrun.com.au/albertmelbourne/
+END:VEVENT
+BEGIN:VEVENT
+UID:melbourne-westerfolds-parkrun@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=Australia/Melbourne:20270102T080000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Westerfolds parkrun
+DESCRIPTION:Free timed 5k every Saturday. Walk\, jog or run.\nOrganiser: p
+ arkrun\nCheck with the organiser before you go: details change. Book only
+  through the organiser's own page.\nTo check: Register once with parkrun 
+ before your first visit\; Check the event page for cancellations\nListed 
+ on Forefoot Run: https://run.forefoot.org/#ev-melbourne-westerfolds-parkr
+ un
+LOCATION:Westerfolds Park\, Fitzsimons Lane\, Templestowe\, 3106\, Melbour
+ ne
+URL:https://www.parkrun.com.au/westerfolds/
+END:VEVENT
+BEGIN:VEVENT
+UID:cape-town-green-point-parkrun@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=Africa/Johannesburg:20270102T080000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Green Point parkrun
+DESCRIPTION:Free timed 5k every Saturday. Walk\, jog or run.\nOrganiser: p
+ arkrun\nCheck with the organiser before you go: details change. Book only
+  through the organiser's own page.\nTo check: Register once with parkrun 
+ before your first visit\; Check the event page for cancellations\nListed 
+ on Forefoot Run: https://run.forefoot.org/#ev-cape-town-green-point-parkr
+ un
+LOCATION:Green Point Park\, Cape Town
+URL:https://www.parkrun.co.za/greenpoint/
 END:VEVENT
 END:VCALENDAR

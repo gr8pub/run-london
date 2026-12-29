@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Cardiff Half Marathon (Forefoot Run)
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:cardiff-half-marathon-2027@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+SUMMARY:Cardiff Half Marathon 2027
+DESCRIPTION:City half marathon with 2027 entry links on the official site.
+ \nOrganiser: Cardiff Half Marathon\nCheck with the organiser before you g
+ o: details change. Book only through the organiser's own page.\nTo check:
+  Start time\, start point\, price and remaining places not stated\nListed
+  on Forefoot Run: https://run.forefoot.org/#ev-cardiff-half-marathon-2027
+LOCATION:Cardiff
+URL:https://www.cardiffhalfmarathon.co.uk/
+END:VEVENT
+END:VCALENDAR

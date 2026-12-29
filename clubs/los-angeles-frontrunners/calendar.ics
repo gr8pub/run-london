@@ -1,0 +1,80 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Los Angeles Frontrunners (Forefoot Run)
+X-WR-TIMEZONE:America/Los_Angeles
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:America/Los_Angeles
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0800
+TZOFFSETTO:-0700
+TZNAME:PDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0700
+TZOFFSETTO:-0800
+TZNAME:PST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:la-frontrunners-saturday@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=America/Los_Angeles:20270102T080000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Los Angeles Frontrunners\, Saturday
+DESCRIPTION:LGBTQ+ run and walk club. All levels and walkers welcome\, wit
+ h short or long routes.\nOrganiser: Los Angeles Frontrunners\nCheck with 
+ the organiser before you go: details change. Book only through the organi
+ ser's own page.\nTo check: Cost not stated\; no membership needed for the
+  first one or two visits\; Page shows no year\; confirm the session is st
+ ill running\nListed on Forefoot Run: https://run.forefoot.org/#ev-la-fron
+ trunners-saturday
+LOCATION:Flag pole at the Jimmy Stewart Memorial\, Griffith Park\, Los Ang
+ eles
+URL:https://www.lafrontrunners.com/fun-runs-walks
+END:VEVENT
+BEGIN:VEVENT
+UID:la-frontrunners-wednesday@run.forefoot.org
+DTSTAMP:20261229T115304Z
+DTSTART;TZID=America/Los_Angeles:20261230T183000
+DURATION:PT1H
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Los Angeles Frontrunners\, Wednesday
+DESCRIPTION:LGBTQ+ run and walk club. All levels and walkers welcome\, wit
+ h short or long routes.\nOrganiser: Los Angeles Frontrunners\nCheck with 
+ the organiser before you go: details change. Book only through the organi
+ ser's own page.\nTo check: Cost not stated\; no membership needed for the
+  first one or two visits\; Page shows no year\; confirm the session is st
+ ill running\nListed on Forefoot Run: https://run.forefoot.org/#ev-la-fron
+ trunners-wednesday
+LOCATION:Palisades Park\, near Ocean and San Vicente\, Santa Monica\, Los 
+ Angeles
+URL:https://www.lafrontrunners.com/fun-runs-walks
+END:VEVENT
+END:VCALENDAR
