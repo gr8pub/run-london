@@ -3567,5 +3567,123 @@
   "pace": "",
   "checked": "2026-12-29",
   "checked_by": "source"
+ },
+ {
+  "id": "coffeeculture-reggaeton-2027-01-17",
+  "title": "Coffee Culture, Reggaeton run to coffee rave",
+  "organiser": "Coffee Culture",
+  "styles": [
+   "social"
+  ],
+  "date": "2027-01-17",
+  "start": "09:30",
+  "end": "12:30",
+  "detail": "Beginner-friendly 5k, then a daytime reggaeton coffee rave. The run is optional. Part of the Dry Jan series.",
+  "venue": "SAND coffee, City Road (Old Street)",
+  "address": "205 City Road",
+  "postcode": "EC1V 1JN",
+  "city": "London",
+  "price": "£10 to £15",
+  "discounts": [],
+  "link": "https://www.thecliq.app/event/reggaeton-run-to-coffee-rave-dry-jan-series",
+  "distance": "5k",
+  "pace": "",
+  "checks": [
+   "Date, time, price and venue read from the organiser's Cliq ticket page on 29 Dec 2026",
+   "Street address from SAND's own website",
+   "Meeting time for the run is not stated separately: check the ticket page"
+  ],
+  "source": "Coffee Culture's Cliq ticket page. Read 29 Dec 2026.",
+  "kind": "series",
+  "lat": 51.528252,
+  "lng": -0.091069
+ },
+ {
+  "id": "coffeeculture-afro-2027-01-24",
+  "title": "Coffee Culture, Afro run to coffee rave",
+  "organiser": "Coffee Culture",
+  "styles": [
+   "social"
+  ],
+  "date": "2027-01-24",
+  "start": "09:30",
+  "end": "12:30",
+  "detail": "Beginner-friendly 5k, then a daytime Afrobeats and Afro house coffee rave. The run is optional. Part of the Dry Jan series.",
+  "venue": "SAND coffee, City Road (Old Street)",
+  "address": "205 City Road",
+  "postcode": "EC1V 1JN",
+  "city": "London",
+  "price": "£10 to £15",
+  "discounts": [],
+  "link": "https://www.thecliq.app/event/afro-run-to-coffee-rave-dry-jan-series",
+  "distance": "5k",
+  "pace": "",
+  "checks": [
+   "Date, time, price and venue read from the organiser's Cliq ticket page on 29 Dec 2026",
+   "Street address from SAND's own website",
+   "Meeting time for the run is not stated separately: check the ticket page"
+  ],
+  "source": "Coffee Culture's Cliq ticket page. Read 29 Dec 2026.",
+  "kind": "series",
+  "lat": 51.528252,
+  "lng": -0.091069
+ },
+ {
+  "id": "coffeeculture-punjabi-2027-01-31",
+  "title": "Coffee Culture, Punjabi run to coffee rave",
+  "organiser": "Coffee Culture",
+  "styles": [
+   "social"
+  ],
+  "date": "2027-01-31",
+  "start": "09:30",
+  "end": "12:30",
+  "detail": "Beginner-friendly 5k, then a daytime Punjabi coffee rave. The run is optional. Part of the Dry Jan series.",
+  "venue": "SAND coffee, City Road (Old Street)",
+  "address": "205 City Road",
+  "postcode": "EC1V 1JN",
+  "city": "London",
+  "price": "£10 to £15",
+  "discounts": [],
+  "link": "https://www.thecliq.app/event/punjabi-run-to-coffee-rave-dry-jan-series",
+  "distance": "5k",
+  "pace": "",
+  "checks": [
+   "Date, time, price and venue read from the organiser's Cliq ticket page on 29 Dec 2026",
+   "Street address from SAND's own website",
+   "Meeting time for the run is not stated separately: check the ticket page"
+  ],
+  "source": "Coffee Culture's Cliq ticket page. Read 29 Dec 2026.",
+  "kind": "series",
+  "lat": 51.528252,
+  "lng": -0.091069
+ },
+ {
+  "id": "coffeeculture-kpop-2027-01-31",
+  "title": "Coffee Culture, K-Pop run to rave (presale sign-up)",
+  "organiser": "Coffee Culture",
+  "styles": [
+   "social"
+  ],
+  "date": "2027-01-31",
+  "start": "11:00",
+  "end": "14:00",
+  "detail": "Run, then a K-Pop dance floor. The link is a free presale sign-up, not a ticket. Full details still to come.",
+  "venue": "Café near Hyde Park, not yet named",
+  "address": "",
+  "postcode": "",
+  "city": "London",
+  "price": "",
+  "discounts": [],
+  "link": "https://luma.com/acds0bts",
+  "distance": "",
+  "pace": "",
+  "checks": [
+   "Date and time read from the organiser's Luma page on 29 Dec 2026",
+   "Venue and price not announced",
+   "Not on the map (no postcode)"
+  ],
+  "source": "Coffee Culture's Luma page. Read 29 Dec 2026.",
+  "kind": "series"
  }
 ]
