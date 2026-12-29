@@ -3596,7 +3596,9 @@
   "source": "Coffee Culture's Cliq ticket page. Read 29 Dec 2026.",
   "kind": "series",
   "lat": 51.528252,
-  "lng": -0.091069
+  "lng": -0.091069,
+  "checked": "2026-12-29",
+  "checked_by": "source"
  },
  {
   "id": "coffeeculture-afro-2027-01-24",
@@ -3626,7 +3628,9 @@
   "source": "Coffee Culture's Cliq ticket page. Read 29 Dec 2026.",
   "kind": "series",
   "lat": 51.528252,
-  "lng": -0.091069
+  "lng": -0.091069,
+  "checked": "2026-12-29",
+  "checked_by": "source"
  },
  {
   "id": "coffeeculture-punjabi-2027-01-31",
@@ -3656,7 +3660,9 @@
   "source": "Coffee Culture's Cliq ticket page. Read 29 Dec 2026.",
   "kind": "series",
   "lat": 51.528252,
-  "lng": -0.091069
+  "lng": -0.091069,
+  "checked": "2026-12-29",
+  "checked_by": "source"
  },
  {
   "id": "coffeeculture-kpop-2027-01-31",
@@ -3684,6 +3690,8 @@
    "Not on the map (no postcode)"
   ],
   "source": "Coffee Culture's Luma page. Read 29 Dec 2026.",
-  "kind": "series"
+  "kind": "series",
+  "checked": "2026-12-29",
+  "checked_by": "source"
  }
 ]
