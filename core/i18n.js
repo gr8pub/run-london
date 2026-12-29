@@ -1,4 +1,4 @@
-/* CORE v0.18 (29 Dec 2026). Interface text for every language. Identical in both repos.
+/* CORE v0.19 (29 Dec 2026). Interface text for every language. Identical in both repos.
    To add a language: copy the "en" block, translate the values (keep the {placeholders}),
    then set lang and locale in config.js. Missing keys fall back to English. */
 window.I18N = {
@@ -146,6 +146,7 @@ window.I18N = {
     mConfirm: 'By sending this I confirm these details are true and that I have read how they are used: {x}',
     mNotice: 'Notice version: {x}',
     claim: 'Is this yours? Claim, fix or remove', fixRemove: 'Report a change or ask for removal',
+    laterEmpty: 'Nothing in this period. The next dates are below.', laterNext: 'Next dates', laterElsewhere: 'In other cities', laterAway: 'Nothing listed in {x} for these filters yet. Here are dates in other cities.', laterMore: 'Coming up after this period',
     found: '{n} dates found', foundOne: '1 date found', nothing: 'Nothing in this range. Try a longer period or fewer styles.',
     loadFail: 'Events could not be loaded. Please reload.',
     mapFail: 'The map could not load. The list still works.',

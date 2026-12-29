@@ -1,4 +1,4 @@
-/* CORE v0.32 (29 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.33 (29 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 /* Refuse to run inside another site's frame (clickjacking). GitHub Pages cannot send a frame-ancestors header, so this guard does the job. */
 if (window.top !== window.self) { try { window.top.location.replace(window.location.href); } catch (e) { /* sandboxed */ } document.documentElement.textContent = ''; throw new Error('Forefoot will not run inside another site'); }
@@ -83,22 +83,25 @@ function occurrences(ev, from, to) {
   return out;
 }
 
+/* Style families (v0.33): config.js may say that one style includes others (Cuban salsa includes rueda). An event's own tags stay precise. */
+const inFamily = (styles, s) => (styles || []).some(x => x === s || ((SITE.families || {})[s] || []).includes(x));
+const familyNames = styles => Object.keys(SITE.families || {}).filter(s => inFamily(styles, s)).map(s => STYLES[s] || s);
 /* Free-text search across club, organiser, venue, area, owner and style names. Accents and case don't matter. */
 const fold = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function matchesQ(ev, q) {
   if (!q) return true;
   const hay = fold([ev.title, ev.organiser, ev.venue, ev.address, ev.postcode, ev.city, ev.detail, ev.owner && ev.owner.name,
-    (ev.styles || []).map(x => STYLES[x] || x).join(' ')].join(' '));
+    (ev.styles || []).map(x => STYLES[x] || x).join(' '), familyNames(ev.styles).join(' ')].join(' '));
   return q.split(/\s+/).every(w => hay.includes(w));
 }
-function filtered(range) {
+function filtered(range, anyCity) {
   const w = range ? 1 : Number($('when').value), t0 = today();
   const from = range ? range.from : (w < 0 ? new Date(t0.getTime() + w * DAYMS) : t0);
   const to = range ? range.to : (w < 0 ? t0 : new Date(t0.getTime() + w * DAYMS));
-  const city = $('city').value, savedOnly = $('savedOnly').checked, q = fold($('q') ? $('q').value.trim() : '');
+  const city = anyCity ? '' : $('city').value, savedOnly = $('savedOnly').checked, q = fold($('q') ? $('q').value.trim() : '');
   const rows = [];
   for (const ev of EVENTS) {
-    if (picked.size && !ev.styles.some(s => picked.has(s))) continue;
+    if (picked.size && ![...picked].some(s => inFamily(ev.styles, s))) continue;
     if (savedOnly && !saved.has(ev.id)) continue;
     if (!matchesQ(ev, q)) continue;
     for (const d of occurrences(ev, from, to)) {
@@ -292,8 +295,8 @@ function card(r) {
   </article>`;
 }
 
-function renderList(rows) {
-  const seen = new Set(); rows.forEach(r => { r.first = !seen.has(r.ev.id); seen.add(r.ev.id); });
+function renderList(rows, later = []) {
+  const seen = new Set(); [...rows, ...later].forEach(r => { r.first = !seen.has(r.ev.id); seen.add(r.ev.id); });
   const st = $('streak'); if (st) st.textContent = streakLine();
   $('count').textContent = rows.length ? (rows.length === 1 ? tr('foundOne') : tr('found', {n: rows.length})) : tr('nothing');
   let html = '', last = '';
@@ -301,6 +304,11 @@ function renderList(rows) {
     const k = ymd(r.d);
     if (k !== last) { html += `<h2 class="day">${esc(fmtDay(r.d))}</h2>`; last = k; }
     html += card(r);
+  }
+  if (later.length) {   /* never a dead end: one-off dates beyond the period, or the next dates of anything if the period is empty */
+    if (!rows.length) $('count').textContent = tr(later.away ? 'laterAway' : 'laterEmpty', {x: $('city').value});
+    html += `<h2 class="day later">${esc(tr(later.away ? 'laterElsewhere' : rows.length ? 'laterMore' : 'laterNext'))}</h2>`;
+    for (const r of later) html += `<h3 class="day">${esc(fmtDay(r.d))} ${r.d.getFullYear()}</h3>` + card(r) + (later.away ? `<p class="small">${esc(r.ev.city || '')}</p>` : '');
   }
   $('list').innerHTML = html;
 }
@@ -667,10 +675,23 @@ async function render() {
     }
   }
   const only = DEEP && ONLY;
+  let later = [];
+  const days = Number($('when').value);
+  if (!cal && !only && days > 0 && days < 365) {
+    const t0 = today(), from = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + days + 1);
+    const year = {from, to: new Date(t0.getFullYear() + 1, t0.getMonth(), t0.getDate())};
+    let next = filtered(year), away = false;
+    if (!near && !rows.length && !next.length && $('city').value) { next = filtered({from: t0, to: year.to}, true); away = next.length > 0; }
+    if (near) { const n = await applyNear(next); if (seq !== renderSeq) return; next = n.rows; }
+    const shown = new Set(rows.map(r => r.ev.id));
+    later = next.filter(r => !shown.has(r.ev.id) && !r.cancelled && (!rows.length || !r.ev.rule)).sort((a, b) => a.d - b.d);
+    later = later.filter((r, i) => later.findIndex(x => x.ev.id === r.ev.id) === i).slice(0, 8);
+    later.away = away;
+  }
   if (only) rows = rows.filter(r => r.ev.id === ONLY).slice(0, 6);
   setTitle();
   $('cal').hidden = !cal; $('list').hidden = cal; $('count').hidden = cal; $('when').disabled = cal;
-  if (cal) renderCal(rows); else renderList(rows);
+  if (cal) renderCal(rows); else renderList(rows, later);
   if (only && !cal && rows.length) $('list').insertAdjacentHTML('afterbegin', `<p><button type="button" class="linkbtn" data-showall="1">${esc(tr('showAll'))}</button></p>`);
   renderPick(); renderWall();
   $('nearNote').textContent = near ? tr('nearNote', {x: near.label}) + (hidden ? ' ' + (hidden === 1 ? tr('nearHiddenOne') : tr('nearHidden', {n: hidden})) : '') : '';
@@ -749,7 +770,7 @@ async function start() {
   if (DEMO) { const b = document.createElement('p'); b.className = 'demo'; b.textContent = tr('demoBanner'); $('listPane').prepend(b); }
   addEventListener('hashchange', () => { if ((location.hash === '#demo') !== DEMO) location.reload(); else focusHash(); });
   const ui = store.get(SITE.key + '-ui', {});
-  const used = [...new Set(EVENTS.flatMap(e => e.styles))].filter(s => STYLES[s]);
+  const used = Object.keys(STYLES).filter(k => EVENTS.some(e => inFamily(e.styles, k)));
   $('styleChips').innerHTML = used.map(s => `<button type="button" data-style="${esc(s)}" aria-pressed="false">${esc(STYLES[s])}</button>`).join('');
   const cities = [...new Set(EVENTS.flatMap(e => [e.city, ...(e.changes || []).map(c => c.city)]).filter(Boolean))].sort();
   $('city').innerHTML = '<option value="">Everywhere</option>' + cities.map(c => `<option>${esc(c)}</option>`).join('');
