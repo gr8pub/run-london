@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Forefoot//run calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Common LDN (Forefoot Run)
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VTIMEZONE
+TZID:Europe/London
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0000
+TZOFFSETTO:+0100
+TZNAME:BST
+DTSTART:19700329T010000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0000
+TZNAME:GMT
+DTSTART:19701025T020000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:commonldn-bollywood-2027-01-09@run.forefoot.org
+DTSTAMP:20261229T152738Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Common LDN x Coffee Culture\, Bollywood run to coffee rave
+DESCRIPTION:Community run from 11:00\, optional\, all abilities\, then an 
+ alcohol-free Bollywood coffee rave 12:00 to 13:30.\nOrganiser: Common LDN
+ \nCheck with the organiser before you go: details change. Book only throu
+ gh the organiser's own page.\nTo check: The ticket page header says 10:30
+ \, its description says 11:00: check before you go\; Distance not stated 
+ on the ticket page\; Street address from SAND's own website\nListed on Fo
+ refoot Run: https://run.forefoot.org/#ev-commonldn-bollywood-2027-01-09
+LOCATION:SAND coffee\, City Road (Old Street)\, 205 City Road\, EC1V 1JN\,
+  London
+URL:https://common-ldn.thecliq.app/event/bollywoodn-to-rave-27
+END:VEVENT
+END:VCALENDAR
