@@ -1,4 +1,4 @@
-/* CORE v0.31 (25 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
+/* CORE v0.32 (29 Dec 2026). Identical copy in dance-london and run-london: change both together. Each site sets window.SITE in its config.js. Plain script, no build step, no trackers. */
 {
 /* Refuse to run inside another site's frame (clickjacking). GitHub Pages cannot send a frame-ancestors header, so this guard does the job. */
 if (window.top !== window.self) { try { window.top.location.replace(window.location.href); } catch (e) { /* sandboxed */ } document.documentElement.textContent = ''; throw new Error('Forefoot will not run inside another site'); }
@@ -213,7 +213,7 @@ function freshLine(e) {
   const age = d ? (today().getTime() - d.getTime()) / DAYMS : NaN;
   if (d && !isNaN(age) && age >= 0 && age <= FRESH_DAYS) {   /* a future or impossible date never counts as checked */
     const when = d.toLocaleDateString(LOCALE, {day: 'numeric', month: 'short', year: 'numeric'});
-    return `<p class="meta ckline ok">${esc(tr(e.checked_by === 'organiser' ? 'ckByOrg' : 'ckByTeam', {x: when}))}</p>`;
+    return `<p class="meta ckline ok">${esc(tr(e.checked_by === 'organiser' ? 'ckByOrg' : e.checked_by === 'source' ? 'ckSource' : 'ckByTeam', {x: when}))}</p>`;
   }
   return `<p class="meta ckline">${esc(tr('ckNot'))}</p>`;
 }
@@ -511,7 +511,7 @@ function calLabel() {
   return a.toLocaleDateString(LOCALE, {month: 'long', year: 'numeric'});
 }
 function calMove(step) {
-  const a = CAL.anchor;
+  const a = CAL.anchor; CAL.moved = true; CAL.auto = false;
   CAL.anchor = step === 0 ? today() : CAL.mode === 'day' ? new Date(a.getFullYear(), a.getMonth(), a.getDate() + step)
     : CAL.mode === 'week' ? new Date(a.getFullYear(), a.getMonth(), a.getDate() + 7 * step) : new Date(a.getFullYear(), a.getMonth() + step, 1);
   render();
@@ -556,7 +556,7 @@ function setView(v) {
   if ($('viewMap')) $('viewMap').setAttribute('aria-pressed', mapShown);
   if (matchMedia('(max-width:860px)').matches) setTab(mapOnly ? 'map' : 'list'); else render();
 }
-document.addEventListener('change', e => { if (e.target.closest && e.target.closest('#when,#city,#savedOnly,#q')) DEEP = false; }, true);
+document.addEventListener('change', e => { if (e.target.closest && e.target.closest('#when,#city,#savedOnly,#q')) { DEEP = false; if (CAL.auto) { CAL.anchor = today(); CAL.auto = false; } } }, true);
 document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-style]')) DEEP = false; }, true);
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-calmode],[data-calstep],[data-calday]');
@@ -659,6 +659,13 @@ async function render() {
   const cal = VIEW === 'cal';
   let rows = filtered(cal ? calRange() : null), hidden = 0;
   if (near) { const n = await applyNear(rows); if (seq !== renderSeq) return; rows = n.rows; hidden = n.hidden; }
+  /* Late in a month there may be nothing left to show: open on next month until the visitor moves the calendar themselves. */
+  if (cal && !near && CAL.mode === 'month' && !CAL.moved && !CAL.auto && ymd(CAL.anchor).slice(0, 7) === ymd(today()).slice(0, 7) && !rows.some(r => r.d >= today())) {
+    for (let i = 1; i <= 12; i++) {   /* first later month with something on */
+      CAL.anchor = new Date(today().getFullYear(), today().getMonth() + i, 1); CAL.auto = true; rows = filtered(calRange());
+      if (rows.some(r => r.d.getMonth() === CAL.anchor.getMonth())) break;
+    }
+  }
   const only = DEEP && ONLY;
   if (only) rows = rows.filter(r => r.ev.id === ONLY).slice(0, 6);
   setTitle();

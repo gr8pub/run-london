@@ -573,552 +573,2999 @@
   "distance": "",
   "pace": ""
  },
-{
- "id": "heaton-parkrun",
- "title": "Heaton parkrun",
- "organiser": "parkrun",
- "styles": [
-  "parkrun"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "heaton-parkrun",
+  "title": "Heaton parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:00",
+  "end": "",
+  "detail": "Free weekly timed 5k. Walk, jog or run. Register once before your first visit and bring your barcode.",
+  "venue": "Heaton Park",
+  "address": "",
+  "postcode": "",
+  "city": "Manchester",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.org.uk/heaton/",
+  "checks": [],
+  "source": "parkrun website, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "5k",
+  "pace": ""
  },
- "start": "09:00",
- "end": "",
- "detail": "Free weekly timed 5k. Walk, jog or run. Register once before your first visit and bring your barcode.",
- "venue": "Heaton Park",
- "address": "",
- "postcode": "",
- "city": "Manchester",
- "price": "Free",
- "discounts": [],
- "link": "https://www.parkrun.org.uk/heaton/",
- "checks": [],
- "source": "parkrun website, read 28 Dec 2026",
- "kind": "series",
- "distance": "5k",
- "pace": ""
-},
-{
- "id": "cannon-hill-parkrun",
- "title": "Cannon Hill parkrun",
- "organiser": "parkrun",
- "styles": [
-  "parkrun"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "cannon-hill-parkrun",
+  "title": "Cannon Hill parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:00",
+  "end": "",
+  "detail": "Free weekly timed 5k. Walk, jog or run. Register once before your first visit and bring your barcode.",
+  "venue": "Cannon Hill Park",
+  "address": "",
+  "postcode": "",
+  "city": "Birmingham",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.org.uk/cannonhill/",
+  "checks": [],
+  "source": "parkrun website, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "5k",
+  "pace": ""
  },
- "start": "09:00",
- "end": "",
- "detail": "Free weekly timed 5k. Walk, jog or run. Register once before your first visit and bring your barcode.",
- "venue": "Cannon Hill Park",
- "address": "",
- "postcode": "",
- "city": "Birmingham",
- "price": "Free",
- "discounts": [],
- "link": "https://www.parkrun.org.uk/cannonhill/",
- "checks": [],
- "source": "parkrun website, read 28 Dec 2026",
- "kind": "series",
- "distance": "5k",
- "pace": ""
-},
-{
- "id": "ashton-court-parkrun",
- "title": "Ashton Court parkrun",
- "organiser": "parkrun",
- "styles": [
-  "parkrun"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "ashton-court-parkrun",
+  "title": "Ashton Court parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:00",
+  "end": "",
+  "detail": "Free weekly timed 5k. Walk, jog or run. Register once before your first visit and bring your barcode.",
+  "venue": "Ashton Court Estate",
+  "address": "",
+  "postcode": "",
+  "city": "Bristol",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.org.uk/ashtoncourt/",
+  "checks": [],
+  "source": "parkrun website, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "5k",
+  "pace": ""
  },
- "start": "09:00",
- "end": "",
- "detail": "Free weekly timed 5k. Walk, jog or run. Register once before your first visit and bring your barcode.",
- "venue": "Ashton Court Estate",
- "address": "",
- "postcode": "",
- "city": "Bristol",
- "price": "Free",
- "discounts": [],
- "link": "https://www.parkrun.org.uk/ashtoncourt/",
- "checks": [],
- "source": "parkrun website, read 28 Dec 2026",
- "kind": "series",
- "distance": "5k",
- "pace": ""
-},
-{
- "id": "edinburgh-parkrun",
- "title": "Edinburgh parkrun",
- "organiser": "parkrun",
- "styles": [
-  "parkrun"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "edinburgh-parkrun",
+  "title": "Edinburgh parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:30",
+  "end": "",
+  "detail": "Free weekly timed 5k. Walk, jog or run. Register once before your first visit and bring your barcode.",
+  "venue": "Edinburgh promenade",
+  "address": "",
+  "postcode": "",
+  "city": "Edinburgh",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.org.uk/edinburgh/",
+  "checks": [],
+  "source": "parkrun website, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "5k",
+  "pace": ""
  },
- "start": "09:30",
- "end": "",
- "detail": "Free weekly timed 5k. Walk, jog or run. Register once before your first visit and bring your barcode.",
- "venue": "Edinburgh promenade",
- "address": "",
- "postcode": "",
- "city": "Edinburgh",
- "price": "Free",
- "discounts": [],
- "link": "https://www.parkrun.org.uk/edinburgh/",
- "checks": [],
- "source": "parkrun website, read 28 Dec 2026",
- "kind": "series",
- "distance": "5k",
- "pace": ""
-},
-{
- "id": "east-coast-parkrun",
- "title": "East Coast Park parkrun",
- "organiser": "parkrun",
- "styles": [
-  "parkrun"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "east-coast-parkrun",
+  "title": "East Coast Park parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "07:30",
+  "end": "",
+  "detail": "Free weekly timed 5k. Walk, jog or run. Register once before your first visit and bring your barcode.",
+  "venue": "East Coast Park, Car Park B1",
+  "address": "",
+  "postcode": "",
+  "city": "Singapore",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.sg/eastcoastpark/",
+  "checks": [],
+  "source": "parkrun website, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "5k",
+  "pace": ""
  },
- "start": "07:30",
- "end": "",
- "detail": "Free weekly timed 5k. Walk, jog or run. Register once before your first visit and bring your barcode.",
- "venue": "East Coast Park, Car Park B1",
- "address": "",
- "postcode": "",
- "city": "Singapore",
- "price": "Free",
- "discounts": [],
- "link": "https://www.parkrun.sg/eastcoastpark/",
- "checks": [],
- "source": "parkrun website, read 28 Dec 2026",
- "kind": "series",
- "distance": "5k",
- "pace": ""
-},
-{
- "id": "frc-paris",
- "title": "Founders Running Club Paris",
- "organiser": "Founders Running Club",
- "styles": [
-  "social"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "frc-paris",
+  "title": "Founders Running Club Paris",
+  "organiser": "Founders Running Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:30",
+  "end": "",
+  "detail": "Free easy social run followed by coffee and networking.",
+  "venue": "Bassin Octogonal",
+  "address": "",
+  "postcode": "",
+  "city": "Paris",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.eventbrite.com/o/64888491003",
+  "checks": [],
+  "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "",
+  "pace": ""
  },
- "start": "09:30",
- "end": "",
- "detail": "Free easy social run followed by coffee and networking.",
- "venue": "Bassin Octogonal",
- "address": "",
- "postcode": "",
- "city": "Paris",
- "price": "Free",
- "discounts": [],
- "link": "https://www.eventbrite.com/o/64888491003",
- "checks": [],
- "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
- "kind": "series",
- "distance": "",
- "pace": ""
-},
-{
- "id": "frc-berlin",
- "title": "Founders Running Club Berlin",
- "organiser": "Founders Running Club",
- "styles": [
-  "social"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "frc-berlin",
+  "title": "Founders Running Club Berlin",
+  "organiser": "Founders Running Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:45",
+  "end": "",
+  "detail": "Free easy social run followed by coffee and networking.",
+  "venue": "Fit Cake Concept",
+  "address": "",
+  "postcode": "",
+  "city": "Berlin",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.eventbrite.com/o/64888491003",
+  "checks": [],
+  "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "",
+  "pace": ""
  },
- "start": "09:45",
- "end": "",
- "detail": "Free easy social run followed by coffee and networking.",
- "venue": "Fit Cake Concept",
- "address": "",
- "postcode": "",
- "city": "Berlin",
- "price": "Free",
- "discounts": [],
- "link": "https://www.eventbrite.com/o/64888491003",
- "checks": [],
- "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
- "kind": "series",
- "distance": "",
- "pace": ""
-},
-{
- "id": "frc-hamburg",
- "title": "Founders Running Club Hamburg",
- "organiser": "Founders Running Club",
- "styles": [
-  "social"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "frc-hamburg",
+  "title": "Founders Running Club Hamburg",
+  "organiser": "Founders Running Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:30",
+  "end": "",
+  "detail": "Free easy social run followed by coffee and networking.",
+  "venue": "Sands Bar",
+  "address": "",
+  "postcode": "",
+  "city": "Hamburg",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.eventbrite.com/o/64888491003",
+  "checks": [],
+  "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "",
+  "pace": ""
  },
- "start": "09:30",
- "end": "",
- "detail": "Free easy social run followed by coffee and networking.",
- "venue": "Sands Bar",
- "address": "",
- "postcode": "",
- "city": "Hamburg",
- "price": "Free",
- "discounts": [],
- "link": "https://www.eventbrite.com/o/64888491003",
- "checks": [],
- "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
- "kind": "series",
- "distance": "",
- "pace": ""
-},
-{
- "id": "frc-barcelona",
- "title": "Founders Running Club Barcelona",
- "organiser": "Founders Running Club",
- "styles": [
-  "social"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "frc-barcelona",
+  "title": "Founders Running Club Barcelona",
+  "organiser": "Founders Running Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:20",
+  "end": "",
+  "detail": "Free easy social run followed by coffee and networking.",
+  "venue": "FIKA Coffee Market",
+  "address": "",
+  "postcode": "",
+  "city": "Barcelona",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.eventbrite.com/o/64888491003",
+  "checks": [],
+  "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "",
+  "pace": ""
  },
- "start": "09:20",
- "end": "",
- "detail": "Free easy social run followed by coffee and networking.",
- "venue": "FIKA Coffee Market",
- "address": "",
- "postcode": "",
- "city": "Barcelona",
- "price": "Free",
- "discounts": [],
- "link": "https://www.eventbrite.com/o/64888491003",
- "checks": [],
- "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
- "kind": "series",
- "distance": "",
- "pace": ""
-},
-{
- "id": "frc-helsinki",
- "title": "Founders Running Club Helsinki",
- "organiser": "Founders Running Club",
- "styles": [
-  "social"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "frc-helsinki",
+  "title": "Founders Running Club Helsinki",
+  "organiser": "Founders Running Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "10:00",
+  "end": "",
+  "detail": "Free easy social run followed by coffee and networking.",
+  "venue": "Eiranpuisto",
+  "address": "",
+  "postcode": "",
+  "city": "Helsinki",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.eventbrite.com/o/64888491003",
+  "checks": [],
+  "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "",
+  "pace": ""
  },
- "start": "10:00",
- "end": "",
- "detail": "Free easy social run followed by coffee and networking.",
- "venue": "Eiranpuisto",
- "address": "",
- "postcode": "",
- "city": "Helsinki",
- "price": "Free",
- "discounts": [],
- "link": "https://www.eventbrite.com/o/64888491003",
- "checks": [],
- "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
- "kind": "series",
- "distance": "",
- "pace": ""
-},
-{
- "id": "frc-poznan",
- "title": "Founders Running Club Poznan",
- "organiser": "Founders Running Club",
- "styles": [
-  "social"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "frc-poznan",
+  "title": "Founders Running Club Poznan",
+  "organiser": "Founders Running Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "10:00",
+  "end": "",
+  "detail": "Free easy social run followed by coffee and networking.",
+  "venue": "Restauracja Dmuchawce",
+  "address": "",
+  "postcode": "",
+  "city": "Poznan",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.eventbrite.com/o/64888491003",
+  "checks": [],
+  "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "",
+  "pace": ""
  },
- "start": "10:00",
- "end": "",
- "detail": "Free easy social run followed by coffee and networking.",
- "venue": "Restauracja Dmuchawce",
- "address": "",
- "postcode": "",
- "city": "Poznan",
- "price": "Free",
- "discounts": [],
- "link": "https://www.eventbrite.com/o/64888491003",
- "checks": [],
- "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
- "kind": "series",
- "distance": "",
- "pace": ""
-},
-{
- "id": "frc-yerevan",
- "title": "Founders Running Club Yerevan",
- "organiser": "Founders Running Club",
- "styles": [
-  "social"
- ],
- "rule": {
-  "weekly": 0
+ {
+  "id": "frc-yerevan",
+  "title": "Founders Running Club Yerevan",
+  "organiser": "Founders Running Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 0
+  },
+  "start": "08:20",
+  "end": "",
+  "detail": "Free easy social run followed by coffee and networking.",
+  "venue": "The Green Bean Cascade",
+  "address": "",
+  "postcode": "",
+  "city": "Yerevan",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.eventbrite.com/o/64888491003",
+  "checks": [],
+  "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "",
+  "pace": ""
  },
- "start": "08:20",
- "end": "",
- "detail": "Free easy social run followed by coffee and networking.",
- "venue": "The Green Bean Cascade",
- "address": "",
- "postcode": "",
- "city": "Yerevan",
- "price": "Free",
- "discounts": [],
- "link": "https://www.eventbrite.com/o/64888491003",
- "checks": [],
- "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
- "kind": "series",
- "distance": "",
- "pace": ""
-},
-{
- "id": "frc-toronto",
- "title": "Founders Running Club Toronto",
- "organiser": "Founders Running Club",
- "styles": [
-  "social"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "frc-toronto",
+  "title": "Founders Running Club Toronto",
+  "organiser": "Founders Running Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:30",
+  "end": "",
+  "detail": "Free easy social run followed by coffee and networking.",
+  "venue": "65 Front St W, by the bull statue",
+  "address": "",
+  "postcode": "",
+  "city": "Toronto",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.eventbrite.com/o/64888491003",
+  "checks": [],
+  "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "",
+  "pace": ""
  },
- "start": "09:30",
- "end": "",
- "detail": "Free easy social run followed by coffee and networking.",
- "venue": "65 Front St W, by the bull statue",
- "address": "",
- "postcode": "",
- "city": "Toronto",
- "price": "Free",
- "discounts": [],
- "link": "https://www.eventbrite.com/o/64888491003",
- "checks": [],
- "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
- "kind": "series",
- "distance": "",
- "pace": ""
-},
-{
- "id": "frc-los-angeles",
- "title": "Founders Running Club Los Angeles",
- "organiser": "Founders Running Club",
- "styles": [
-  "social"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "frc-los-angeles",
+  "title": "Founders Running Club Los Angeles",
+  "organiser": "Founders Running Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "07:00",
+  "end": "",
+  "detail": "Free easy social run followed by coffee and networking.",
+  "venue": "Primo Passo Coffee Co",
+  "address": "",
+  "postcode": "",
+  "city": "Los Angeles",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.eventbrite.com/o/64888491003",
+  "checks": [],
+  "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "",
+  "pace": ""
  },
- "start": "07:00",
- "end": "",
- "detail": "Free easy social run followed by coffee and networking.",
- "venue": "Primo Passo Coffee Co",
- "address": "",
- "postcode": "",
- "city": "Los Angeles",
- "price": "Free",
- "discounts": [],
- "link": "https://www.eventbrite.com/o/64888491003",
- "checks": [],
- "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
- "kind": "series",
- "distance": "",
- "pace": ""
-},
-{
- "id": "frc-austin",
- "title": "Founders Running Club Austin",
- "organiser": "Founders Running Club",
- "styles": [
-  "social"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "frc-austin",
+  "title": "Founders Running Club Austin",
+  "organiser": "Founders Running Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "08:00",
+  "end": "",
+  "detail": "Free easy social run followed by coffee and networking.",
+  "venue": "Edward Rendon Park car park",
+  "address": "",
+  "postcode": "",
+  "city": "Austin",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.eventbrite.com/o/64888491003",
+  "checks": [],
+  "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "",
+  "pace": ""
  },
- "start": "08:00",
- "end": "",
- "detail": "Free easy social run followed by coffee and networking.",
- "venue": "Edward Rendon Park car park",
- "address": "",
- "postcode": "",
- "city": "Austin",
- "price": "Free",
- "discounts": [],
- "link": "https://www.eventbrite.com/o/64888491003",
- "checks": [],
- "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
- "kind": "series",
- "distance": "",
- "pace": ""
-},
-{
- "id": "frc-miami",
- "title": "Founders Running Club Miami",
- "organiser": "Founders Running Club",
- "styles": [
-  "social"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "frc-miami",
+  "title": "Founders Running Club Miami",
+  "organiser": "Founders Running Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:00",
+  "end": "",
+  "detail": "Free easy social run followed by coffee and networking.",
+  "venue": "Raccoon Coffee & Kitchen",
+  "address": "",
+  "postcode": "",
+  "city": "Miami",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.eventbrite.com/o/64888491003",
+  "checks": [],
+  "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "",
+  "pace": ""
  },
- "start": "09:00",
- "end": "",
- "detail": "Free easy social run followed by coffee and networking.",
- "venue": "Raccoon Coffee & Kitchen",
- "address": "",
- "postcode": "",
- "city": "Miami",
- "price": "Free",
- "discounts": [],
- "link": "https://www.eventbrite.com/o/64888491003",
- "checks": [],
- "source": "Organiser's Eventbrite page, copy dated 23 Dec 2026, read 28 Dec 2026",
- "kind": "series",
- "distance": "",
- "pace": ""
-},
-{
- "id": "frc-london",
- "title": "Founders Running Club London",
- "organiser": "Founders Running Club",
- "styles": [
-  "social"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "frc-london",
+  "title": "Founders Running Club London",
+  "organiser": "Founders Running Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:30",
+  "end": "",
+  "detail": "Free easy social run followed by coffee and networking.",
+  "venue": "Inner Circle South Gate (bags at Regent's Bar and Kitchen from 9:15)",
+  "address": "The Regent's Park",
+  "postcode": "NW1 4NU",
+  "city": "London",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://luma.com/eia7vpcq",
+  "checks": [],
+  "source": "Organiser's Luma page, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "",
+  "pace": ""
  },
- "start": "09:30",
- "end": "",
- "detail": "Free easy social run followed by coffee and networking.",
- "venue": "Inner Circle South Gate (bags at Regent's Bar and Kitchen from 9:15)",
- "address": "The Regent's Park",
- "postcode": "NW1 4NU",
- "city": "London",
- "price": "Free",
- "discounts": [],
- "link": "https://luma.com/eia7vpcq",
- "checks": [],
- "source": "Organiser's Luma page, read 28 Dec 2026",
- "kind": "series",
- "distance": "",
- "pace": ""
-},
-{
- "id": "frc-hong-kong",
- "title": "Founders Running Club Hong Kong",
- "organiser": "Founders Running Club",
- "styles": [
-  "social"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "frc-hong-kong",
+  "title": "Founders Running Club Hong Kong",
+  "organiser": "Founders Running Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "08:00",
+  "end": "",
+  "detail": "Free easy social run followed by coffee and networking. Harbour route towards Star Ferry and back.",
+  "venue": "Sun Yat Sen Memorial Park Swimming Pool",
+  "address": "16 Eastern Street North, Sai Ying Pun",
+  "postcode": "",
+  "city": "Hong Kong",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://luma.com/d07r8f5g",
+  "checks": [
+   "Page is marked as a past event; route information dated September 2025"
+  ],
+  "source": "Organiser's Luma page, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "",
+  "pace": ""
  },
- "start": "08:00",
- "end": "",
- "detail": "Free easy social run followed by coffee and networking. Harbour route towards Star Ferry and back.",
- "venue": "Sun Yat Sen Memorial Park Swimming Pool",
- "address": "16 Eastern Street North, Sai Ying Pun",
- "postcode": "",
- "city": "Hong Kong",
- "price": "Free",
- "discounts": [],
- "link": "https://luma.com/d07r8f5g",
- "checks": [
-  "Page is marked as a past event; route information dated September 2025"
- ],
- "source": "Organiser's Luma page, read 28 Dec 2026",
- "kind": "series",
- "distance": "",
- "pace": ""
-},
-{
- "id": "frc-singapore",
- "title": "Founders Running Club Singapore",
- "organiser": "Founders Running Club",
- "styles": [
-  "social"
- ],
- "rule": {
-  "weekly": 6
+ {
+  "id": "frc-singapore",
+  "title": "Founders Running Club Singapore",
+  "organiser": "Founders Running Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "08:00",
+  "end": "",
+  "detail": "Free easy social run followed by coffee and networking.",
+  "venue": "Open Sourced",
+  "address": "10A Perak Road",
+  "postcode": "208131",
+  "city": "Singapore",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://luma.com/54jotko0",
+  "checks": [
+   "Start time not confirmed on the organiser's page"
+  ],
+  "source": "Venue from the organiser's Luma page; time from a listing site, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "",
+  "pace": ""
  },
- "start": "08:00",
- "end": "",
- "detail": "Free easy social run followed by coffee and networking.",
- "venue": "Open Sourced",
- "address": "10A Perak Road",
- "postcode": "208131",
- "city": "Singapore",
- "price": "Free",
- "discounts": [],
- "link": "https://luma.com/54jotko0",
- "checks": [
-  "Start time not confirmed on the organiser's page"
- ],
- "source": "Venue from the organiser's Luma page; time from a listing site, read 28 Dec 2026",
- "kind": "series",
- "distance": "",
- "pace": ""
-},
-{
- "id": "circle-run-club-paris",
- "title": "Circle Run Club",
- "organiser": "Circle",
- "styles": [
-  "social"
- ],
- "rule": {
-  "weekly": 2
+ {
+  "id": "circle-run-club-paris",
+  "title": "Circle Run Club",
+  "organiser": "Circle",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 2
+  },
+  "start": "19:00",
+  "end": "",
+  "detail": "Weekly Tuesday run from the Circle shop.",
+  "venue": "Circle Shop",
+  "address": "1 rue de Marseille",
+  "postcode": "75010",
+  "city": "Paris",
+  "price": "Check with the organiser",
+  "discounts": [],
+  "link": "https://circlesportswear.com/pages/circle-run-club",
+  "checks": [
+   "The same page also mentions Wednesdays"
+  ],
+  "source": "Organiser's website, read 28 Dec 2026",
+  "kind": "series",
+  "distance": "",
+  "pace": ""
  },
- "start": "19:00",
- "end": "",
- "detail": "Weekly Tuesday run from the Circle shop.",
- "venue": "Circle Shop",
- "address": "1 rue de Marseille",
- "postcode": "75010",
- "city": "Paris",
- "price": "Check with the organiser",
- "discounts": [],
- "link": "https://circlesportswear.com/pages/circle-run-club",
- "checks": [
-  "The same page also mentions Wednesdays"
- ],
- "source": "Organiser's website, read 28 Dec 2026",
- "kind": "series",
- "distance": "",
- "pace": ""
-},
- {"id": "fnl-light-up-run-2027", "title": "The Light Up Run", "organiser": "Friday Night Lights", "styles": ["race"], "date": "2027-01-15", "start": "18:45", "end": "21:00", "detail": "Powered by British Gas.", "venue": "Burgess Park", "address": "Albany Road", "postcode": "SE5 0AL", "city": "London", "price": "Free entry (book ahead)", "discounts": [], "link": "https://www.fridaynightlights.run/event-details-registration/the-light-up-run", "checks": [], "source": "Friday Night Lights event page. Read 28 Dec 2026.", "distance": "", "pace": "", "kind": "race"},
- {"id": "fnl-janmaxxing-cardiff-2027", "title": "Janmaxxing Cardiff", "organiser": "Friday Night Lights", "styles": ["social"], "date": "2027-01-21", "start": "19:00", "end": "21:00", "detail": "Presented by Beefeater 0.0.", "venue": "The Glassworks", "address": "4 Wharton Street", "postcode": "CF10 1AG", "city": "Cardiff", "price": "Free entry (book ahead)", "discounts": [], "link": "https://www.fridaynightlights.run/event-details-registration/beefeater-0-0-presents-janmaxxing-cardiff", "checks": [], "source": "Friday Night Lights event page. Read 28 Dec 2026.", "distance": "", "pace": "", "kind": "race"},
- {"id": "fnl-janmaxxing-london-2027", "title": "Janmaxxing London", "organiser": "Friday Night Lights", "styles": ["social"], "date": "2027-01-23", "start": "15:00", "end": "17:00", "detail": "Presented by Beefeater 0.0.", "venue": "Kings Head", "address": "84 Upper Tooting Road", "postcode": "SW17 7PB", "city": "London", "price": "Free entry (book ahead)", "discounts": [], "link": "https://www.fridaynightlights.run/event-details-registration/beefeater-0-0-presents-janmaxxing-london", "checks": [], "source": "Friday Night Lights event page. Read 28 Dec 2026.", "distance": "", "pace": "", "kind": "race"},
- {"id": "hackney-10k-2027", "title": "HOKA Hackney 10K night run", "organiser": "Hackney Moves", "styles": ["race"], "date": "2027-05-14", "start": "19:00", "end": "", "detail": "Closed roads, after-party. Register your interest: entries not yet open.", "venue": "Queen Elizabeth Olympic Park", "address": "", "postcode": "", "city": "London", "price": "", "discounts": [], "link": "https://www.hackneymoves.com/hackney-10k", "checks": [], "source": "Organiser's page. Read 28 Dec 2026.", "distance": "10k", "pace": "", "kind": "race"},
- {"id": "hackney-5k-2027", "title": "HOKA Hackney 5K", "organiser": "Hackney Moves", "styles": ["race"], "date": "2027-05-15", "start": "", "end": "", "detail": "Beginner friendly: run, jog or walk. Sign-up coming soon.", "venue": "", "address": "", "postcode": "", "city": "London", "price": "Free", "discounts": [], "link": "https://www.hackneymoves.com/5k", "checks": ["Start time and venue not yet published"], "source": "Organiser's home page. Read 28 Dec 2026.", "distance": "5k", "pace": "", "kind": "race"},
- {"id": "runthrough-aintree-jan-2027", "title": "Run Aintree Half, 10K and 5K", "organiser": "RunThrough", "styles": ["race"], "date": "2027-01-03", "start": "10:00", "end": "", "detail": "Half 10:00, 10K 10:45, 5K 10:55.", "venue": "Aintree Racecourse", "address": "Ormskirk Road", "postcode": "L9 5AS", "city": "Liverpool", "price": "£30 to £34 plus 5% fee", "discounts": [], "link": "https://www.runthrough.co.uk/event/run-aintree-half-marathon-10k-5k-january-2027", "checks": [], "source": "RunThrough event page. Read 28 Dec 2026.", "distance": "", "pace": "", "kind": "race"},
- {"id": "runthrough-battersea-jan-2027", "title": "Battersea Park Half, 10K and 5K", "organiser": "RunThrough", "styles": ["race"], "date": "2027-01-09", "start": "10:15", "end": "", "detail": "5K 10:15, half 10:40, 10K 11:25.", "venue": "Millennium Arena, Battersea Park", "address": "", "postcode": "SW11 4NJ", "city": "London", "price": "£34 to £40 plus 5% fee", "discounts": [], "link": "https://www.runthrough.co.uk/event/battersea-park-5k-10k-half-marathon-january-2027", "checks": [], "source": "RunThrough event page. Read 28 Dec 2026.", "distance": "", "pace": "", "kind": "race"},
- {"id": "runthrough-victoria-park-jan-2027", "title": "Victoria Park Half, 10K and 5K", "organiser": "RunThrough", "styles": ["race"], "date": "2027-01-10", "start": "09:30", "end": "", "detail": "Half 09:30, 10K 10:00, 5K 11:15.", "venue": "Victoria Park, St Marks Gate", "address": "Old Ford", "postcode": "E9 5HT", "city": "London", "price": "£28 to £36 plus 5% fee", "discounts": [], "link": "https://www.runthrough.co.uk/event/victoria-park-half-marathon-10k-5k-january-2027", "checks": [], "source": "RunThrough event page. Read 28 Dec 2026.", "distance": "", "pace": "", "kind": "race"},
- {"id": "runthrough-olympic-park-jan-2027", "title": "Queen Elizabeth Olympic Park 5K and 10K", "organiser": "RunThrough", "styles": ["race"], "date": "2027-01-16", "start": "09:30", "end": "", "detail": "", "venue": "Olympic North Park", "address": "1A Honour Lea Avenue", "postcode": "E20 1DY", "city": "London", "price": "£30 plus 5% fee", "discounts": [], "link": "https://www.runthrough.co.uk/event/queen-elizabeth-olympic-park-5k-10k-january-2027", "checks": [], "source": "RunThrough event page. Read 28 Dec 2026.", "distance": "", "pace": "", "kind": "race"},
- {"id": "runthrough-regents-jan-2027", "title": "Regent's Park 5K and 10K", "organiser": "RunThrough", "styles": ["race"], "date": "2027-01-17", "start": "09:00", "end": "", "detail": "", "venue": "Regent's Park", "address": "The Broad Walk", "postcode": "NW1 4NR", "city": "London", "price": "£32 plus 5% fee", "discounts": [], "link": "https://www.runthrough.co.uk/event/regents-park-5k-10k-january-2027", "checks": [], "source": "RunThrough event page. Read 28 Dec 2026.", "distance": "", "pace": "", "kind": "race"},
- {"id": "runthrough-heaton-jan-2027", "title": "Heaton Park Half, 10K, 5K and juniors", "organiser": "RunThrough", "styles": ["race"], "date": "2027-01-17", "start": "09:30", "end": "", "detail": "Half 09:30, 10K 10:00, 5K 10:10, juniors 12:00.", "venue": "Heaton Park", "address": "Middleton Road", "postcode": "M25 2SW", "city": "Manchester", "price": "£10 to £30 plus 5% fee", "discounts": [], "link": "https://www.runthrough.co.uk/event/run-heaton-park-5k-10k-half-marathon-junior-race-january-2027", "checks": [], "source": "RunThrough event page. Read 28 Dec 2026.", "distance": "", "pace": "", "kind": "race"},
- {"id": "runthrough-newcastle-10k-2027", "title": "Newcastle 10K", "organiser": "RunThrough", "styles": ["race"], "date": "2027-01-23", "start": "09:00", "end": "", "detail": "Sub-40 wave 09:00, main wave 09:20.", "venue": "Quayside", "address": "", "postcode": "NE1 3DX", "city": "Newcastle", "price": "£35 plus 5% fee (£39 from 18 Jan)", "discounts": [], "link": "https://www.runthrough.co.uk/event/newcastle-10k-january-2027", "checks": ["The page also shows 17 January and a second postcode, NE1 3DE"], "source": "RunThrough event page. Read 28 Dec 2026.", "distance": "", "pace": "", "kind": "race"},
- {"id": "runthrough-night-battersea-2027-01", "title": "Battersea Park free training night", "organiser": "RunThrough", "styles": ["social"], "date": "2027-01-08", "start": "18:15", "end": "", "detail": "", "venue": "Battersea Park Millennium Arena", "address": "", "postcode": "", "city": "London", "price": "Free", "discounts": [], "link": "https://www.runthroughcoach.com/track-nights", "checks": [], "source": "RunThrough track nights page. Read 28 Dec 2026.", "distance": "", "pace": "", "kind": ""},
- {"id": "runthrough-night-birmingham-2027-01", "title": "Birmingham free training night", "organiser": "RunThrough", "styles": ["social"], "date": "2027-01-13", "start": "18:15", "end": "", "detail": "", "venue": "Alexander Stadium", "address": "", "postcode": "", "city": "Birmingham", "price": "Free", "discounts": [], "link": "https://www.runthroughcoach.com/track-nights", "checks": [], "source": "RunThrough track nights page. Read 28 Dec 2026.", "distance": "", "pace": "", "kind": ""},
- {"id": "runthrough-night-manchester-2027-01", "title": "Manchester free training night", "organiser": "RunThrough", "styles": ["social"], "date": "2027-01-15", "start": "18:15", "end": "", "detail": "", "venue": "Longford Park", "address": "", "postcode": "", "city": "Manchester", "price": "Free", "discounts": [], "link": "https://www.runthroughcoach.com/track-nights", "checks": ["Sessions move around the city"], "source": "RunThrough track nights page. Read 28 Dec 2026.", "distance": "", "pace": "", "kind": ""},
- {"id": "runthrough-night-leeds-2027-01", "title": "Leeds free training night", "organiser": "RunThrough", "styles": ["social"], "date": "2027-01-15", "start": "18:45", "end": "", "detail": "", "venue": "John Charles Centre", "address": "", "postcode": "", "city": "Leeds", "price": "Free", "discounts": [], "link": "https://www.runthroughcoach.com/track-nights", "checks": [], "source": "RunThrough track nights page. Read 28 Dec 2026.", "distance": "", "pace": "", "kind": ""},
- {"id": "hove-promenade-parkrun", "title": "Hove Promenade parkrun", "organiser": "parkrun", "styles": ["parkrun"], "start": "09:00", "end": "", "detail": "Weekly free 5k. Register before your first visit.", "venue": "Near The Lawns Café, Hove Lawns", "address": "Kingsway", "postcode": "BN3 2FR", "city": "Brighton", "price": "Free", "discounts": [], "link": "https://www.parkrun.org.uk/hovepromenade/course/", "checks": [], "source": "parkrun course page; start time from parkrun's usual Saturday 9am. Read 28 Dec 2026.", "kind": "parkrun", "rule": {"weekly": 6}},
- {"id": "preston-park-parkrun", "title": "Preston Park parkrun", "organiser": "parkrun", "styles": ["parkrun"], "start": "09:00", "end": "", "detail": "Weekly free 5k. Register before your first visit.", "venue": "Preston Park, near the Chalet Café", "address": "Preston Park", "postcode": "BN1 6LA", "city": "Brighton", "price": "Free", "discounts": [], "link": "https://www.parkrun.org.uk/prestonpark/course/", "checks": [], "source": "parkrun course page; time from GoodGym's Brighton listing. Read 28 Dec 2026.", "kind": "parkrun", "rule": {"weekly": 6}},
- {"id": "brighton-running-girls-wed", "title": "Brighton Running Girls, Wednesday", "organiser": "Brighton Running Girls", "styles": ["social"], "start": "18:30", "end": "", "detail": "Social run with pacers, about 6 to 6:30 per km.", "venue": "SPRO Coffee Co", "address": "47 Norfolk Square", "postcode": "BN1 2PA", "city": "Brighton", "price": "Free", "discounts": [], "link": "https://www.eventbrite.co.uk/e/brgs-weekly-runs-tickets-1096283797349", "checks": [], "source": "Organiser's Eventbrite page. Read 28 Dec 2026.", "kind": "series", "rule": {"weekly": 3}},
- {"id": "brighton-running-girls-sun", "title": "Brighton Running Girls, Sunday", "organiser": "Brighton Running Girls", "styles": ["social"], "start": "09:00", "end": "", "detail": "Social run with pacers, about 6 to 6:30 per km.", "venue": "SPRO Coffee Co", "address": "47 Norfolk Square", "postcode": "BN1 2PA", "city": "Brighton", "price": "Free", "discounts": [], "link": "https://www.eventbrite.co.uk/e/brgs-weekly-runs-tickets-1096283797349", "checks": [], "source": "Organiser's Eventbrite page. Read 28 Dec 2026.", "kind": "series", "rule": {"weekly": 0}},
- {"id": "run-the-lanes-thu", "title": "Run The Lanes", "organiser": "Run The Lanes", "styles": ["social"], "start": "18:00", "end": "", "detail": "Easy-paced 5k, good for beginners.", "venue": "FMG Project Gym", "address": "", "postcode": "", "city": "Brighton", "price": "Free", "discounts": [], "link": "https://runthelanes.co.uk", "checks": ["Details from a February 2026 article: confirm with the club"], "source": "London Marathon Events article on Brighton running communities (February 2026). Read 28 Dec 2026.", "kind": "series", "rule": {"weekly": 4}},
- {"id": "angry-pablo-fri", "title": "Angry Pablo Social Run Club", "organiser": "Angry Pablo", "styles": ["social"], "start": "07:00", "end": "", "detail": "Relaxed 5k, then coffee.", "venue": "FIKA at Sea Lanes", "address": "", "postcode": "", "city": "Brighton", "price": "Free", "discounts": [], "link": "https://www.londonmarathonevents.co.uk/brighton-marathon-weekend/article/where-find-your-people-running-communities-brighton-hove", "checks": ["Details from a February 2026 article: confirm with the club"], "source": "London Marathon Events article on Brighton running communities (February 2026). Read 28 Dec 2026.", "kind": "series", "rule": {"weekly": 5}}
+ {
+  "id": "fnl-light-up-run-2027",
+  "title": "The Light Up Run",
+  "organiser": "Friday Night Lights",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-01-15",
+  "start": "18:45",
+  "end": "21:00",
+  "detail": "Powered by British Gas.",
+  "venue": "Burgess Park",
+  "address": "Albany Road",
+  "postcode": "SE5 0AL",
+  "city": "London",
+  "price": "Free entry (book ahead)",
+  "discounts": [],
+  "link": "https://www.fridaynightlights.run/event-details-registration/the-light-up-run",
+  "checks": [],
+  "source": "Friday Night Lights event page. Read 28 Dec 2026.",
+  "distance": "",
+  "pace": "",
+  "kind": "race"
+ },
+ {
+  "id": "fnl-janmaxxing-cardiff-2027",
+  "title": "Janmaxxing Cardiff",
+  "organiser": "Friday Night Lights",
+  "styles": [
+   "social"
+  ],
+  "date": "2027-01-21",
+  "start": "19:00",
+  "end": "21:00",
+  "detail": "Presented by Beefeater 0.0.",
+  "venue": "The Glassworks",
+  "address": "4 Wharton Street",
+  "postcode": "CF10 1AG",
+  "city": "Cardiff",
+  "price": "Free entry (book ahead)",
+  "discounts": [],
+  "link": "https://www.fridaynightlights.run/event-details-registration/beefeater-0-0-presents-janmaxxing-cardiff",
+  "checks": [],
+  "source": "Friday Night Lights event page. Read 28 Dec 2026.",
+  "distance": "",
+  "pace": "",
+  "kind": "race"
+ },
+ {
+  "id": "fnl-janmaxxing-london-2027",
+  "title": "Janmaxxing London",
+  "organiser": "Friday Night Lights",
+  "styles": [
+   "social"
+  ],
+  "date": "2027-01-23",
+  "start": "15:00",
+  "end": "17:00",
+  "detail": "Presented by Beefeater 0.0.",
+  "venue": "Kings Head",
+  "address": "84 Upper Tooting Road",
+  "postcode": "SW17 7PB",
+  "city": "London",
+  "price": "Free entry (book ahead)",
+  "discounts": [],
+  "link": "https://www.fridaynightlights.run/event-details-registration/beefeater-0-0-presents-janmaxxing-london",
+  "checks": [],
+  "source": "Friday Night Lights event page. Read 28 Dec 2026.",
+  "distance": "",
+  "pace": "",
+  "kind": "race"
+ },
+ {
+  "id": "hackney-10k-2027",
+  "title": "HOKA Hackney 10K night run",
+  "organiser": "Hackney Moves",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-05-14",
+  "start": "19:00",
+  "end": "",
+  "detail": "Closed roads, after-party. Register your interest: entries not yet open.",
+  "venue": "Queen Elizabeth Olympic Park",
+  "address": "",
+  "postcode": "",
+  "city": "London",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.hackneymoves.com/hackney-10k",
+  "checks": [],
+  "source": "Organiser's page. Read 28 Dec 2026.",
+  "distance": "10k",
+  "pace": "",
+  "kind": "race"
+ },
+ {
+  "id": "hackney-5k-2027",
+  "title": "HOKA Hackney 5K",
+  "organiser": "Hackney Moves",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-05-15",
+  "start": "",
+  "end": "",
+  "detail": "Beginner friendly: run, jog or walk. Sign-up coming soon.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "London",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.hackneymoves.com/5k",
+  "checks": [
+   "Start time and venue not yet published"
+  ],
+  "source": "Organiser's home page. Read 28 Dec 2026.",
+  "distance": "5k",
+  "pace": "",
+  "kind": "race"
+ },
+ {
+  "id": "runthrough-aintree-jan-2027",
+  "title": "Run Aintree Half, 10K and 5K",
+  "organiser": "RunThrough",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-01-03",
+  "start": "10:00",
+  "end": "",
+  "detail": "Half 10:00, 10K 10:45, 5K 10:55.",
+  "venue": "Aintree Racecourse",
+  "address": "Ormskirk Road",
+  "postcode": "L9 5AS",
+  "city": "Liverpool",
+  "price": "£30 to £34 plus 5% fee",
+  "discounts": [],
+  "link": "https://www.runthrough.co.uk/event/run-aintree-half-marathon-10k-5k-january-2027",
+  "checks": [],
+  "source": "RunThrough event page. Read 28 Dec 2026.",
+  "distance": "",
+  "pace": "",
+  "kind": "race"
+ },
+ {
+  "id": "runthrough-battersea-jan-2027",
+  "title": "Battersea Park Half, 10K and 5K",
+  "organiser": "RunThrough",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-01-09",
+  "start": "10:15",
+  "end": "",
+  "detail": "5K 10:15, half 10:40, 10K 11:25.",
+  "venue": "Millennium Arena, Battersea Park",
+  "address": "",
+  "postcode": "SW11 4NJ",
+  "city": "London",
+  "price": "£34 to £40 plus 5% fee",
+  "discounts": [],
+  "link": "https://www.runthrough.co.uk/event/battersea-park-5k-10k-half-marathon-january-2027",
+  "checks": [],
+  "source": "RunThrough event page. Read 28 Dec 2026.",
+  "distance": "",
+  "pace": "",
+  "kind": "race"
+ },
+ {
+  "id": "runthrough-victoria-park-jan-2027",
+  "title": "Victoria Park Half, 10K and 5K",
+  "organiser": "RunThrough",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-01-10",
+  "start": "09:30",
+  "end": "",
+  "detail": "Half 09:30, 10K 10:00, 5K 11:15.",
+  "venue": "Victoria Park, St Marks Gate",
+  "address": "Old Ford",
+  "postcode": "E9 5HT",
+  "city": "London",
+  "price": "£28 to £36 plus 5% fee",
+  "discounts": [],
+  "link": "https://www.runthrough.co.uk/event/victoria-park-half-marathon-10k-5k-january-2027",
+  "checks": [],
+  "source": "RunThrough event page. Read 28 Dec 2026.",
+  "distance": "",
+  "pace": "",
+  "kind": "race"
+ },
+ {
+  "id": "runthrough-olympic-park-jan-2027",
+  "title": "Queen Elizabeth Olympic Park 5K and 10K",
+  "organiser": "RunThrough",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-01-16",
+  "start": "09:30",
+  "end": "",
+  "detail": "",
+  "venue": "Olympic North Park",
+  "address": "1A Honour Lea Avenue",
+  "postcode": "E20 1DY",
+  "city": "London",
+  "price": "£30 plus 5% fee",
+  "discounts": [],
+  "link": "https://www.runthrough.co.uk/event/queen-elizabeth-olympic-park-5k-10k-january-2027",
+  "checks": [],
+  "source": "RunThrough event page. Read 28 Dec 2026.",
+  "distance": "",
+  "pace": "",
+  "kind": "race"
+ },
+ {
+  "id": "runthrough-regents-jan-2027",
+  "title": "Regent's Park 5K and 10K",
+  "organiser": "RunThrough",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-01-17",
+  "start": "09:00",
+  "end": "",
+  "detail": "",
+  "venue": "Regent's Park",
+  "address": "The Broad Walk",
+  "postcode": "NW1 4NR",
+  "city": "London",
+  "price": "£32 plus 5% fee",
+  "discounts": [],
+  "link": "https://www.runthrough.co.uk/event/regents-park-5k-10k-january-2027",
+  "checks": [],
+  "source": "RunThrough event page. Read 28 Dec 2026.",
+  "distance": "",
+  "pace": "",
+  "kind": "race"
+ },
+ {
+  "id": "runthrough-heaton-jan-2027",
+  "title": "Heaton Park Half, 10K, 5K and juniors",
+  "organiser": "RunThrough",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-01-17",
+  "start": "09:30",
+  "end": "",
+  "detail": "Half 09:30, 10K 10:00, 5K 10:10, juniors 12:00.",
+  "venue": "Heaton Park",
+  "address": "Middleton Road",
+  "postcode": "M25 2SW",
+  "city": "Manchester",
+  "price": "£10 to £30 plus 5% fee",
+  "discounts": [],
+  "link": "https://www.runthrough.co.uk/event/run-heaton-park-5k-10k-half-marathon-junior-race-january-2027",
+  "checks": [],
+  "source": "RunThrough event page. Read 28 Dec 2026.",
+  "distance": "",
+  "pace": "",
+  "kind": "race"
+ },
+ {
+  "id": "runthrough-newcastle-10k-2027",
+  "title": "Newcastle 10K",
+  "organiser": "RunThrough",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-01-23",
+  "start": "09:00",
+  "end": "",
+  "detail": "Sub-40 wave 09:00, main wave 09:20.",
+  "venue": "Quayside",
+  "address": "",
+  "postcode": "NE1 3DX",
+  "city": "Newcastle",
+  "price": "£35 plus 5% fee (£39 from 18 Jan)",
+  "discounts": [],
+  "link": "https://www.runthrough.co.uk/event/newcastle-10k-january-2027",
+  "checks": [
+   "The page also shows 17 January and a second postcode, NE1 3DE"
+  ],
+  "source": "RunThrough event page. Read 28 Dec 2026.",
+  "distance": "",
+  "pace": "",
+  "kind": "race"
+ },
+ {
+  "id": "runthrough-night-battersea-2027-01",
+  "title": "Battersea Park free training night",
+  "organiser": "RunThrough",
+  "styles": [
+   "social"
+  ],
+  "date": "2027-01-08",
+  "start": "18:15",
+  "end": "",
+  "detail": "",
+  "venue": "Battersea Park Millennium Arena",
+  "address": "",
+  "postcode": "",
+  "city": "London",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.runthroughcoach.com/track-nights",
+  "checks": [],
+  "source": "RunThrough track nights page. Read 28 Dec 2026.",
+  "distance": "",
+  "pace": "",
+  "kind": ""
+ },
+ {
+  "id": "runthrough-night-birmingham-2027-01",
+  "title": "Birmingham free training night",
+  "organiser": "RunThrough",
+  "styles": [
+   "social"
+  ],
+  "date": "2027-01-13",
+  "start": "18:15",
+  "end": "",
+  "detail": "",
+  "venue": "Alexander Stadium",
+  "address": "",
+  "postcode": "",
+  "city": "Birmingham",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.runthroughcoach.com/track-nights",
+  "checks": [],
+  "source": "RunThrough track nights page. Read 28 Dec 2026.",
+  "distance": "",
+  "pace": "",
+  "kind": ""
+ },
+ {
+  "id": "runthrough-night-manchester-2027-01",
+  "title": "Manchester free training night",
+  "organiser": "RunThrough",
+  "styles": [
+   "social"
+  ],
+  "date": "2027-01-15",
+  "start": "18:15",
+  "end": "",
+  "detail": "",
+  "venue": "Longford Park",
+  "address": "",
+  "postcode": "",
+  "city": "Manchester",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.runthroughcoach.com/track-nights",
+  "checks": [
+   "Sessions move around the city"
+  ],
+  "source": "RunThrough track nights page. Read 28 Dec 2026.",
+  "distance": "",
+  "pace": "",
+  "kind": ""
+ },
+ {
+  "id": "runthrough-night-leeds-2027-01",
+  "title": "Leeds free training night",
+  "organiser": "RunThrough",
+  "styles": [
+   "social"
+  ],
+  "date": "2027-01-15",
+  "start": "18:45",
+  "end": "",
+  "detail": "",
+  "venue": "John Charles Centre",
+  "address": "",
+  "postcode": "",
+  "city": "Leeds",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.runthroughcoach.com/track-nights",
+  "checks": [],
+  "source": "RunThrough track nights page. Read 28 Dec 2026.",
+  "distance": "",
+  "pace": "",
+  "kind": ""
+ },
+ {
+  "id": "hove-promenade-parkrun",
+  "title": "Hove Promenade parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "start": "09:00",
+  "end": "",
+  "detail": "Weekly free 5k. Register before your first visit.",
+  "venue": "Near The Lawns Café, Hove Lawns",
+  "address": "Kingsway",
+  "postcode": "BN3 2FR",
+  "city": "Brighton",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.org.uk/hovepromenade/course/",
+  "checks": [],
+  "source": "parkrun course page; start time from parkrun's usual Saturday 9am. Read 28 Dec 2026.",
+  "kind": "parkrun",
+  "rule": {
+   "weekly": 6
+  }
+ },
+ {
+  "id": "preston-park-parkrun",
+  "title": "Preston Park parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "start": "09:00",
+  "end": "",
+  "detail": "Weekly free 5k. Register before your first visit.",
+  "venue": "Preston Park, near the Chalet Café",
+  "address": "Preston Park",
+  "postcode": "BN1 6LA",
+  "city": "Brighton",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.org.uk/prestonpark/course/",
+  "checks": [],
+  "source": "parkrun course page; time from GoodGym's Brighton listing. Read 28 Dec 2026.",
+  "kind": "parkrun",
+  "rule": {
+   "weekly": 6
+  }
+ },
+ {
+  "id": "brighton-running-girls-wed",
+  "title": "Brighton Running Girls, Wednesday",
+  "organiser": "Brighton Running Girls",
+  "styles": [
+   "social"
+  ],
+  "start": "18:30",
+  "end": "",
+  "detail": "Social run with pacers, about 6 to 6:30 per km.",
+  "venue": "SPRO Coffee Co",
+  "address": "47 Norfolk Square",
+  "postcode": "BN1 2PA",
+  "city": "Brighton",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.eventbrite.co.uk/e/brgs-weekly-runs-tickets-1096283797349",
+  "checks": [],
+  "source": "Organiser's Eventbrite page. Read 28 Dec 2026.",
+  "kind": "series",
+  "rule": {
+   "weekly": 3
+  }
+ },
+ {
+  "id": "brighton-running-girls-sun",
+  "title": "Brighton Running Girls, Sunday",
+  "organiser": "Brighton Running Girls",
+  "styles": [
+   "social"
+  ],
+  "start": "09:00",
+  "end": "",
+  "detail": "Social run with pacers, about 6 to 6:30 per km.",
+  "venue": "SPRO Coffee Co",
+  "address": "47 Norfolk Square",
+  "postcode": "BN1 2PA",
+  "city": "Brighton",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.eventbrite.co.uk/e/brgs-weekly-runs-tickets-1096283797349",
+  "checks": [],
+  "source": "Organiser's Eventbrite page. Read 28 Dec 2026.",
+  "kind": "series",
+  "rule": {
+   "weekly": 0
+  }
+ },
+ {
+  "id": "run-the-lanes-thu",
+  "title": "Run The Lanes",
+  "organiser": "Run The Lanes",
+  "styles": [
+   "social"
+  ],
+  "start": "18:00",
+  "end": "",
+  "detail": "Easy-paced 5k, good for beginners.",
+  "venue": "FMG Project Gym",
+  "address": "",
+  "postcode": "",
+  "city": "Brighton",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://runthelanes.co.uk",
+  "checks": [
+   "Details from a February 2026 article: confirm with the club"
+  ],
+  "source": "London Marathon Events article on Brighton running communities (February 2026). Read 28 Dec 2026.",
+  "kind": "series",
+  "rule": {
+   "weekly": 4
+  }
+ },
+ {
+  "id": "angry-pablo-fri",
+  "title": "Angry Pablo Social Run Club",
+  "organiser": "Angry Pablo",
+  "styles": [
+   "social"
+  ],
+  "start": "07:00",
+  "end": "",
+  "detail": "Relaxed 5k, then coffee.",
+  "venue": "FIKA at Sea Lanes",
+  "address": "",
+  "postcode": "",
+  "city": "Brighton",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.londonmarathonevents.co.uk/brighton-marathon-weekend/article/where-find-your-people-running-communities-brighton-hove",
+  "checks": [
+   "Details from a February 2026 article: confirm with the club"
+  ],
+  "source": "London Marathon Events article on Brighton running communities (February 2026). Read 28 Dec 2026.",
+  "kind": "series",
+  "rule": {
+   "weekly": 5
+  }
+ },
+ {
+  "id": "paris-sport-proximite-kellermann",
+  "title": "Paris Sport Proximité running, Parc Kellermann",
+  "organiser": "Ville de Paris",
+  "styles": [
+   "club",
+   "social"
+  ],
+  "rule": {
+   "weekly": [
+    1,
+    4
+   ],
+   "from": "2027-01-04"
+  },
+  "start": "12:30",
+  "end": "13:30",
+  "detail": "Free city-run running session on Monday and Thursday lunchtimes, season to 4 July 2027. Not held in school holidays.",
+  "venue": "Gymnase Docteur Bourneville - Kellermann (meeting point)",
+  "address": "19 rue du Docteur Bourneville",
+  "postcode": "75013",
+  "city": "Paris",
+  "tz": "Europe/Paris",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.paris.fr/evenements/paris-sport-proximite-course-a-pied-au-parc-kellermann-125651",
+  "checks": [
+   "Skips French school holidays",
+   "Beginner suitability and sign-up steps not stated"
+  ],
+  "source": "https://www.paris.fr/evenements/paris-sport-proximite-course-a-pied-au-parc-kellermann-125651, 29 Dec 2026",
+  "kind": "club",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "20km-de-paris-2027",
+  "title": "20 km de Paris 2027",
+  "organiser": "20 km de Paris",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-10-10",
+  "start": "",
+  "end": "",
+  "detail": "49th edition of the 20 km road race, on Sunday 10 October 2027.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "Paris",
+  "tz": "Europe/Paris",
+  "price": "",
+  "discounts": [],
+  "link": "https://harmonie-mutuelle.20kmparis.com/",
+  "checks": [
+   "Start time, start point and price not published",
+   "Registration not yet open"
+  ],
+  "source": "https://harmonie-mutuelle.20kmparis.com/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "20 km",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "berlin-half-marathon-2027",
+  "title": "Generali Berlin Half Marathon 2027",
+  "organiser": "Generali Berliner Halbmarathon",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-04-04",
+  "start": "10:05",
+  "end": "",
+  "detail": "City half marathon on 4 April 2027. Runners start in waves from 10:05; places for runners go by lottery.",
+  "venue": "Straße des 17. Juni, between Brandenburg Gate and Victory Column",
+  "address": "",
+  "postcode": "",
+  "city": "Berlin",
+  "tz": "Europe/Berlin",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.generali-berliner-halbmarathon.de/en/registration/",
+  "checks": [
+   "Runner lottery dates on the page are for 2026, so entry is probably closed",
+   "Price not listed"
+  ],
+  "source": "https://www.generali-berliner-halbmarathon.de/en/registration/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "21.1 km",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "frc-amsterdam-saturday",
+  "title": "Founders Running Club Amsterdam",
+  "organiser": "Founders Running Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 6,
+   "from": "2027-01-02"
+  },
+  "start": "10:00",
+  "end": "",
+  "detail": "Weekly Saturday easy run with networking for founders and others in startups.",
+  "venue": "Café Conrad",
+  "address": "Zocherstraat 10",
+  "postcode": "",
+  "city": "Amsterdam",
+  "tz": "Europe/Amsterdam",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.meetup.com/founders-running-club-amsterdam/",
+  "checks": [
+   "Price not listed",
+   "The club's Luma page gives Vondelpaviljoen, Vondelpark as the meeting point instead"
+  ],
+  "source": "https://www.meetup.com/founders-running-club-amsterdam/, 29 Dec 2026",
+  "kind": "club",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "amsterdam-marathon-2027",
+  "title": "TCS Amsterdam Marathon weekend 2027",
+  "organiser": "TCS Amsterdam Marathon",
+  "styles": [
+   "race",
+   "world"
+  ],
+  "date": "2027-10-30",
+  "start": "",
+  "end": "",
+  "detail": "Race weekend on 30 and 31 October 2027, starting and finishing at the Olympic Stadium.",
+  "venue": "Olympic Stadium",
+  "address": "",
+  "postcode": "",
+  "city": "Amsterdam",
+  "tz": "Europe/Amsterdam",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.tcsamsterdammarathon.eu/",
+  "checks": [
+   "Which day the marathon runs, start time and price not stated"
+  ],
+  "source": "https://www.tcsamsterdammarathon.eu/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "42.2 km",
+  "until": "2027-10-31",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "pb-running-club-barcelona-tuesday",
+  "title": "PB Running Club intervals, Tuesday evening",
+  "organiser": "PB Running Club",
+  "styles": [
+   "club"
+  ],
+  "rule": {
+   "weekly": 2,
+   "from": "2027-01-05"
+  },
+  "start": "19:30",
+  "end": "",
+  "detail": "Paid interval session at Parc de les Glòries. The club also lists other sessions in the week.",
+  "venue": "Parc de les Glòries",
+  "address": "Carrer del Dos de Maig 182",
+  "postcode": "",
+  "city": "Barcelona",
+  "tz": "Europe/Madrid",
+  "price": "€10",
+  "discounts": [],
+  "link": "https://www.meetup.com/pbrunningclub/",
+  "checks": [
+   "Paid, not free",
+   "Weekly pattern inferred from the listed dates",
+   "Beginner suitability not stated"
+  ],
+  "source": "https://www.meetup.com/pbrunningclub/, 29 Dec 2026",
+  "kind": "club",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "barcelona-marathon-2027",
+  "title": "Zurich Marató Barcelona 2027",
+  "organiser": "Zurich Marató Barcelona",
+  "styles": [
+   "race",
+   "world"
+  ],
+  "date": "2027-03-14",
+  "start": "",
+  "end": "",
+  "detail": "Barcelona's marathon on 14 March 2027. Entries have sold out and there is a waiting list.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "Barcelona",
+  "tz": "Europe/Madrid",
+  "price": "Sold out",
+  "discounts": [],
+  "link": "https://zurichmaratobarcelona.es/en",
+  "checks": [
+   "Start time and start point not stated"
+  ],
+  "source": "https://zurichmaratobarcelona.es/en, 29 Dec 2026",
+  "kind": "race",
+  "distance": "42.2 km",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "madrid-marathon-2027",
+  "title": "Zurich Rock 'n' Roll Madrid 2027",
+  "organiser": "Rock 'n' Roll Running Series Madrid",
+  "styles": [
+   "race",
+   "world"
+  ],
+  "date": "2027-04-25",
+  "start": "",
+  "end": "",
+  "detail": "Marathon and half marathon in Madrid on 25 April 2027.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "Madrid",
+  "tz": "Europe/Madrid",
+  "price": "",
+  "discounts": [],
+  "link": "https://rocknrollmadridrun.com/official-rules/?lang=en",
+  "checks": [
+   "Start time still to be announced",
+   "Start point and price not in page text"
+  ],
+  "source": "https://rocknrollmadridrun.com/official-rules/?lang=en, 29 Dec 2026",
+  "kind": "race",
+  "distance": "42.2 km, 21.1 km",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "correr-lisboa-primeiro-km",
+  "title": "Correr Lisboa, Primeiro KM beginners run",
+  "organiser": "Correr Lisboa",
+  "styles": [
+   "club"
+  ],
+  "rule": {
+   "weekly": 2,
+   "from": "2027-01-05"
+  },
+  "start": "19:30",
+  "end": "20:30",
+  "detail": "Free Tuesday training group for beginners, by the university stadium. Registration is required.",
+  "venue": "Estádio Universitário, canteen steps by the metro exit",
+  "address": "Av. Professor Gama Pinto",
+  "postcode": "",
+  "city": "Lisbon",
+  "tz": "Europe/Lisbon",
+  "lat": 38.751073,
+  "lng": -9.160378,
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.correrlisboa.com/horarios.php",
+  "checks": [
+   "Paused for holidays on 29 Dec, confirm restart date",
+   "Coordinates taken from the organiser's embedded map, approximate"
+  ],
+  "source": "https://www.correrlisboa.com/horarios.php and /locais.php, 29 Dec 2026",
+  "kind": "club",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "correr-lisboa-ritmo-monday",
+  "title": "Correr Lisboa, Monday easy run at Quinta das Conchas",
+  "organiser": "Correr Lisboa",
+  "styles": [
+   "club"
+  ],
+  "rule": {
+   "weekly": 1,
+   "from": "2027-01-04"
+  },
+  "start": "19:30",
+  "end": "20:30",
+  "detail": "Free low-intensity Monday run, rated 1 out of 5. Registration is required.",
+  "venue": "Parque da Quinta das Conchas, by the café",
+  "address": "",
+  "postcode": "",
+  "city": "Lisbon",
+  "tz": "Europe/Lisbon",
+  "lat": 38.769283,
+  "lng": -9.156965,
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.correrlisboa.com/horarios.php",
+  "checks": [
+   "Weekly pattern inferred from the 4 Jan session",
+   "Coordinates taken from the organiser's embedded map, approximate"
+  ],
+  "source": "https://www.correrlisboa.com/horarios.php and /locais.php, 29 Dec 2026",
+  "kind": "club",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "frc-lisbon-saturday",
+  "title": "Founders Running Club Lisbon",
+  "organiser": "Founders Running Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 6,
+   "from": "2027-01-02"
+  },
+  "start": "09:30",
+  "end": "",
+  "detail": "Saturday morning run and networking for founders and others in startups.",
+  "venue": "Praça do Comércio",
+  "address": "",
+  "postcode": "",
+  "city": "Lisbon",
+  "tz": "Europe/Lisbon",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.meetup.com/founders-running-club-lisbon/",
+  "checks": [
+   "Price not listed"
+  ],
+  "source": "https://www.meetup.com/founders-running-club-lisbon/, 29 Dec 2026",
+  "kind": "club",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "lisbon-half-marathon-2027",
+  "title": "EDP Lisbon Half Marathon 2027",
+  "organiser": "Maratona Clube de Portugal",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-03-07",
+  "start": "09:30",
+  "end": "",
+  "detail": "Half marathon on 7 March 2027 from the 25 de Abril bridge to Belém, with a 3 hour limit.",
+  "venue": "Ponte 25 de Abril, Almada side; finish at Praça do Império, Belém",
+  "address": "",
+  "postcode": "",
+  "city": "Lisbon",
+  "tz": "Europe/Lisbon",
+  "price": "",
+  "discounts": [],
+  "link": "https://maratonaclubedeportugal.com/wp-content/uploads/REGULAMENTO_EDP_MEIA-_MARATONA_DE-LISBOA_2027_PT-.docx.pdf",
+  "checks": [
+   "Price not in rules",
+   "Entry is by draw according to press reports, check availability"
+  ],
+  "source": "https://maratonaclubedeportugal.com/wp-content/uploads/REGULAMENTO_EDP_MEIA-_MARATONA_DE-LISBOA_2027_PT-.docx.pdf, 29 Dec 2026",
+  "kind": "race",
+  "distance": "21.1 km",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "rome-marathon-2027",
+  "title": "Run Rome The Marathon 2027",
+  "organiser": "Run Rome The Marathon",
+  "styles": [
+   "race",
+   "world"
+  ],
+  "date": "2027-03-14",
+  "start": "",
+  "end": "",
+  "detail": "Rome marathon on Sunday 14 March 2027, with a fun run the day before.",
+  "venue": "Fori Imperiali",
+  "address": "",
+  "postcode": "",
+  "city": "Rome",
+  "tz": "Europe/Rome",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.runromethemarathon.com/",
+  "checks": [
+   "2027 start times and entry price not listed"
+  ],
+  "source": "https://www.runromethemarathon.com/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "42.2 km",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "stramilano-training-sunday",
+  "title": "Stramilano Training, Sunday at Parco delle Cave",
+  "organiser": "Stramilano",
+  "styles": [
+   "club"
+  ],
+  "rule": {
+   "weekly": 0,
+   "from": "2027-01-10"
+  },
+  "start": "09:00",
+  "end": "11:00",
+  "detail": "Free coached Sunday training for beginners and amateurs until 14 March 2027. Meet 9:00, start 9:30. Online registration and a medical certificate are required.",
+  "venue": "Stramilano gazebo, Parco delle Cave",
+  "address": "End of Via Cancano",
+  "postcode": "",
+  "city": "Milan",
+  "tz": "Europe/Rome",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.stramilano.it/runs/stramilano-training/?lang=en",
+  "checks": [
+   "Ends 14 March 2027",
+   "Listed 2027 dates: 10 to 31 Jan, 7 to 28 Feb, 7 and 14 Mar"
+  ],
+  "source": "https://www.stramilano.it/runs/stramilano-training/?lang=en, 29 Dec 2026",
+  "kind": "club",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "milano-marathon-2027",
+  "title": "Wizz Air Milano Marathon 2027",
+  "organiser": "Milano Marathon",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-04-04",
+  "start": "",
+  "end": "",
+  "detail": "Milan's spring marathon on 4 April 2027.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "Milan",
+  "tz": "Europe/Rome",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.milanomarathon.it/en/",
+  "checks": [
+   "Start time, start point and price not on page"
+  ],
+  "source": "https://www.milanomarathon.it/en/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "42.2 km",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "vienna-city-marathon-2027",
+  "title": "Vienna City Marathon 2027",
+  "organiser": "Vienna City Marathon",
+  "styles": [
+   "race",
+   "world"
+  ],
+  "date": "2027-04-18",
+  "start": "",
+  "end": "",
+  "detail": "Vienna's marathon on 18 April 2027. The marathon entry shows a waiting list only.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "Vienna",
+  "tz": "Europe/Vienna",
+  "price": "Waiting list",
+  "discounts": [],
+  "link": "https://www.vienna-marathon.com/?surl=en",
+  "checks": [
+   "Start time, start point and price not stated"
+  ],
+  "source": "https://www.vienna-marathon.com/?surl=en, 29 Dec 2026",
+  "kind": "race",
+  "distance": "42.2 km",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "frc-copenhagen-saturday",
+  "title": "Founders Running Club Copenhagen",
+  "organiser": "Founders Running Club",
+  "styles": [
+   "social"
+  ],
+  "rule": {
+   "weekly": 6,
+   "from": "2027-01-09"
+  },
+  "start": "10:30",
+  "end": "",
+  "detail": "Saturday easy run and networking, meeting by Gammel Strand metro.",
+  "venue": "Gammel Strand Metro station",
+  "address": "Højbro Plads 8",
+  "postcode": "",
+  "city": "Copenhagen",
+  "tz": "Europe/Copenhagen",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.meetup.com/founders-running-club-copenhagen/",
+  "checks": [
+   "Price not listed"
+  ],
+  "source": "https://www.meetup.com/founders-running-club-copenhagen/, 29 Dec 2026",
+  "kind": "club",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "copenhagen-marathon-2027",
+  "title": "Copenhagen Marathon 2027",
+  "organiser": "Copenhagen Marathon",
+  "styles": [
+   "race",
+   "world"
+  ],
+  "date": "2027-05-09",
+  "start": "09:30",
+  "end": "",
+  "detail": "Copenhagen's marathon on 9 May 2027. A news item on the site says 2027 events are sold out.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "Copenhagen",
+  "tz": "Europe/Copenhagen",
+  "price": "Sold out",
+  "discounts": [],
+  "link": "https://copenhagenmarathon.dk/en/",
+  "checks": [
+   "Start point and price not stated"
+  ],
+  "source": "https://copenhagenmarathon.dk/en/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "42.2 km",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "stockholm-marathon-2027",
+  "title": "Stockholm Marathon 2027",
+  "organiser": "Stockholm Marathon",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-05-29",
+  "start": "",
+  "end": "",
+  "detail": "Stockholm's marathon on 29 May 2027. The site marks it as sold out.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "Stockholm",
+  "tz": "Europe/Stockholm",
+  "price": "Sold out",
+  "discounts": [],
+  "link": "https://www.stockholmmarathon.se/",
+  "checks": [
+   "Start time and start point not stated"
+  ],
+  "source": "https://www.stockholmmarathon.se/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "42.2 km",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "glasgow-pollok-parkrun",
+  "title": "Pollok parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:30",
+  "end": "",
+  "detail": "Free weekly Saturday 5k. Walking and jogging are welcome at parkrun; register once before your first visit.",
+  "venue": "Pollok Country Park",
+  "address": "",
+  "postcode": "",
+  "city": "Glasgow",
+  "tz": "Europe/London",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.org.uk/pollok/",
+  "checks": [
+   "No recent event date on the page read; check for cancellations before going"
+  ],
+  "source": "Read https://www.parkrun.org.uk/pollok/, 29 Dec 2026",
+  "kind": "parkrun",
+  "distance": "5k",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "cardiff-grangemoor-parkrun",
+  "title": "Grangemoor parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:00",
+  "end": "",
+  "detail": "Free weekly Saturday 5k. Walking and jogging are welcome at parkrun; register once before your first visit.",
+  "venue": "Grangetown",
+  "address": "",
+  "postcode": "CF11 0SR",
+  "city": "Cardiff",
+  "tz": "Europe/London",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.org.uk/grangemoor/",
+  "checks": [
+   "No recent event date on the page read; check for cancellations before going"
+  ],
+  "source": "Read https://www.parkrun.org.uk/grangemoor/, 29 Dec 2026",
+  "kind": "parkrun",
+  "distance": "5k",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "leeds-woodhouse-moor-parkrun",
+  "title": "Woodhouse Moor parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:00",
+  "end": "",
+  "detail": "Free weekly Saturday 5k. Walking and jogging are welcome at parkrun; register once before your first visit.",
+  "venue": "Woodhouse Moor",
+  "address": "",
+  "postcode": "",
+  "city": "Leeds",
+  "tz": "Europe/London",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.org.uk/woodhousemoor/",
+  "checks": [
+   "No recent event date on the page read; check for cancellations before going"
+  ],
+  "source": "Read https://www.parkrun.org.uk/woodhousemoor/, 29 Dec 2026",
+  "kind": "parkrun",
+  "distance": "5k",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "liverpool-princes-parkrun",
+  "title": "Princes parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:00",
+  "end": "",
+  "detail": "Free weekly Saturday 5k. Walking and jogging are welcome at parkrun; register once before your first visit.",
+  "venue": "Princes Park",
+  "address": "",
+  "postcode": "L8 3SB",
+  "city": "Liverpool",
+  "tz": "Europe/London",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.org.uk/princes/",
+  "checks": [
+   "No recent event date on the page read; check for cancellations before going"
+  ],
+  "source": "Read https://www.parkrun.org.uk/princes/, 29 Dec 2026",
+  "kind": "parkrun",
+  "distance": "5k",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "newcastle-town-moor-parkrun",
+  "title": "Town Moor parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:00",
+  "end": "",
+  "detail": "Free weekly Saturday 5k. Walking and jogging are welcome at parkrun; register once before your first visit.",
+  "venue": "Town Moor",
+  "address": "",
+  "postcode": "",
+  "city": "Newcastle",
+  "tz": "Europe/London",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.org.uk/townmoor/",
+  "checks": [
+   "No recent event date on the page read; check for cancellations before going"
+  ],
+  "source": "Read https://www.parkrun.org.uk/townmoor/, 29 Dec 2026",
+  "kind": "parkrun",
+  "distance": "5k",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "dublin-marlay-parkrun",
+  "title": "Marlay parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:30",
+  "end": "",
+  "detail": "Free weekly Saturday 5k. Walking and jogging are welcome at parkrun; register once before your first visit.",
+  "venue": "Marlay Park, Grange Road, Rathfarnham",
+  "address": "",
+  "postcode": "",
+  "city": "Dublin",
+  "tz": "Europe/Dublin",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.ie/marlay/",
+  "checks": [
+   "No recent event date on the page read; check for cancellations before going"
+  ],
+  "source": "Read https://www.parkrun.ie/marlay/, 29 Dec 2026",
+  "kind": "parkrun",
+  "distance": "5k",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "glasgow-frontrunners-thursday",
+  "title": "Glasgow Frontrunners, Thursday run",
+  "organiser": "Glasgow Frontrunners",
+  "styles": [
+   "club",
+   "social"
+  ],
+  "rule": {
+   "weekly": 4
+  },
+  "start": "18:30",
+  "end": "",
+  "detail": "Weekly club run over 5k, 7.5k or 10k, open to visitors. The longer two distances have pace groups.",
+  "venue": "The ARC, Glasgow Caledonian University",
+  "address": "",
+  "postcode": "",
+  "city": "Glasgow",
+  "tz": "Europe/London",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.glasgowfrontrunners.org/whenandwhere",
+  "checks": [
+   "Visitor or membership fee not stated",
+   "No recent date on the run times page (the C25K page shows 2027)"
+  ],
+  "source": "Read https://www.glasgowfrontrunners.org/whenandwhere, 29 Dec 2026",
+  "kind": "club",
+  "distance": "5k, 7.5k, 10k",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "glasgow-frontrunners-c25k-2027",
+  "title": "Glasgow Frontrunners Couch to 5K starts",
+  "organiser": "Glasgow Frontrunners",
+  "styles": [
+   "club"
+  ],
+  "date": "2027-01-05",
+  "start": "18:30",
+  "end": "",
+  "detail": "Nine week beginners course for adults starting 5 January 2027, with sessions on Tuesdays and Thursdays at 18:30 and Sundays at 10:45. You do not need to attend all three.",
+  "venue": "The ARC, Glasgow Caledonian University",
+  "address": "Cowcaddens Road",
+  "postcode": "G4 0BA",
+  "city": "Glasgow",
+  "tz": "Europe/London",
+  "price": "£14, £7 concession, includes club membership to August 2027",
+  "discounts": [],
+  "link": "https://www.glasgowfrontrunners.org/c25k",
+  "checks": [],
+  "source": "Read https://www.glasgowfrontrunners.org/c25k, 29 Dec 2026",
+  "kind": "club",
+  "distance": "5k",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "cardiff-goodgym-group-run",
+  "title": "GoodGym Cardiff group run",
+  "organiser": "GoodGym",
+  "styles": [
+   "social",
+   "club"
+  ],
+  "rule": {
+   "weekly": 2
+  },
+  "start": "18:15",
+  "end": "",
+  "detail": "Free weekly group run that includes a volunteering task for a local community project. A monthly donation is optional.",
+  "venue": "Glassworks, Westminster Building",
+  "address": "",
+  "postcode": "",
+  "city": "Cardiff",
+  "tz": "Europe/London",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.goodgym.org/areas/cardiff/group-runs",
+  "checks": [
+   "Book and confirm the meeting point on the session page",
+   "Page also names Big Moose Coffee Co as the start"
+  ],
+  "source": "Read https://www.goodgym.org/areas/cardiff/group-runs, 29 Dec 2026",
+  "kind": "club",
+  "distance": "",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "liverpool-goodgym-group-run",
+  "title": "GoodGym Liverpool group run",
+  "organiser": "GoodGym",
+  "styles": [
+   "social",
+   "club"
+  ],
+  "rule": {
+   "weekly": 1
+  },
+  "start": "18:30",
+  "end": "",
+  "detail": "Free weekly group run that includes a volunteering task for a local community project. A monthly donation is optional.",
+  "venue": "Hope Street Hotel",
+  "address": "",
+  "postcode": "",
+  "city": "Liverpool",
+  "tz": "Europe/London",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.goodgym.org/areas/liverpool/group-runs",
+  "checks": [
+   "Book and confirm the meeting point on the session page",
+   "Next listed session names the Suitcases sculpture as the meeting place"
+  ],
+  "source": "Read https://www.goodgym.org/areas/liverpool/group-runs, 29 Dec 2026",
+  "kind": "club",
+  "distance": "",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "bristol-goodgym-group-run",
+  "title": "GoodGym Bristol group run",
+  "organiser": "GoodGym",
+  "styles": [
+   "social",
+   "club"
+  ],
+  "rule": {
+   "weekly": 2
+  },
+  "start": "18:15",
+  "end": "",
+  "detail": "Free weekly group run that includes a volunteering task for a local community project. A monthly donation is optional.",
+  "venue": "Workout Bristol Harbourside",
+  "address": "",
+  "postcode": "",
+  "city": "Bristol",
+  "tz": "Europe/London",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.goodgym.org/areas/bristol/group-runs",
+  "checks": [
+   "Book and confirm the meeting point on the session page"
+  ],
+  "source": "Read https://www.goodgym.org/areas/bristol/group-runs, 29 Dec 2026",
+  "kind": "club",
+  "distance": "",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "manchester-goodgym-group-run",
+  "title": "GoodGym Manchester group run",
+  "organiser": "GoodGym",
+  "styles": [
+   "social",
+   "club"
+  ],
+  "rule": {
+   "weekly": 1
+  },
+  "start": "18:30",
+  "end": "",
+  "detail": "Free weekly group run that includes a volunteering task for a local community project. A monthly donation is optional.",
+  "venue": "St Peter's Square",
+  "address": "",
+  "postcode": "",
+  "city": "Manchester",
+  "tz": "Europe/London",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.goodgym.org/areas/manchester/group-runs",
+  "checks": [
+   "Book and confirm the meeting point on the session page"
+  ],
+  "source": "Read https://www.goodgym.org/areas/manchester/group-runs, 29 Dec 2026",
+  "kind": "club",
+  "distance": "",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "leeds-dock-running-club-monday",
+  "title": "Leeds Dock Running Club, Monday Move",
+  "organiser": "Leeds Dock Running Club",
+  "styles": [
+   "club",
+   "social"
+  ],
+  "rule": {
+   "weekly": 1
+  },
+  "start": "18:15",
+  "end": "",
+  "detail": "Free steady social run for all abilities, booking required. The club also runs on Wednesdays at 18:15 (speed work) and Sundays at 10:00 (10k to 20k).",
+  "venue": "Armouries Way, opposite Knight's Way Bridge",
+  "address": "Armouries Way",
+  "postcode": "LS10 1LT",
+  "city": "Leeds",
+  "tz": "Europe/London",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://groups.runtogether.co.uk/LeedsDockRunningClub",
+  "checks": [
+   "No recent date on the page; check the club's social media"
+  ],
+  "source": "Read https://groups.runtogether.co.uk/LeedsDockRunningClub, 29 Dec 2026",
+  "kind": "club",
+  "distance": "",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "glasgow-great-scottish-run-2027",
+  "title": "Great Scottish Run 2027",
+  "organiser": "Great Run",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-10-03",
+  "start": "08:30",
+  "end": "",
+  "detail": "10k starts 08:30 and half marathon 10:10.",
+  "venue": "St Vincent Street",
+  "address": "",
+  "postcode": "",
+  "city": "Glasgow",
+  "tz": "Europe/London",
+  "price": "10k from £37, half from £45",
+  "discounts": [],
+  "link": "https://www.greatrun.org/events/great-scottish-run/",
+  "checks": [],
+  "source": "Read https://www.greatrun.org/events/great-scottish-run/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "10k, half marathon",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "cardiff-half-marathon-2027",
+  "title": "Cardiff Half Marathon 2027",
+  "organiser": "Cardiff Half Marathon",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-10-03",
+  "start": "",
+  "end": "",
+  "detail": "City half marathon with 2027 entry links on the official site.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "Cardiff",
+  "tz": "Europe/London",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.cardiffhalfmarathon.co.uk/",
+  "checks": [
+   "Start time, start point, price and remaining places not stated"
+  ],
+  "source": "Read https://www.cardiffhalfmarathon.co.uk/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "half marathon",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "leeds-rob-burrow-marathon-2027",
+  "title": "Rob Burrow Leeds Marathon 2027",
+  "organiser": "Run For All",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-05-09",
+  "start": "09:00",
+  "end": "",
+  "detail": "Spring marathon starting at Headingley.",
+  "venue": "AMT Headingley Stadium",
+  "address": "",
+  "postcode": "",
+  "city": "Leeds",
+  "tz": "Europe/London",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.runforall.com/events/marathon/leeds-marathon/",
+  "checks": [
+   "Price and remaining places not stated"
+  ],
+  "source": "Read https://www.runforall.com/events/marathon/leeds-marathon/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "marathon",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "liverpool-half-marathon-2027",
+  "title": "Liverpool Half Marathon 2027",
+  "organiser": "BTR Liverpool",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-03-14",
+  "start": "",
+  "end": "",
+  "detail": "Starts at Everton's waterfront stadium and finishes at Pier Head. The organiser expects it to sell out.",
+  "venue": "Hill Dickinson Stadium",
+  "address": "",
+  "postcode": "",
+  "city": "Liverpool",
+  "tz": "Europe/London",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.btrliverpool.com/news/news/date-now-confirmed-for-iconic-liverpool-half-marathon-2027/",
+  "checks": [
+   "Start time and price not stated",
+   "Check places are still available"
+  ],
+  "source": "Read https://www.btrliverpool.com/news/news/date-now-confirmed-for-iconic-liverpool-half-marathon-2027/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "half marathon",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "birmingham-great-birmingham-run-2027",
+  "title": "Great Birmingham Run 2027",
+  "organiser": "Great Run",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-05-02",
+  "start": "08:30",
+  "end": "",
+  "detail": "10k starts 08:30 and half marathon 09:15.",
+  "venue": "Centenary Square",
+  "address": "",
+  "postcode": "",
+  "city": "Birmingham",
+  "tz": "Europe/London",
+  "price": "10k from £38, half from £48",
+  "discounts": [],
+  "link": "https://www.greatrun.org/events/great-birmingham-run/",
+  "checks": [],
+  "source": "Read https://www.greatrun.org/events/great-birmingham-run/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "10k, half marathon",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "bristol-great-bristol-run-2027",
+  "title": "Great Bristol Run 2027",
+  "organiser": "Great Run",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-05-09",
+  "start": "08:30",
+  "end": "",
+  "detail": "Half marathon starts 08:30 and 10k 10:40.",
+  "venue": "Rupert Street",
+  "address": "",
+  "postcode": "",
+  "city": "Bristol",
+  "tz": "Europe/London",
+  "price": "10k from £43, half from £54",
+  "discounts": [],
+  "link": "https://www.greatrun.org/events/great-bristol-run/",
+  "checks": [],
+  "source": "Read https://www.greatrun.org/events/great-bristol-run/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "10k, half marathon",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "manchester-marathon-2027",
+  "title": "adidas Manchester Marathon 2027",
+  "organiser": "Manchester Marathon",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-04-18",
+  "start": "",
+  "end": "",
+  "detail": "General entry is full. The organiser says limited charity places and travel packages remain.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "Manchester",
+  "tz": "Europe/London",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.manchestermarathon.co.uk/news/how-to-get-a-place-in-the-2027-adidas-manchester-marathon/",
+  "checks": [
+   "Start time and venue not stated",
+   "Charity place availability may have changed"
+  ],
+  "source": "Read https://www.manchestermarathon.co.uk/news/how-to-get-a-place-in-the-2027-adidas-manchester-marathon/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "marathon",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "edinburgh-marathon-2027",
+  "title": "Edinburgh Marathon Festival 2027, marathon day",
+  "organiser": "Edinburgh Marathon Festival",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-05-30",
+  "start": "08:00",
+  "end": "",
+  "detail": "Sunday races: half marathon 08:00 from Potterrow to Musselburgh, marathon and relay 10:00. Shorter and junior races are on Saturday 29 May.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "Edinburgh",
+  "tz": "Europe/London",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.edinburghmarathon.com/",
+  "checks": [
+   "Prices and marathon start point not stated"
+  ],
+  "source": "Read https://www.edinburghmarathon.com/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "half marathon, marathon, team relay",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "dublin-marathon-2027",
+  "title": "Irish Life Dublin Marathon 2027",
+  "organiser": "Dublin Marathon",
+  "styles": [
+   "race"
+  ],
+  "date": "2027-10-24",
+  "start": "",
+  "end": "",
+  "detail": "Autumn city marathon. Charity entries are open; a ballot was announced to open on 12 November.",
+  "venue": "",
+  "address": "",
+  "postcode": "",
+  "city": "Dublin",
+  "tz": "Europe/Dublin",
+  "price": "",
+  "discounts": [],
+  "link": "https://irishlifedublinmarathon.ie/",
+  "checks": [
+   "Ballot status, start time and price not stated"
+  ],
+  "source": "Read https://irishlifedublinmarathon.ie/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "marathon",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "nyc-pptc-wednesday",
+  "title": "Prospect Park Track Club, Wednesday run",
+  "organiser": "Prospect Park Track Club",
+  "styles": [
+   "club"
+  ],
+  "rule": {
+   "weekly": 3
+  },
+  "start": "19:00",
+  "end": "",
+  "detail": "Group run of 3 miles or more for all paces, with a social afterwards. Suggested by the club for newcomers.",
+  "venue": "Grand Army Plaza, Brooklyn",
+  "address": "",
+  "postcode": "",
+  "city": "New York",
+  "tz": "America/New_York",
+  "price": "",
+  "discounts": [],
+  "link": "https://pptc.org/group-runs",
+  "checks": [
+   "Page says Wednesday to Saturday runs are open to prospective members; cost not stated",
+   "Summer times differ; no dated 2026 or 2027 run on the page"
+  ],
+  "source": "https://pptc.org/group-runs, 29 Dec 2026",
+  "kind": "club",
+  "distance": "3 miles or more",
+  "pace": "All paces",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "nyc-north-brooklyn-beginner",
+  "title": "North Brooklyn Runners, Wednesday beginner run",
+  "organiser": "North Brooklyn Runners",
+  "styles": [
+   "club"
+  ],
+  "rule": {
+   "weekly": 3
+  },
+  "start": "19:00",
+  "end": "",
+  "detail": "Weekly beginner run of 2 to 3 miles.",
+  "venue": "McCarren Park, Brooklyn",
+  "address": "",
+  "postcode": "",
+  "city": "New York",
+  "tz": "America/New_York",
+  "price": "",
+  "discounts": [],
+  "link": "https://northbrooklynrunners.squarespace.com/nbr-schedule",
+  "checks": [
+   "Cost and membership rules not stated",
+   "No dates on the schedule page; confirm it is still running"
+  ],
+  "source": "https://northbrooklynrunners.squarespace.com/nbr-schedule, 29 Dec 2026",
+  "kind": "club",
+  "distance": "2 to 3 miles",
+  "pace": "Beginner",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "nyc-marathon-2027",
+  "title": "TCS New York City Marathon 2027",
+  "organiser": "New York Road Runners",
+  "styles": [
+   "world"
+  ],
+  "date": "2027-11-07",
+  "start": "",
+  "end": "",
+  "detail": "Major marathon through New York. Entry is limited.",
+  "venue": "New York City",
+  "address": "",
+  "postcode": "",
+  "city": "New York",
+  "tz": "America/New_York",
+  "price": "Registration US$269.66 members, US$333.11 non-members, plus any charity fundraising",
+  "discounts": [],
+  "link": "https://organizations.nyrr.org/sites/organization_sites/ecfe1fb6ea720a32f9da/pages/2027_tcs_new_york_city_marathon",
+  "checks": [
+   "Date and fees read from NYRR's Team for Kids page; the main race page had no 2027 date or could not be fetched",
+   "Start times and course not checked"
+  ],
+  "source": "https://organizations.nyrr.org/sites/organization_sites/ecfe1fb6ea720a32f9da/pages/2027_tcs_new_york_city_marathon, 29 Dec 2026",
+  "kind": "race",
+  "distance": "Marathon",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "la-frontrunners-saturday",
+  "title": "Los Angeles Frontrunners, Saturday",
+  "organiser": "Los Angeles Frontrunners",
+  "styles": [
+   "club"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "08:00",
+  "end": "",
+  "detail": "LGBTQ+ run and walk club. All levels and walkers welcome, with short or long routes.",
+  "venue": "Flag pole at the Jimmy Stewart Memorial, Griffith Park",
+  "address": "",
+  "postcode": "",
+  "city": "Los Angeles",
+  "tz": "America/Los_Angeles",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.lafrontrunners.com/fun-runs-walks",
+  "checks": [
+   "Cost not stated; no membership needed for the first one or two visits",
+   "Page shows no year; confirm the session is still running"
+  ],
+  "source": "https://www.lafrontrunners.com/fun-runs-walks, 29 Dec 2026",
+  "kind": "club",
+  "distance": "",
+  "pace": "All levels, walkers welcome",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "la-frontrunners-wednesday",
+  "title": "Los Angeles Frontrunners, Wednesday",
+  "organiser": "Los Angeles Frontrunners",
+  "styles": [
+   "club"
+  ],
+  "rule": {
+   "weekly": 3
+  },
+  "start": "18:30",
+  "end": "",
+  "detail": "LGBTQ+ run and walk club. All levels and walkers welcome, with short or long routes.",
+  "venue": "Palisades Park, near Ocean and San Vicente, Santa Monica",
+  "address": "",
+  "postcode": "",
+  "city": "Los Angeles",
+  "tz": "America/Los_Angeles",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.lafrontrunners.com/fun-runs-walks",
+  "checks": [
+   "Cost not stated; no membership needed for the first one or two visits",
+   "Page shows no year; confirm the session is still running"
+  ],
+  "source": "https://www.lafrontrunners.com/fun-runs-walks, 29 Dec 2026",
+  "kind": "club",
+  "distance": "",
+  "pace": "All levels, walkers welcome",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "la-marathon-2027",
+  "title": "ASICS Los Angeles Marathon 2027",
+  "organiser": "The McCourt Foundation",
+  "styles": [
+   "world"
+  ],
+  "date": "2027-03-07",
+  "start": "",
+  "end": "",
+  "detail": "City marathon, with a 5K and kids run the day before. General marathon entry is sold out.",
+  "venue": "Los Angeles",
+  "address": "",
+  "postcode": "",
+  "city": "Los Angeles",
+  "tz": "America/Los_Angeles",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.mccourtfoundation.org/event/los-angeles-marathon/register",
+  "checks": [
+   "General and charity marathon entries shown as sold out",
+   "Start time, start venue and price not stated"
+  ],
+  "source": "https://www.mccourtfoundation.org/event/los-angeles-marathon/register, 29 Dec 2026",
+  "kind": "race",
+  "distance": "Marathon",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "toronto-frontrunners-saturday",
+  "title": "Frontrunners Toronto, Saturday",
+  "organiser": "Frontrunners Toronto at The 519",
+  "styles": [
+   "club"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "09:00",
+  "end": "",
+  "detail": "Community run from The 519. No registration needed for a first visit.",
+  "venue": "Barbara Hall Park",
+  "address": "519 Church Street",
+  "postcode": "",
+  "city": "Toronto",
+  "tz": "America/Toronto",
+  "price": "First run free; membership C$30 a year",
+  "discounts": [],
+  "link": "https://www.the519.org/programs/frontrunners-toronto/",
+  "checks": [
+   "Weather permitting",
+   "Page shows no 2027 date"
+  ],
+  "source": "https://www.the519.org/programs/frontrunners-toronto/, 29 Dec 2026",
+  "kind": "club",
+  "distance": "",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "toronto-frontrunners-tuesday",
+  "title": "Frontrunners Toronto, Tuesday",
+  "organiser": "Frontrunners Toronto at The 519",
+  "styles": [
+   "club"
+  ],
+  "rule": {
+   "weekly": 2
+  },
+  "start": "18:15",
+  "end": "",
+  "detail": "Community run from The 519. No registration needed for a first visit.",
+  "venue": "Barbara Hall Park",
+  "address": "519 Church Street",
+  "postcode": "",
+  "city": "Toronto",
+  "tz": "America/Toronto",
+  "price": "First run free; membership C$30 a year",
+  "discounts": [],
+  "link": "https://www.the519.org/programs/frontrunners-toronto/",
+  "checks": [
+   "Weather permitting",
+   "Page shows no 2027 date"
+  ],
+  "source": "https://www.the519.org/programs/frontrunners-toronto/, 29 Dec 2026",
+  "kind": "club",
+  "distance": "",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "toronto-waterfront-marathon-2027",
+  "title": "TCS Toronto Waterfront Marathon 2027",
+  "organiser": "TCS Toronto Waterfront Marathon",
+  "styles": [
+   "world"
+  ],
+  "date": "2027-10-16",
+  "start": "",
+  "end": "",
+  "detail": "Road marathon on the Toronto waterfront.",
+  "venue": "Toronto",
+  "address": "",
+  "postcode": "",
+  "city": "Toronto",
+  "tz": "America/Toronto",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.torontowaterfrontmarathon.com/race-weekend/",
+  "checks": [
+   "Site gives the weekend of 16 to 17 October 2027; Sunday 17 assumed for the marathon",
+   "Start time, start venue, price and organiser name need checking"
+  ],
+  "source": "https://www.torontowaterfrontmarathon.com/race-weekend/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "Marathon",
+  "pace": "",
+  "until": "2027-10-17",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "hk-city-runners-fearless-dragons",
+  "title": "City Runners Fearless Dragons, Tuesday",
+  "organiser": "RunOurCity Foundation",
+  "styles": [
+   "club"
+  ],
+  "rule": {
+   "weekly": 2
+  },
+  "start": "19:00",
+  "end": "20:30",
+  "detail": "One of the free neighbourhood running groups in the JC Fit City programme.",
+  "venue": "Admiralty",
+  "address": "",
+  "postcode": "",
+  "city": "Hong Kong",
+  "tz": "Asia/Hong_Kong",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://runourcity.org/en/intro-running-club-en/",
+  "checks": [
+   "Free status read from https://runourcity.org/en/jc-fit-city-runners-en/",
+   "No 2026 or 2027 dates shown; check the latest schedule and join before going",
+   "Exact meeting point not stated"
+  ],
+  "source": "https://runourcity.org/en/intro-running-club-en/, 29 Dec 2026",
+  "kind": "club",
+  "distance": "",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "hk-marathon-2027",
+  "title": "Standard Chartered Hong Kong Marathon 2027",
+  "organiser": "Standard Chartered Hong Kong Marathon",
+  "styles": [
+   "world"
+  ],
+  "date": "2027-01-17",
+  "start": "",
+  "end": "",
+  "detail": "Marathon, half marathon, 10k and wheelchair races, with a youth run the day before.",
+  "venue": "Hong Kong",
+  "address": "",
+  "postcode": "",
+  "city": "Hong Kong",
+  "tz": "Asia/Hong_Kong",
+  "price": "",
+  "discounts": [],
+  "link": "https://www.hkmarathon.com/important-dates",
+  "checks": [
+   "Public entry windows were in September 2026, so entry is likely closed",
+   "Start times, venues, fees and organiser name need checking"
+  ],
+  "source": "https://www.hkmarathon.com/important-dates, 29 Dec 2026",
+  "kind": "race",
+  "distance": "Marathon, half, 10k",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "singapore-bishan-parkrun",
+  "title": "Bishan parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "07:30",
+  "end": "",
+  "detail": "Free timed 5k every Saturday. Walk, jog or run.",
+  "venue": "Bishan-Ang Mo Kio Park",
+  "address": "1380 Ang Mo Kio Avenue 1",
+  "postcode": "569931",
+  "city": "Singapore",
+  "tz": "Asia/Singapore",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.sg/bishan/",
+  "checks": [
+   "Register once with parkrun before your first visit",
+   "Check the event page for cancellations"
+  ],
+  "source": "https://www.parkrun.sg/bishan/, 29 Dec 2026",
+  "kind": "parkrun",
+  "distance": "5k",
+  "pace": "All paces",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "singapore-west-coast-parkrun",
+  "title": "West Coast Park parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "07:30",
+  "end": "",
+  "detail": "Free timed 5k every Saturday. Walk, jog or run.",
+  "venue": "West Coast Park",
+  "address": "West Coast Highway",
+  "postcode": "126844",
+  "city": "Singapore",
+  "tz": "Asia/Singapore",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.sg/westcoastpark/",
+  "checks": [
+   "Register once with parkrun before your first visit",
+   "Check the event page for cancellations",
+   "Stored copy of the page may be old"
+  ],
+  "source": "https://www.parkrun.sg/westcoastpark/, 29 Dec 2026",
+  "kind": "parkrun",
+  "distance": "5k",
+  "pace": "All paces",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "tokyo-namban-rengo-wednesday",
+  "title": "Namban Rengo, Wednesday session",
+  "organiser": "Namban Rengo",
+  "styles": [
+   "club"
+  ],
+  "rule": {
+   "weekly": 3
+  },
+  "start": "19:30",
+  "end": "20:30",
+  "detail": "Weekly interval session of about an hour, with a slower subgroup. Visitors and beginners run free.",
+  "venue": "Oda Field, near Yoyogi Park",
+  "address": "",
+  "postcode": "",
+  "city": "Tokyo",
+  "tz": "Asia/Tokyo",
+  "price": "Free for visitors and beginners; membership 2,075 yen a year",
+  "discounts": [],
+  "link": "https://namban.org/faq/",
+  "checks": [
+   "Message the club before a first visit",
+   "Oda Field was closed July to November 2026; check Instagram @nambanrengo for the venue"
+  ],
+  "source": "https://namban.org/faq/, 29 Dec 2026",
+  "kind": "club",
+  "distance": "",
+  "pace": "Groups by speed",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "sydney-st-peters-parkrun",
+  "title": "St Peters parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "08:00",
+  "end": "",
+  "detail": "Free timed 5k every Saturday. Walk, jog or run.",
+  "venue": "Sydney Park, St Peters",
+  "address": "",
+  "postcode": "",
+  "city": "Sydney",
+  "tz": "Australia/Sydney",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.com.au/stpeters/",
+  "checks": [
+   "Register once with parkrun before your first visit",
+   "Check the event page for cancellations"
+  ],
+  "source": "https://www.parkrun.com.au/stpeters/, 29 Dec 2026",
+  "kind": "parkrun",
+  "distance": "5k",
+  "pace": "All paces",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "sydney-marathon-2027",
+  "title": "TCS Sydney Marathon 2027",
+  "organiser": "TCS Sydney Marathon",
+  "styles": [
+   "world"
+  ],
+  "date": "2027-08-29",
+  "start": "06:30",
+  "end": "",
+  "detail": "Major marathon from North Sydney to the Sydney Opera House, with a 7 hour cut-off.",
+  "venue": "Miller Street, North Sydney",
+  "address": "",
+  "postcode": "",
+  "city": "Sydney",
+  "tz": "Australia/Sydney",
+  "price": "A$285 Australia and New Zealand residents, A$340 international, plus carbon levy",
+  "discounts": [],
+  "link": "https://www.tcssydneymarathon.com/marathon",
+  "checks": [
+   "The general ballot closed in October 2026; travel or charity entry may still be open",
+   "Start wave times to be confirmed"
+  ],
+  "source": "https://www.tcssydneymarathon.com/marathon, 29 Dec 2026",
+  "kind": "race",
+  "distance": "Marathon",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "melbourne-albert-parkrun",
+  "title": "Albert parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "08:00",
+  "end": "",
+  "detail": "Free timed 5k every Saturday. Walk, jog or run.",
+  "venue": "Albert Park",
+  "address": "",
+  "postcode": "",
+  "city": "Melbourne",
+  "tz": "Australia/Melbourne",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.com.au/albertmelbourne/",
+  "checks": [
+   "Register once with parkrun before your first visit",
+   "Check the event page for cancellations"
+  ],
+  "source": "https://www.parkrun.com.au/albertmelbourne/, 29 Dec 2026",
+  "kind": "parkrun",
+  "distance": "5k",
+  "pace": "All paces",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "melbourne-westerfolds-parkrun",
+  "title": "Westerfolds parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "08:00",
+  "end": "",
+  "detail": "Free timed 5k every Saturday. Walk, jog or run.",
+  "venue": "Westerfolds Park",
+  "address": "Fitzsimons Lane, Templestowe",
+  "postcode": "3106",
+  "city": "Melbourne",
+  "tz": "Australia/Melbourne",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.com.au/westerfolds/",
+  "checks": [
+   "Register once with parkrun before your first visit",
+   "Check the event page for cancellations"
+  ],
+  "source": "https://www.parkrun.com.au/westerfolds/, 29 Dec 2026",
+  "kind": "parkrun",
+  "distance": "5k",
+  "pace": "All paces",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "melbourne-marathon-2027",
+  "title": "Melbourne Marathon Festival 2027",
+  "organiser": "Melbourne Marathon",
+  "styles": [
+   "world"
+  ],
+  "date": "2027-10-16",
+  "start": "",
+  "end": "",
+  "detail": "Marathon festival weekend. A waitlist for 2027 is open.",
+  "venue": "Melbourne",
+  "address": "",
+  "postcode": "",
+  "city": "Melbourne",
+  "tz": "Australia/Melbourne",
+  "price": "",
+  "discounts": [],
+  "link": "https://melbournemarathon.com.au/",
+  "checks": [
+   "Site gives 16 to 17 October 2027; Sunday 17 assumed for the marathon",
+   "Venue, start times and fees not published"
+  ],
+  "source": "https://melbournemarathon.com.au/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "Marathon",
+  "pace": "",
+  "until": "2027-10-17",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "dubai-marathon-2027",
+  "title": "Dubai Marathon 2027",
+  "organiser": "Dubai Marathon",
+  "styles": [
+   "world"
+  ],
+  "date": "2027-01-17",
+  "start": "06:30",
+  "end": "",
+  "detail": "Marathon, with a 10k and a 4k fun run.",
+  "venue": "Umm Suqeim Road",
+  "address": "",
+  "postcode": "",
+  "city": "Dubai",
+  "tz": "Asia/Dubai",
+  "price": "Marathon US$150, 10k US$85, 4k US$50",
+  "discounts": [],
+  "link": "https://www.dubaimarathon.org/",
+  "checks": [
+   "Start time and fees read from the site's general-info and entry-fees pages",
+   "Check entries are still open"
+  ],
+  "source": "https://www.dubaimarathon.org/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "Marathon, 10k, 4k",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "cape-town-green-point-parkrun",
+  "title": "Green Point parkrun",
+  "organiser": "parkrun",
+  "styles": [
+   "parkrun"
+  ],
+  "rule": {
+   "weekly": 6
+  },
+  "start": "08:00",
+  "end": "",
+  "detail": "Free timed 5k every Saturday. Walk, jog or run.",
+  "venue": "Green Point Park",
+  "address": "",
+  "postcode": "",
+  "city": "Cape Town",
+  "tz": "Africa/Johannesburg",
+  "price": "Free",
+  "discounts": [],
+  "link": "https://www.parkrun.co.za/greenpoint/",
+  "checks": [
+   "Register once with parkrun before your first visit",
+   "Check the event page for cancellations"
+  ],
+  "source": "https://www.parkrun.co.za/greenpoint/, 29 Dec 2026",
+  "kind": "parkrun",
+  "distance": "5k",
+  "pace": "All paces",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ },
+ {
+  "id": "cape-town-marathon-2027",
+  "title": "Sanlam Cape Town Marathon 2027",
+  "organiser": "Cape Town Marathon",
+  "styles": [
+   "world"
+  ],
+  "date": "2027-05-23",
+  "start": "",
+  "end": "",
+  "detail": "Marathon with two start points and a finish on Vlei Road. Peace and trail runs are the day before.",
+  "venue": "Fritz Sonnenberg Road or Beach Road, Mouille Point (by seeding)",
+  "address": "",
+  "postcode": "",
+  "city": "Cape Town",
+  "tz": "Africa/Johannesburg",
+  "price": "",
+  "discounts": [],
+  "link": "https://capetownmarathon.com/FAQ/",
+  "checks": [
+   "The 2027 general ballot is closed",
+   "Start times and fee not published on the page"
+  ],
+  "source": "https://capetownmarathon.com/FAQ/, 29 Dec 2026",
+  "kind": "race",
+  "distance": "Marathon",
+  "pace": "",
+  "checked": "2026-12-29",
+  "checked_by": "source"
+ }
 ]

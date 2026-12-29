@@ -1,4 +1,4 @@
-/* CORE v0.17 (24 Dec 2026). Interface text for every language. Identical in both repos.
+/* CORE v0.18 (29 Dec 2026). Interface text for every language. Identical in both repos.
    To add a language: copy the "en" block, translate the values (keep the {placeholders}),
    then set lang and locale in config.js. Missing keys fall back to English. */
 window.I18N = {
@@ -124,7 +124,7 @@ window.I18N = {
     kFix: 'A detail is wrong', kCancelled: 'A date is cancelled', kRemove: 'Please remove this listing', kSafety: 'Safety problem (unsafe, harassment, scam or fake)',
     sfBtn: 'Report a safety problem', invBtn: 'Invite a friend (WhatsApp)', invHi: 'Fancy coming to this with me?', invCheck: 'Check with the organiser before you go.', sfH: 'Report a safety problem: {x}',
     sfIntro: 'If anyone is in danger now, call 999. Tell us what happened, when, and who was involved if you know. Safety reports go to the top of the team\'s list; if there is a serious risk we hide the listing while we look into it. Your name is never shown publicly. You can also email clubs@forefoot.org.',
-    ckByOrg: 'Details confirmed by the organiser on {x}', ckByTeam: 'Details checked by the Forefoot team on {x}', ckNot: 'Not confirmed in the last 90 days: check with the organiser before you go.', ckConfirm: 'Confirm these details are still right',
+    ckByOrg: 'Details confirmed by the organiser on {x}', ckByTeam: 'Details checked by the Forefoot team on {x}', ckSource: 'Taken from the organiser\'s own page, read on {x}', ckNot: 'Not confirmed in the last 90 days: check with the organiser before you go.', ckConfirm: 'Confirm these details are still right',
     titleCity: '{v} {c}', titleNear: '{v} near {c}', titleAny: '{v} near you',
     mClaimIntro: 'Please answer every numbered line. We check each claim before a listing is handed over, usually within a few days.',
     mFixIntro: 'Please answer every numbered line so we can check and make the change.',

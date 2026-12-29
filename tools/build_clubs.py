@@ -11,7 +11,11 @@ from zoneinfo import ZoneInfo
 
 LON = ZoneInfo('Europe/London')
 # city -> (time zone, country code, currency). Cities not named here are in the UK.
-CITY = {'Paris': ('Europe/Paris', 'FR', 'EUR'), 'Berlin': ('Europe/Berlin', 'DE', 'EUR'), 'Hamburg': ('Europe/Berlin', 'DE', 'EUR'), 'Barcelona': ('Europe/Madrid', 'ES', 'EUR'),
+CITY = {'Amsterdam': ('Europe/Amsterdam', 'NL', 'EUR'), 'Madrid': ('Europe/Madrid', 'ES', 'EUR'), 'Santa Susanna': ('Europe/Madrid', 'ES', 'EUR'), 'Lisbon': ('Europe/Lisbon', 'PT', 'EUR'),
+        'Rome': ('Europe/Rome', 'IT', 'EUR'), 'Milan': ('Europe/Rome', 'IT', 'EUR'), 'Vienna': ('Europe/Vienna', 'AT', 'EUR'), 'Stockholm': ('Europe/Stockholm', 'SE', 'SEK'), 'Copenhagen': ('Europe/Copenhagen', 'DK', 'DKK'),
+        'Dublin': ('Europe/Dublin', 'IE', 'EUR'), 'New York': ('America/New_York', 'US', 'USD'), 'Dubai': ('Asia/Dubai', 'AE', 'AED'), 'Sydney': ('Australia/Sydney', 'AU', 'AUD'),
+        'Melbourne': ('Australia/Melbourne', 'AU', 'AUD'), 'Cape Town': ('Africa/Johannesburg', 'ZA', 'ZAR'),
+        'Paris': ('Europe/Paris', 'FR', 'EUR'), 'Berlin': ('Europe/Berlin', 'DE', 'EUR'), 'Hamburg': ('Europe/Berlin', 'DE', 'EUR'), 'Barcelona': ('Europe/Madrid', 'ES', 'EUR'),
         'Helsinki': ('Europe/Helsinki', 'FI', 'EUR'), 'Poznan': ('Europe/Warsaw', 'PL', 'PLN'), 'Yerevan': ('Asia/Yerevan', 'AM', 'AMD'), 'Hong Kong': ('Asia/Hong_Kong', 'HK', 'HKD'),
         'Singapore': ('Asia/Singapore', 'SG', 'SGD'), 'Tokyo': ('Asia/Tokyo', 'JP', 'JPY'), 'Toronto': ('America/Toronto', 'CA', 'CAD'), 'Boston': ('America/New_York', 'US', 'USD'),
         'Miami': ('America/New_York', 'US', 'USD'), 'Chicago': ('America/Chicago', 'US', 'USD'), 'Austin': ('America/Chicago', 'US', 'USD'), 'Los Angeles': ('America/Los_Angeles', 'US', 'USD')}
@@ -91,6 +95,7 @@ def fresh_text(ev):
         try: d = dt.date.fromisoformat(c)
         except ValueError: d = None
         if d and 0 <= (dt.date.today() - d).days <= 90:
+            if ev.get('checked_by') == 'source': return f'Taken from the organiser\'s own page, read on {d.day} {d.strftime("%B %Y")}.'
             who = 'the organiser' if ev.get('checked_by') == 'organiser' else 'the Forefoot team'
             return f'Details checked by {who} on {d.day} {d.strftime("%B %Y")}.'
     return 'Not confirmed in the last 90 days: check with the organiser before you go.'
