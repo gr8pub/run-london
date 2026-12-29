@@ -215,7 +215,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:mile-end-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -233,7 +233,7 @@ URL:https://www.parkrun.org.uk/mileend/
 END:VEVENT
 BEGIN:VEVENT
 UID:run-the-wharf@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270902
 DTEND;VALUE=DATE:20270903
 SUMMARY:Run the Wharf 2027 (Friday Night Lights)
@@ -246,7 +246,7 @@ URL:https://www.fridaynightlights.run/
 END:VEVENT
 BEGIN:VEVENT
 UID:lsr-wednesday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20261230T190000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=WE
@@ -264,7 +264,7 @@ URL:https://www.meetup.com/londonsocialrunners/
 END:VEVENT
 BEGIN:VEVENT
 UID:lsr-saturday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270102T100000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -283,7 +283,7 @@ URL:https://www.meetup.com/londonsocialrunners/
 END:VEVENT
 BEGIN:VEVENT
 UID:cwrc-wednesday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20261230T190000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=WE
@@ -303,7 +303,7 @@ URL:https://www.strava.com/clubs/CanaryWharfRunClub
 END:VEVENT
 BEGIN:VEVENT
 UID:cwrc-sunday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270103T100000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SU
@@ -321,7 +321,7 @@ URL:https://www.strava.com/clubs/CanaryWharfRunClub
 END:VEVENT
 BEGIN:VEVENT
 UID:bsr-wednesday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20261230T190000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=WE
@@ -337,7 +337,7 @@ LOCATION:Crol and Co\, Tanner Street\, Bermondsey\, London
 END:VEVENT
 BEGIN:VEVENT
 UID:bsr-friday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270101T072000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=FR
@@ -352,7 +352,7 @@ LOCATION:Tanner Street Park\, Tanner Street\, Bermondsey\, London
 END:VEVENT
 BEGIN:VEVENT
 UID:bsr-sunday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270103T075000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SU
@@ -368,7 +368,7 @@ LOCATION:Chapter 72\, 72 Bermondsey Street\, SE1 3UD\, London
 END:VEVENT
 BEGIN:VEVENT
 UID:swifty-mondays@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270104T190000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=MO
@@ -383,7 +383,7 @@ LOCATION:The Dean Swift\, 10 Gainsford Street\, SE1 2NE\, London
 END:VEVENT
 BEGIN:VEVENT
 UID:london-marathon-2027-sat@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270424
 DTEND;VALUE=DATE:20270425
 SUMMARY:TCS London Marathon 2027 (Saturday)
@@ -400,7 +400,7 @@ URL:https://www.londonmarathonevents.co.uk/london-marathon
 END:VEVENT
 BEGIN:VEVENT
 UID:london-marathon-2027-sun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
 SUMMARY:TCS London Marathon 2027 (Sunday)
@@ -417,7 +417,7 @@ URL:https://www.londonmarathonevents.co.uk/london-marathon
 END:VEVENT
 BEGIN:VEVENT
 UID:london-landmarks-half-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 SUMMARY:London Landmarks Half Marathon 2027
@@ -433,7 +433,7 @@ URL:https://www.llhm.co.uk/
 END:VEVENT
 BEGIN:VEVENT
 UID:hackney-half-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270517
 SUMMARY:Hackney Half 2027
@@ -449,7 +449,7 @@ URL:https://www.hackneymoves.com/half-marathon
 END:VEVENT
 BEGIN:VEVENT
 UID:royal-parks-half-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20271010
 DTEND;VALUE=DATE:20271011
 SUMMARY:Royal Parks Half Marathon 2027
@@ -465,7 +465,7 @@ URL:https://www.royalparkshalf.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:great-north-run-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270912
 DTEND;VALUE=DATE:20270913
 SUMMARY:Great North Run 2027
@@ -481,7 +481,7 @@ URL:https://www.greatrun.org/events/great-north-run
 END:VEVENT
 BEGIN:VEVENT
 UID:tokyo-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 SUMMARY:Tokyo Marathon 2027
@@ -497,7 +497,7 @@ URL:https://www.marathon.tokyo/en/
 END:VEVENT
 BEGIN:VEVENT
 UID:boston-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270419
 DTEND;VALUE=DATE:20270420
 SUMMARY:Boston Marathon 2027
@@ -513,7 +513,7 @@ URL:https://www.baa.org/races/boston-marathon
 END:VEVENT
 BEGIN:VEVENT
 UID:berlin-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270926
 DTEND;VALUE=DATE:20270927
 SUMMARY:Berlin Marathon 2027
@@ -528,7 +528,7 @@ URL:https://www.bmw-berlin-marathon.com/en/
 END:VEVENT
 BEGIN:VEVENT
 UID:chicago-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20271010
 DTEND;VALUE=DATE:20271011
 SUMMARY:Chicago Marathon 2027
@@ -544,7 +544,7 @@ URL:https://www.chicagomarathon.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:heaton-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -559,7 +559,7 @@ URL:https://www.parkrun.org.uk/heaton/
 END:VEVENT
 BEGIN:VEVENT
 UID:cannon-hill-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -574,7 +574,7 @@ URL:https://www.parkrun.org.uk/cannonhill/
 END:VEVENT
 BEGIN:VEVENT
 UID:ashton-court-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -589,7 +589,7 @@ URL:https://www.parkrun.org.uk/ashtoncourt/
 END:VEVENT
 BEGIN:VEVENT
 UID:edinburgh-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270102T093000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -604,7 +604,7 @@ URL:https://www.parkrun.org.uk/edinburgh/
 END:VEVENT
 BEGIN:VEVENT
 UID:east-coast-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Asia/Singapore:20270102T073000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -619,7 +619,7 @@ URL:https://www.parkrun.sg/eastcoastpark/
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-paris@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/Paris:20270102T093000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -633,7 +633,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-berlin@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/Berlin:20270102T094500
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -647,7 +647,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-hamburg@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/Berlin:20270102T093000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -661,7 +661,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-barcelona@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/Madrid:20270102T092000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -675,7 +675,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-helsinki@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/Helsinki:20270102T100000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -689,7 +689,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-poznan@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/Warsaw:20270102T100000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -703,7 +703,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-yerevan@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Asia/Yerevan:20270103T082000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SU
@@ -717,7 +717,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-toronto@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=America/Toronto:20270102T093000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -731,7 +731,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-los-angeles@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=America/Los_Angeles:20270102T070000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -745,7 +745,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-austin@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=America/Chicago:20270102T080000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -759,7 +759,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-miami@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=America/New_York:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -773,7 +773,7 @@ URL:https://www.eventbrite.com/o/64888491003
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-london@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270102T093000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -788,7 +788,7 @@ URL:https://luma.com/eia7vpcq
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-hong-kong@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Asia/Hong_Kong:20270102T080000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -805,7 +805,7 @@ URL:https://luma.com/d07r8f5g
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-singapore@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Asia/Singapore:20270102T080000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -820,7 +820,7 @@ URL:https://luma.com/54jotko0
 END:VEVENT
 BEGIN:VEVENT
 UID:circle-run-club-paris@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/Paris:20261229T190000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=TU
@@ -835,7 +835,7 @@ URL:https://circlesportswear.com/pages/circle-run-club
 END:VEVENT
 BEGIN:VEVENT
 UID:fnl-light-up-run-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:The Light Up Run
@@ -849,7 +849,7 @@ URL:https://www.fridaynightlights.run/event-details-registration/the-light
 END:VEVENT
 BEGIN:VEVENT
 UID:fnl-janmaxxing-cardiff-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:Janmaxxing Cardiff
@@ -863,7 +863,7 @@ URL:https://www.fridaynightlights.run/event-details-registration/beefeater
 END:VEVENT
 BEGIN:VEVENT
 UID:fnl-janmaxxing-london-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Janmaxxing London
@@ -877,7 +877,7 @@ URL:https://www.fridaynightlights.run/event-details-registration/beefeater
 END:VEVENT
 BEGIN:VEVENT
 UID:hackney-10k-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270514
 DTEND;VALUE=DATE:20270515
 SUMMARY:HOKA Hackney 10K night run
@@ -890,7 +890,7 @@ URL:https://www.hackneymoves.com/hackney-10k
 END:VEVENT
 BEGIN:VEVENT
 UID:hackney-5k-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270515
 DTEND;VALUE=DATE:20270516
 SUMMARY:HOKA Hackney 5K
@@ -904,7 +904,7 @@ URL:https://www.hackneymoves.com/5k
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-aintree-jan-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Run Aintree Half\, 10K and 5K
@@ -918,7 +918,7 @@ URL:https://www.runthrough.co.uk/event/run-aintree-half-marathon-10k-5k-ja
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-battersea-jan-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Battersea Park Half\, 10K and 5K
@@ -932,7 +932,7 @@ URL:https://www.runthrough.co.uk/event/battersea-park-5k-10k-half-marathon
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-victoria-park-jan-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Victoria Park Half\, 10K and 5K
@@ -946,7 +946,7 @@ URL:https://www.runthrough.co.uk/event/victoria-park-half-marathon-10k-5k-
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-olympic-park-jan-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Queen Elizabeth Olympic Park 5K and 10K
@@ -960,7 +960,7 @@ URL:https://www.runthrough.co.uk/event/queen-elizabeth-olympic-park-5k-10k
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-regents-jan-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Regent's Park 5K and 10K
@@ -972,7 +972,7 @@ URL:https://www.runthrough.co.uk/event/regents-park-5k-10k-january-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-heaton-jan-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Heaton Park Half\, 10K\, 5K and juniors
@@ -986,7 +986,7 @@ URL:https://www.runthrough.co.uk/event/run-heaton-park-5k-10k-half-maratho
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-newcastle-10k-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Newcastle 10K
@@ -1000,7 +1000,7 @@ URL:https://www.runthrough.co.uk/event/newcastle-10k-january-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-night-battersea-2027-01@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Battersea Park free training night
@@ -1013,7 +1013,7 @@ URL:https://www.runthroughcoach.com/track-nights
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-night-birmingham-2027-01@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Birmingham free training night
@@ -1026,7 +1026,7 @@ URL:https://www.runthroughcoach.com/track-nights
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-night-manchester-2027-01@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Manchester free training night
@@ -1039,7 +1039,7 @@ URL:https://www.runthroughcoach.com/track-nights
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-night-leeds-2027-01@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Leeds free training night
@@ -1051,7 +1051,7 @@ URL:https://www.runthroughcoach.com/track-nights
 END:VEVENT
 BEGIN:VEVENT
 UID:hove-promenade-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -1065,7 +1065,7 @@ URL:https://www.parkrun.org.uk/hovepromenade/course/
 END:VEVENT
 BEGIN:VEVENT
 UID:preston-park-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -1080,7 +1080,7 @@ URL:https://www.parkrun.org.uk/prestonpark/course/
 END:VEVENT
 BEGIN:VEVENT
 UID:brighton-running-girls-wed@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20261230T183000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=WE
@@ -1094,7 +1094,7 @@ URL:https://www.eventbrite.co.uk/e/brgs-weekly-runs-tickets-1096283797349
 END:VEVENT
 BEGIN:VEVENT
 UID:brighton-running-girls-sun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270103T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SU
@@ -1108,7 +1108,7 @@ URL:https://www.eventbrite.co.uk/e/brgs-weekly-runs-tickets-1096283797349
 END:VEVENT
 BEGIN:VEVENT
 UID:run-the-lanes-thu@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20261231T180000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=TH
@@ -1123,7 +1123,7 @@ URL:https://runthelanes.co.uk
 END:VEVENT
 BEGIN:VEVENT
 UID:angry-pablo-fri@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270101T070000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=FR
@@ -1139,7 +1139,7 @@ URL:https://www.londonmarathonevents.co.uk/brighton-marathon-weekend/artic
 END:VEVENT
 BEGIN:VEVENT
 UID:paris-sport-proximite-kellermann@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/Paris:20270104T123000
 DTEND;TZID=Europe/Paris:20270104T133000
 RRULE:FREQ=WEEKLY;BYDAY=MO,TH
@@ -1157,7 +1157,7 @@ URL:https://www.paris.fr/evenements/paris-sport-proximite-course-a-pied-au
 END:VEVENT
 BEGIN:VEVENT
 UID:20km-de-paris-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20271010
 DTEND;VALUE=DATE:20271011
 SUMMARY:20 km de Paris 2027
@@ -1171,7 +1171,7 @@ URL:https://harmonie-mutuelle.20kmparis.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:berlin-half-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 SUMMARY:Generali Berlin Half Marathon 2027
@@ -1188,7 +1188,7 @@ URL:https://www.generali-berliner-halbmarathon.de/en/registration/
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-amsterdam-saturday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/Amsterdam:20270102T100000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -1204,7 +1204,7 @@ URL:https://www.meetup.com/founders-running-club-amsterdam/
 END:VEVENT
 BEGIN:VEVENT
 UID:amsterdam-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20271030
 DTEND;VALUE=DATE:20271101
 SUMMARY:TCS Amsterdam Marathon weekend 2027
@@ -1219,7 +1219,7 @@ URL:https://www.tcsamsterdammarathon.eu/
 END:VEVENT
 BEGIN:VEVENT
 UID:pb-running-club-barcelona-tuesday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/Madrid:20270105T193000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=TU
@@ -1235,7 +1235,7 @@ URL:https://www.meetup.com/pbrunningclub/
 END:VEVENT
 BEGIN:VEVENT
 UID:barcelona-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:Zurich Marató Barcelona 2027
@@ -1249,7 +1249,7 @@ URL:https://zurichmaratobarcelona.es/en
 END:VEVENT
 BEGIN:VEVENT
 UID:madrid-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
 SUMMARY:Zurich Rock 'n' Roll Madrid 2027
@@ -1264,7 +1264,7 @@ URL:https://rocknrollmadridrun.com/official-rules/?lang=en
 END:VEVENT
 BEGIN:VEVENT
 UID:correr-lisboa-primeiro-km@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/Lisbon:20270105T193000
 DTEND;TZID=Europe/Lisbon:20270105T203000
 RRULE:FREQ=WEEKLY;BYDAY=TU
@@ -1282,7 +1282,7 @@ URL:https://www.correrlisboa.com/horarios.php
 END:VEVENT
 BEGIN:VEVENT
 UID:correr-lisboa-ritmo-monday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/Lisbon:20270104T193000
 DTEND;TZID=Europe/Lisbon:20270104T203000
 RRULE:FREQ=WEEKLY;BYDAY=MO
@@ -1298,7 +1298,7 @@ URL:https://www.correrlisboa.com/horarios.php
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-lisbon-saturday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/Lisbon:20270102T093000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -1313,7 +1313,7 @@ URL:https://www.meetup.com/founders-running-club-lisbon/
 END:VEVENT
 BEGIN:VEVENT
 UID:lisbon-half-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 SUMMARY:EDP Lisbon Half Marathon 2027
@@ -1330,7 +1330,7 @@ URL:https://maratonaclubedeportugal.com/wp-content/uploads/REGULAMENTO_EDP
 END:VEVENT
 BEGIN:VEVENT
 UID:rome-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:Run Rome The Marathon 2027
@@ -1344,7 +1344,7 @@ URL:https://www.runromethemarathon.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:stramilano-training-sunday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/Rome:20270110T090000
 DTEND;TZID=Europe/Rome:20270110T110000
 RRULE:FREQ=WEEKLY;BYDAY=SU
@@ -1361,7 +1361,7 @@ URL:https://www.stramilano.it/runs/stramilano-training/?lang=en
 END:VEVENT
 BEGIN:VEVENT
 UID:milano-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 SUMMARY:Wizz Air Milano Marathon 2027
@@ -1375,7 +1375,7 @@ URL:https://www.milanomarathon.it/en/
 END:VEVENT
 BEGIN:VEVENT
 UID:vienna-city-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
 SUMMARY:Vienna City Marathon 2027
@@ -1389,7 +1389,7 @@ URL:https://www.vienna-marathon.com/?surl=en
 END:VEVENT
 BEGIN:VEVENT
 UID:frc-copenhagen-saturday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/Copenhagen:20270109T103000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -1404,7 +1404,7 @@ URL:https://www.meetup.com/founders-running-club-copenhagen/
 END:VEVENT
 BEGIN:VEVENT
 UID:copenhagen-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
 SUMMARY:Copenhagen Marathon 2027
@@ -1418,7 +1418,7 @@ URL:https://copenhagenmarathon.dk/en/
 END:VEVENT
 BEGIN:VEVENT
 UID:stockholm-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270529
 DTEND;VALUE=DATE:20270530
 SUMMARY:Stockholm Marathon 2027
@@ -1432,7 +1432,7 @@ URL:https://www.stockholmmarathon.se/
 END:VEVENT
 BEGIN:VEVENT
 UID:glasgow-pollok-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270102T093000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -1448,7 +1448,7 @@ URL:https://www.parkrun.org.uk/pollok/
 END:VEVENT
 BEGIN:VEVENT
 UID:cardiff-grangemoor-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -1464,7 +1464,7 @@ URL:https://www.parkrun.org.uk/grangemoor/
 END:VEVENT
 BEGIN:VEVENT
 UID:leeds-woodhouse-moor-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -1480,7 +1480,7 @@ URL:https://www.parkrun.org.uk/woodhousemoor/
 END:VEVENT
 BEGIN:VEVENT
 UID:liverpool-princes-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -1496,7 +1496,7 @@ URL:https://www.parkrun.org.uk/princes/
 END:VEVENT
 BEGIN:VEVENT
 UID:newcastle-town-moor-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -1512,7 +1512,7 @@ URL:https://www.parkrun.org.uk/townmoor/
 END:VEVENT
 BEGIN:VEVENT
 UID:dublin-marlay-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/Dublin:20270102T093000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -1528,7 +1528,7 @@ URL:https://www.parkrun.ie/marlay/
 END:VEVENT
 BEGIN:VEVENT
 UID:glasgow-frontrunners-thursday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20261231T183000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=TH
@@ -1545,7 +1545,7 @@ URL:https://www.glasgowfrontrunners.org/whenandwhere
 END:VEVENT
 BEGIN:VEVENT
 UID:glasgow-frontrunners-c25k-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Glasgow Frontrunners Couch to 5K starts
@@ -1561,7 +1561,7 @@ URL:https://www.glasgowfrontrunners.org/c25k
 END:VEVENT
 BEGIN:VEVENT
 UID:cardiff-goodgym-group-run@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20261229T181500
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=TU
@@ -1578,7 +1578,7 @@ URL:https://www.goodgym.org/areas/cardiff/group-runs
 END:VEVENT
 BEGIN:VEVENT
 UID:liverpool-goodgym-group-run@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270104T183000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=MO
@@ -1595,7 +1595,7 @@ URL:https://www.goodgym.org/areas/liverpool/group-runs
 END:VEVENT
 BEGIN:VEVENT
 UID:bristol-goodgym-group-run@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20261229T181500
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=TU
@@ -1611,7 +1611,7 @@ URL:https://www.goodgym.org/areas/bristol/group-runs
 END:VEVENT
 BEGIN:VEVENT
 UID:manchester-goodgym-group-run@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270104T183000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=MO
@@ -1627,7 +1627,7 @@ URL:https://www.goodgym.org/areas/manchester/group-runs
 END:VEVENT
 BEGIN:VEVENT
 UID:leeds-dock-running-club-monday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Europe/London:20270104T181500
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=MO
@@ -1645,7 +1645,7 @@ URL:https://groups.runtogether.co.uk/LeedsDockRunningClub
 END:VEVENT
 BEGIN:VEVENT
 UID:glasgow-great-scottish-run-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20271003
 DTEND;VALUE=DATE:20271004
 SUMMARY:Great Scottish Run 2027
@@ -1658,7 +1658,7 @@ URL:https://www.greatrun.org/events/great-scottish-run/
 END:VEVENT
 BEGIN:VEVENT
 UID:cardiff-half-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20271003
 DTEND;VALUE=DATE:20271004
 SUMMARY:Cardiff Half Marathon 2027
@@ -1672,7 +1672,7 @@ URL:https://www.cardiffhalfmarathon.co.uk/
 END:VEVENT
 BEGIN:VEVENT
 UID:leeds-rob-burrow-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
 SUMMARY:Rob Burrow Leeds Marathon 2027
@@ -1686,7 +1686,7 @@ URL:https://www.runforall.com/events/marathon/leeds-marathon/
 END:VEVENT
 BEGIN:VEVENT
 UID:liverpool-half-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:Liverpool Half Marathon 2027
@@ -1702,7 +1702,7 @@ URL:https://www.btrliverpool.com/news/news/date-now-confirmed-for-iconic-l
 END:VEVENT
 BEGIN:VEVENT
 UID:birmingham-great-birmingham-run-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 SUMMARY:Great Birmingham Run 2027
@@ -1715,7 +1715,7 @@ URL:https://www.greatrun.org/events/great-birmingham-run/
 END:VEVENT
 BEGIN:VEVENT
 UID:bristol-great-bristol-run-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
 SUMMARY:Great Bristol Run 2027
@@ -1728,7 +1728,7 @@ URL:https://www.greatrun.org/events/great-bristol-run/
 END:VEVENT
 BEGIN:VEVENT
 UID:manchester-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
 SUMMARY:adidas Manchester Marathon 2027
@@ -1744,7 +1744,7 @@ URL:https://www.manchestermarathon.co.uk/news/how-to-get-a-place-in-the-20
 END:VEVENT
 BEGIN:VEVENT
 UID:edinburgh-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270530
 DTEND;VALUE=DATE:20270531
 SUMMARY:Edinburgh Marathon Festival 2027\, marathon day
@@ -1759,7 +1759,7 @@ URL:https://www.edinburghmarathon.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:dublin-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20271024
 DTEND;VALUE=DATE:20271025
 SUMMARY:Irish Life Dublin Marathon 2027
@@ -1774,7 +1774,7 @@ URL:https://irishlifedublinmarathon.ie/
 END:VEVENT
 BEGIN:VEVENT
 UID:nyc-pptc-wednesday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=America/New_York:20261230T190000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=WE
@@ -1791,7 +1791,7 @@ URL:https://pptc.org/group-runs
 END:VEVENT
 BEGIN:VEVENT
 UID:nyc-north-brooklyn-beginner@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=America/New_York:20261230T190000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=WE
@@ -1807,7 +1807,7 @@ URL:https://northbrooklynrunners.squarespace.com/nbr-schedule
 END:VEVENT
 BEGIN:VEVENT
 UID:nyc-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20271107
 DTEND;VALUE=DATE:20271108
 SUMMARY:TCS New York City Marathon 2027
@@ -1823,7 +1823,7 @@ URL:https://organizations.nyrr.org/sites/organization_sites/ecfe1fb6ea720a
 END:VEVENT
 BEGIN:VEVENT
 UID:la-frontrunners-saturday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=America/Los_Angeles:20270102T080000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -1841,7 +1841,7 @@ URL:https://www.lafrontrunners.com/fun-runs-walks
 END:VEVENT
 BEGIN:VEVENT
 UID:la-frontrunners-wednesday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=America/Los_Angeles:20261230T183000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=WE
@@ -1859,7 +1859,7 @@ URL:https://www.lafrontrunners.com/fun-runs-walks
 END:VEVENT
 BEGIN:VEVENT
 UID:la-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 SUMMARY:ASICS Los Angeles Marathon 2027
@@ -1874,7 +1874,7 @@ URL:https://www.mccourtfoundation.org/event/los-angeles-marathon/register
 END:VEVENT
 BEGIN:VEVENT
 UID:toronto-frontrunners-saturday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=America/Toronto:20270102T090000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -1889,7 +1889,7 @@ URL:https://www.the519.org/programs/frontrunners-toronto/
 END:VEVENT
 BEGIN:VEVENT
 UID:toronto-frontrunners-tuesday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=America/Toronto:20261229T181500
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=TU
@@ -1904,7 +1904,7 @@ URL:https://www.the519.org/programs/frontrunners-toronto/
 END:VEVENT
 BEGIN:VEVENT
 UID:toronto-waterfront-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20271016
 DTEND;VALUE=DATE:20271018
 SUMMARY:TCS Toronto Waterfront Marathon 2027
@@ -1920,7 +1920,7 @@ URL:https://www.torontowaterfrontmarathon.com/race-weekend/
 END:VEVENT
 BEGIN:VEVENT
 UID:hk-city-runners-fearless-dragons@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Asia/Hong_Kong:20261229T190000
 DTEND;TZID=Asia/Hong_Kong:20261229T203000
 RRULE:FREQ=WEEKLY;BYDAY=TU
@@ -1937,7 +1937,7 @@ URL:https://runourcity.org/en/intro-running-club-en/
 END:VEVENT
 BEGIN:VEVENT
 UID:hk-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Standard Chartered Hong Kong Marathon 2027
@@ -1953,7 +1953,7 @@ URL:https://www.hkmarathon.com/important-dates
 END:VEVENT
 BEGIN:VEVENT
 UID:singapore-bishan-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Asia/Singapore:20270102T073000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -1969,7 +1969,7 @@ URL:https://www.parkrun.sg/bishan/
 END:VEVENT
 BEGIN:VEVENT
 UID:singapore-west-coast-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Asia/Singapore:20270102T073000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -1985,7 +1985,7 @@ URL:https://www.parkrun.sg/westcoastpark/
 END:VEVENT
 BEGIN:VEVENT
 UID:tokyo-namban-rengo-wednesday@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Asia/Tokyo:20261230T193000
 DTEND;TZID=Asia/Tokyo:20261230T203000
 RRULE:FREQ=WEEKLY;BYDAY=WE
@@ -2002,7 +2002,7 @@ URL:https://namban.org/faq/
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-st-peters-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Australia/Sydney:20270102T080000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -2017,7 +2017,7 @@ URL:https://www.parkrun.com.au/stpeters/
 END:VEVENT
 BEGIN:VEVENT
 UID:sydney-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270829
 DTEND;VALUE=DATE:20270830
 SUMMARY:TCS Sydney Marathon 2027
@@ -2032,7 +2032,7 @@ URL:https://www.tcssydneymarathon.com/marathon
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-albert-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Australia/Melbourne:20270102T080000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -2047,7 +2047,7 @@ URL:https://www.parkrun.com.au/albertmelbourne/
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-westerfolds-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Australia/Melbourne:20270102T080000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -2064,7 +2064,7 @@ URL:https://www.parkrun.com.au/westerfolds/
 END:VEVENT
 BEGIN:VEVENT
 UID:melbourne-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20271016
 DTEND;VALUE=DATE:20271018
 SUMMARY:Melbourne Marathon Festival 2027
@@ -2079,7 +2079,7 @@ URL:https://melbournemarathon.com.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:dubai-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Dubai Marathon 2027
@@ -2094,7 +2094,7 @@ URL:https://www.dubaimarathon.org/
 END:VEVENT
 BEGIN:VEVENT
 UID:cape-town-green-point-parkrun@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;TZID=Africa/Johannesburg:20270102T080000
 DURATION:PT1H
 RRULE:FREQ=WEEKLY;BYDAY=SA
@@ -2110,7 +2110,7 @@ URL:https://www.parkrun.co.za/greenpoint/
 END:VEVENT
 BEGIN:VEVENT
 UID:cape-town-marathon-2027@run.forefoot.org
-DTSTAMP:20261229T115304Z
+DTSTAMP:20261229T152433Z
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524
 SUMMARY:Sanlam Cape Town Marathon 2027
@@ -2123,5 +2123,77 @@ DESCRIPTION:Marathon with two start points and a finish on Vlei Road. Peac
 LOCATION:Fritz Sonnenberg Road or Beach Road\, Mouille Point (by seeding)\
  , Cape Town
 URL:https://capetownmarathon.com/FAQ/
+END:VEVENT
+BEGIN:VEVENT
+UID:coffeeculture-reggaeton-2027-01-17@run.forefoot.org
+DTSTAMP:20261229T152433Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Coffee Culture\, Reggaeton run to coffee rave
+DESCRIPTION:Beginner-friendly 5k\, then a daytime reggaeton coffee rave. T
+ he run is optional. Part of the Dry Jan series.\nOrganiser: Coffee Cultur
+ e\nCheck with the organiser before you go: details change. Book only thro
+ ugh the organiser's own page.\nTo check: Date\, time\, price and venue re
+ ad from the organiser's Cliq ticket page on 29 Dec 2026\; Street address 
+ from SAND's own website\; Meeting time for the run is not stated separate
+ ly: check the ticket page\nListed on Forefoot Run: https://run.forefoot.o
+ rg/#ev-coffeeculture-reggaeton-2027-01-17
+LOCATION:SAND coffee\, City Road (Old Street)\, 205 City Road\, EC1V 1JN\,
+  London
+URL:https://www.thecliq.app/event/reggaeton-run-to-coffee-rave-dry-jan-ser
+ ies
+END:VEVENT
+BEGIN:VEVENT
+UID:coffeeculture-afro-2027-01-24@run.forefoot.org
+DTSTAMP:20261229T152433Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Coffee Culture\, Afro run to coffee rave
+DESCRIPTION:Beginner-friendly 5k\, then a daytime Afrobeats and Afro house
+  coffee rave. The run is optional. Part of the Dry Jan series.\nOrganiser
+ : Coffee Culture\nCheck with the organiser before you go: details change.
+  Book only through the organiser's own page.\nTo check: Date\, time\, pri
+ ce and venue read from the organiser's Cliq ticket page on 29 Dec 2026\; 
+ Street address from SAND's own website\; Meeting time for the run is not 
+ stated separately: check the ticket page\nListed on Forefoot Run: https:/
+ /run.forefoot.org/#ev-coffeeculture-afro-2027-01-24
+LOCATION:SAND coffee\, City Road (Old Street)\, 205 City Road\, EC1V 1JN\,
+  London
+URL:https://www.thecliq.app/event/afro-run-to-coffee-rave-dry-jan-series
+END:VEVENT
+BEGIN:VEVENT
+UID:coffeeculture-punjabi-2027-01-31@run.forefoot.org
+DTSTAMP:20261229T152433Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Coffee Culture\, Punjabi run to coffee rave
+DESCRIPTION:Beginner-friendly 5k\, then a daytime Punjabi coffee rave. The
+  run is optional. Part of the Dry Jan series.\nOrganiser: Coffee Culture\
+ nCheck with the organiser before you go: details change. Book only throug
+ h the organiser's own page.\nTo check: Date\, time\, price and venue read
+  from the organiser's Cliq ticket page on 29 Dec 2026\; Street address fr
+ om SAND's own website\; Meeting time for the run is not stated separately
+ : check the ticket page\nListed on Forefoot Run: https://run.forefoot.org
+ /#ev-coffeeculture-punjabi-2027-01-31
+LOCATION:SAND coffee\, City Road (Old Street)\, 205 City Road\, EC1V 1JN\,
+  London
+URL:https://www.thecliq.app/event/punjabi-run-to-coffee-rave-dry-jan-serie
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:coffeeculture-kpop-2027-01-31@run.forefoot.org
+DTSTAMP:20261229T152433Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Coffee Culture\, K-Pop run to rave (presale sign-up)
+DESCRIPTION:Run\, then a K-Pop dance floor. The link is a free presale sig
+ n-up\, not a ticket. Full details still to come.\nOrganiser: Coffee Cultu
+ re\nCheck with the organiser before you go: details change. Book only thr
+ ough the organiser's own page.\nTo check: Date and time read from the org
+ aniser's Luma page on 29 Dec 2026\; Venue and price not announced\; Not o
+ n the map (no postcode)\nListed on Forefoot Run: https://run.forefoot.org
+ /#ev-coffeeculture-kpop-2027-01-31
+LOCATION:Café near Hyde Park\, not yet named\, London
+URL:https://luma.com/acds0bts
 END:VEVENT
 END:VCALENDAR
