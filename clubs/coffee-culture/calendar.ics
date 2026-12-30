@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:coffeeculture-reggaeton-2027-01-17@run.forefoot.org
-DTSTAMP:20261229T152738Z
+DTSTAMP:20261230T105437Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Coffee Culture\, Reggaeton run to coffee rave
@@ -45,7 +45,7 @@ URL:https://www.thecliq.app/event/reggaeton-run-to-coffee-rave-dry-jan-ser
 END:VEVENT
 BEGIN:VEVENT
 UID:coffeeculture-afro-2027-01-24@run.forefoot.org
-DTSTAMP:20261229T152738Z
+DTSTAMP:20261230T105437Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Coffee Culture\, Afro run to coffee rave
@@ -62,7 +62,7 @@ URL:https://www.thecliq.app/event/afro-run-to-coffee-rave-dry-jan-series
 END:VEVENT
 BEGIN:VEVENT
 UID:coffeeculture-punjabi-2027-01-31@run.forefoot.org
-DTSTAMP:20261229T152738Z
+DTSTAMP:20261230T105437Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Coffee Culture\, Punjabi run to coffee rave
@@ -80,7 +80,7 @@ URL:https://www.thecliq.app/event/punjabi-run-to-coffee-rave-dry-jan-serie
 END:VEVENT
 BEGIN:VEVENT
 UID:coffeeculture-kpop-2027-01-31@run.forefoot.org
-DTSTAMP:20261229T152738Z
+DTSTAMP:20261230T105437Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Coffee Culture\, K-Pop run to rave (presale sign-up)
