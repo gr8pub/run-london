@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:runthrough-aintree-jan-2027@run.forefoot.org
-DTSTAMP:20270101T112146Z
+DTSTAMP:20270102T103351Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Run Aintree Half\, 10K and 5K
@@ -40,7 +40,7 @@ URL:https://www.runthrough.co.uk/event/run-aintree-half-marathon-10k-5k-ja
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-battersea-jan-2027@run.forefoot.org
-DTSTAMP:20270101T112146Z
+DTSTAMP:20270102T103351Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Battersea Park Half\, 10K and 5K
@@ -54,7 +54,7 @@ URL:https://www.runthrough.co.uk/event/battersea-park-5k-10k-half-marathon
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-victoria-park-jan-2027@run.forefoot.org
-DTSTAMP:20270101T112146Z
+DTSTAMP:20270102T103351Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Victoria Park Half\, 10K and 5K
@@ -68,7 +68,7 @@ URL:https://www.runthrough.co.uk/event/victoria-park-half-marathon-10k-5k-
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-olympic-park-jan-2027@run.forefoot.org
-DTSTAMP:20270101T112146Z
+DTSTAMP:20270102T103351Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Queen Elizabeth Olympic Park 5K and 10K
@@ -82,7 +82,7 @@ URL:https://www.runthrough.co.uk/event/queen-elizabeth-olympic-park-5k-10k
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-regents-jan-2027@run.forefoot.org
-DTSTAMP:20270101T112146Z
+DTSTAMP:20270102T103351Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Regent's Park 5K and 10K
@@ -94,7 +94,7 @@ URL:https://www.runthrough.co.uk/event/regents-park-5k-10k-january-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-heaton-jan-2027@run.forefoot.org
-DTSTAMP:20270101T112146Z
+DTSTAMP:20270102T103351Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Heaton Park Half\, 10K\, 5K and juniors
@@ -108,7 +108,7 @@ URL:https://www.runthrough.co.uk/event/run-heaton-park-5k-10k-half-maratho
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-newcastle-10k-2027@run.forefoot.org
-DTSTAMP:20270101T112146Z
+DTSTAMP:20270102T103351Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Newcastle 10K
@@ -122,7 +122,7 @@ URL:https://www.runthrough.co.uk/event/newcastle-10k-january-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-night-battersea-2027-01@run.forefoot.org
-DTSTAMP:20270101T112146Z
+DTSTAMP:20270102T103351Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Battersea Park free training night
@@ -135,7 +135,7 @@ URL:https://www.runthroughcoach.com/track-nights
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-night-birmingham-2027-01@run.forefoot.org
-DTSTAMP:20270101T112146Z
+DTSTAMP:20270102T103351Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Birmingham free training night
@@ -148,7 +148,7 @@ URL:https://www.runthroughcoach.com/track-nights
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-night-manchester-2027-01@run.forefoot.org
-DTSTAMP:20270101T112146Z
+DTSTAMP:20270102T103351Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Manchester free training night
@@ -161,7 +161,7 @@ URL:https://www.runthroughcoach.com/track-nights
 END:VEVENT
 BEGIN:VEVENT
 UID:runthrough-night-leeds-2027-01@run.forefoot.org
-DTSTAMP:20270101T112146Z
+DTSTAMP:20270102T103351Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Leeds free training night
