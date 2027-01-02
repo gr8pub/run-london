@@ -288,7 +288,8 @@ function card(r) {
       ${wentBlock(e, r)}
       <a class="linkbtn small" href="https://wa.me/?text=${encodeURIComponent(inviteText(e, r.d))}" target="_blank" rel="noopener noreferrer">${esc(tr('invBtn'))}</a>
       ${SB && dbIds.has(e.id) ? `<button type="button" class="linkbtn small safety" data-safety="${esc(e.id)}">${esc(tr('sfBtn'))}</button>` : ''}
-      <button type="button" class="linkbtn small" data-copylink="${esc(e.id)}">${esc(tr('shareEv'))}</button>
+      <button type="button" class="linkbtn small" data-copylink="${esc(e.id)}">${esc(tr('copyLinkBtn'))}</button>
+      ${navigator.share ? `<button type="button" class="linkbtn small" data-sheet="${esc(e.id)}">${esc(tr('shareEv'))}</button>` : ''}
       ${canConfirm || (SB && dbIds.has(e.id) && isAdmin) ? `<button type="button" class="linkbtn small" data-picture="${esc(e.id)}">${esc(tr('picBtn'))}</button>` : ''}
       <button type="button" data-save="${esc(e.id)}" class="${saved.has(e.id) ? 'saved' : ''}" aria-pressed="${saved.has(e.id)}">${esc(saved.has(e.id) ? tr('saved') : tr('save'))}</button>
     </div>
@@ -621,6 +622,29 @@ function renderWall() {
 /* Event pictures (organiser uploads) and the address to share for one event. */
 let PICS = {}, STATIC_IDS = new Set(), ONLY = '';
 const picUrl = id => PICS[id] ? `${SITE.supabaseUrl}/storage/v1/object/public/event-pictures/${SITE.site}/${id}?v=${Date.parse(PICS[id]) || 0}` : '';
+/* One tap copies (2 Jan 2027). Tries the clipboard, then the older copy command for in-app browsers;
+   if both are blocked, shows the link already selected, so nobody has to drag over text. */
+async function copyLink(url, b) {
+  const label = b.dataset.label || (b.dataset.label = b.textContent);
+  let ok = false;
+  try { await navigator.clipboard.writeText(url); ok = true; } catch (err) {
+    const t = document.createElement('textarea'); t.value = url; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.append(t); t.focus(); t.select(); t.setSelectionRange(0, url.length);
+    try { ok = document.execCommand('copy'); } catch (x) { /* shown below instead */ }
+    t.remove();
+  }
+  b.parentElement.querySelectorAll('.copyfall').forEach(n => n.remove());
+  if (ok) { b.textContent = tr('linkCopied'); setTimeout(() => { b.textContent = label; }, 2500); return; }
+  const f = document.createElement('input'); f.type = 'text'; f.readOnly = true; f.value = url; f.className = 'copyfall'; f.setAttribute('aria-label', tr('copyHold'));
+  f.style.width = '100%'; f.addEventListener('focus', () => f.select());
+  b.textContent = tr('copyHold'); b.after(f); f.focus(); f.select();
+}
+/* Share also copies first, so the link is on the clipboard even if the share sheet fails or is closed. */
+async function shareAndCopy(title, url, b) {
+  const copied = copyLink(url, b);
+  try { await navigator.share({title, url}); } catch (err) { /* already copied, or shown selected */ }
+  await copied;
+}
 const shareUrl = id => STATIC_IDS.has(id) ? siteUrl() + 'e/' + id + '/' : siteUrl() + '#ev-' + id;
 async function loadPics() {
   if (!SB) return;
@@ -654,10 +678,9 @@ function addShareView() {
   const b = document.createElement('button'); b.type = 'button'; b.id = 'shareView';
   b.addEventListener('click', async () => {
     const url = shareViewUrl();
-    try {
-      if (navigator.share && matchMedia('(max-width:860px)').matches) await navigator.share({title: document.title, url});
-      else { await navigator.clipboard.writeText(url); b.textContent = tr('copied'); setTimeout(syncView, 2000); }
-    } catch (err) { if (err && err.name !== 'AbortError') prompt(tr('thisPage'), url); }
+    b.dataset.label = b.textContent;
+    if (!navigator.share) { await copyLink(url, b); return; }
+    await shareAndCopy(document.title, url, b);
   });
   row.append(b);
 }
@@ -835,16 +858,14 @@ document.addEventListener('click', e => {
   SB.rpc('cal_tap', {p_event: id, p_kind: kind}).then(() => {}, () => {});
 });
 document.addEventListener('click', async e => {
-  const b = e.target.closest && e.target.closest('[data-copylink],[data-picture],[data-showall]');
+  const b = e.target.closest && e.target.closest('[data-copylink],[data-sheet],[data-picture],[data-showall]');
   if (!b) return;
   if (b.dataset.showall) { DEEP = false; ONLY = ''; history.replaceState(null, '', location.pathname); $('when').value = '30'; render(); return; }
   if (b.dataset.picture) { pictureDialog(b.dataset.picture); return; }
-  const ev = EVENTS.find(x => x.id === b.dataset.copylink); if (!ev) return;
+  const ev = EVENTS.find(x => x.id === (b.dataset.copylink || b.dataset.sheet)); if (!ev) return;
   const url = shareUrl(ev.id);
-  try {
-    if (navigator.share && matchMedia('(max-width:860px)').matches) await navigator.share({title: ev.title, url});
-    else { await navigator.clipboard.writeText(url); b.textContent = tr('copied'); setTimeout(() => { b.textContent = tr('shareEv'); }, 2000); }
-  } catch (err) { if (err && err.name !== 'AbortError') prompt(tr('shareEv'), url); }
+  if (b.dataset.copylink) { await copyLink(url, b); return; }
+  await shareAndCopy(ev.title, url, b);
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('button');
